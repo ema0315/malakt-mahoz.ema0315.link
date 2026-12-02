@@ -6,7 +6,7 @@ A shell inside the app. Full-screen programs like `claude` of Claude Code and `v
 
 “＋” above the shell opens one. Pick a shell with “∨” next to it and later “＋” presses open the same shell. Any number can be open.
 
-![](images/terminal-open.webp)
+![](images/terminal-open@2x.webp)
 
 | OS | Shells |
 | --- | --- |
@@ -123,7 +123,7 @@ IME composition shows at the cursor and reaches the program on commit.
 
 Buttons above the shell expand it over the chat or detach it into its own window, without stopping it. A detached window takes the name of the current tab.
 
-![](images/terminal-tools.webp)
+![](images/terminal-tools@2x.webp)
 
 ## Exit
 

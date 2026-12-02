@@ -103,8 +103,13 @@ export function imageInfo(repoPath: string): { url: string; width: number; heigh
 	if (!repoPath.startsWith('docs/images/')) return null;
 	const abs = path.join(ROOT, repoPath);
 	if (!fs.existsSync(abs)) return null;
+	return { url: `/images/${repoPath.slice('docs/images/'.length)}`, ...imageDims(abs) };
+}
+
+export function imageDims(abs: string): { width: number; height: number } {
 	const { width, height } = imageSize(fs.readFileSync(abs));
-	return { url: `/images/${repoPath.slice('docs/images/'.length)}`, width: width ?? 0, height: height ?? 0 };
+	const scale = /@2x\.\w+$/.test(abs) ? 2 : 1;
+	return { width: Math.round((width ?? 0) / scale), height: Math.round((height ?? 0) / scale) };
 }
 
 function img(src: string, alt: string, size: { width: number; height: number }, className?: string): Element {

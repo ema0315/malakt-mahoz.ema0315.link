@@ -8,11 +8,11 @@ Any server with CalDAV VTODO tasks works, including Nextcloud, Radicale, Baïkal
 
 Press “連携を追加” and pick a provider. Fastmail has a fixed server, so enter only your email and an app password made in Fastmail. Nextcloud and other CalDAV accounts also take a server. `https://` is optional. The server top like `ij8nrifm.example` or the CalDAV path like `https://ij8nrifm.example/remote.php/dav/` both work. Calendars are found from `/.well-known/caldav`.
 
-![](images/caldav-add.webp)
+![](images/caldav-add@2x.webp)
 
 Enter the user name and password, then press “次へ” or Enter. “説明” is the name in the list, `user@server` when empty. Services with two-step sign-in need an app password. The password goes to the OS keychain: Keychain on macOS, Credential Manager on Windows, Secret Service on Linux. It never goes to the database or exports. “キャンセル” or Esc adds nothing, even mid-check.
 
-![](images/caldav-form.webp)
+![](images/caldav-form@2x.webp)
 
 Calendars that hold tasks appear, all checked. Uncheck the ones to skip and press “追加”. Each checked calendar becomes a subworkspace named after it under a workspace named after the account.
 

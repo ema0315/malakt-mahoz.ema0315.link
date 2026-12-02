@@ -1,6 +1,6 @@
 # Export Format
 
-![](images/export-button.webp)
+![](images/export-button@2x.webp)
 
 The zip has the same content on every OS.
 

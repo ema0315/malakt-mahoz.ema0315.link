@@ -100,7 +100,7 @@ Tools are defined in TypeSpec under `api/*.tsp`. `malakt-mahoz api` prints them 
 
 Give each agent its own key to limit what it can do. Issue keys in “設定” › “セキュリティ” › “アクセスキー” › “アクセスキーを発行” and pass them in `MALAKT_MAHOZ_KEY`.
 
-![](images/mcp-access-key.webp)
+![](images/mcp-access-key@2x.webp)
 
 The list shows name, rights, lock access, hours, last use and state per key. Click a row to edit. Esc or “← アクセスキー” returns.
 
@@ -143,7 +143,7 @@ For `mcpServers` configs like Cursor, put `MALAKT_MAHOZ_KEY` in `env`. `malakt-m
 
 Connections without `MALAKT_MAHOZ_KEY` or `Authorization` follow the rules in “設定” › “セキュリティ” › “MCP の接続” › “キーなしの接続”. Add any number with “キーなしで使える時間を追加”.
 
-![](images/mcp-keyless.webp)
+![](images/mcp-keyless@2x.webp)
 
 | Per rule | When added |
 | --- | --- |
@@ -171,7 +171,7 @@ Connections without `MALAKT_MAHOZ_KEY` or `Authorization` follow the rules in �
 
 “起動する” in “設定” › “セキュリティ” › “MCP の接続” › “HTTP 接続” also serves MCP Streamable HTTP. “停止する” closes it. “起動時に自動起動” opens it at launch. Off by default.
 
-![](images/mcp-http.webp)
+![](images/mcp-http@2x.webp)
 
 Opening and closing wait for the port in the background. The screen stays responsive with only the button disabled.
 

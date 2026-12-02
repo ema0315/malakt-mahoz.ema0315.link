@@ -2,7 +2,7 @@
 
 In “設定” › “連携と同期”, press “連携を追加”, pick “Slack” and set “方法” to “同期する” to sync Slack lists with workspaces both ways. “取り込む” is a one-time [import](import.md) of Slack reminders or a Slack list.
 
-![](images/slack-form.webp)
+![](images/slack-form@2x.webp)
 
 ## Connect
 

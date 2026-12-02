@@ -99,7 +99,8 @@ test('parseReadme reads the tagline, the screenshots and the features', () => {
 	assert.equal(readme.tagline, '日本国民は');
 	const size = (f) => {
 		const { width, height } = imageSize(fs.readFileSync(path.join(root, 'docs/images', f)));
-		return { width, height };
+		const scale = /@2x\.\w+$/.test(f) ? 2 : 1;
+		return { width: width / scale, height: height / scale };
 	};
 	assert.deepEqual(readme.shots, [
 		{ alt: 'x8hc', light: `/images/${pair}`, dark: `/images/${pair.replace('-light', '-dark')}`, ...size(pair) },

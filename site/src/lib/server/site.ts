@@ -1,9 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { imageSize } from 'image-size';
 import { TABS, type Kind, type NavPage, type NavTab, type TabId } from '#lib/nav.js';
-import { ROOT, headingIds, parse, proseProblems, render, resolveHref, type Heading, type LinkTable, type Section } from './markdown';
+import { ROOT, headingIds, imageDims, parse, proseProblems, render, resolveHref, type Heading, type LinkTable, type Section } from './markdown';
 
 export interface Page extends NavPage {
 	kind: Kind;
@@ -115,11 +114,6 @@ export function parseReadme(md: string, table: LinkTable, problems: string[]): R
 	}
 	if (section && features.length === 0) problems.push('README.md: 「## Features」の一覧を読めませんでした');
 	return { tagline, shots, features };
-}
-
-function imageDims(abs: string): { width: number; height: number } {
-	const { width, height } = imageSize(fs.readFileSync(abs));
-	return { width: width ?? 0, height: height ?? 0 };
 }
 
 function signature(): string {

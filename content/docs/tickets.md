@@ -2,9 +2,9 @@
 
 Issue a ticket from “完了チケット” in the task detail, then redeem it from the command line. Use it for scripts and for reporting while the app is closed.
 
-![](images/tickets-open.webp)
+![](images/tickets-open@2x.webp)
 
-![](images/tickets-dialog.webp)
+![](images/tickets-dialog@2x.webp)
 
 ```sh
 malakt-mahoz redeem <ticket> --message "Released"   # write a done report and mark the task done
