@@ -3,7 +3,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { imageSize } from 'image-size';
 import { TABS, type Kind, type NavPage, type NavTab, type TabId } from '#lib/nav.js';
-import { ROOT, headingIds, render, resolveHref, type Heading, type LinkTable, type Section } from './markdown';
+import { ROOT, headingIds, parse, proseProblems, render, resolveHref, type Heading, type LinkTable, type Section } from './markdown';
 
 export interface Page extends NavPage {
 	kind: Kind;
@@ -31,7 +31,7 @@ export interface Readme {
 
 export class SiteError extends Error {
 	constructor(problems: string[]) {
-		super(`ドキュメントサイトを作れませんでした（${problems.length} 件）:\n` + problems.map((p) => `  - ${p}`).join('\n'));
+		super(`ドキュメントサイトを作れませんでした。${new Set(problems).size} 件:\n` + [...new Set(problems)].map((p) => `  - ${p}`).join('\n'));
 	}
 }
 
@@ -44,7 +44,7 @@ function lastUpdated(rel: string): string | null {
 	if (!shallowChecked) {
 		const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT, encoding: 'utf8' }).trim();
 		if (shallow === 'true') {
-			throw new SiteError(['git の履歴が浅いので、最終更新の日付を出せません。全部の履歴を取ってから（actions/checkout の fetch-depth: 0）ビルドしてください']);
+			throw new SiteError(['git の履歴が浅いので、最終更新の日付を出せません。actions/checkout の fetch-depth: 0 で全部の履歴を取ってからビルドしてください']);
 		}
 		shallowChecked = true;
 	}
@@ -93,28 +93,27 @@ export function parseReadme(md: string, table: LinkTable, problems: string[]): R
 	}
 
 	const features: Readme['features'] = [];
-	const section = readmeSection(md, '機能');
-	if (!section) problems.push('README.md: 「## 機能」の節がありません');
-	for (const line of (section ?? '').split('\n')) {
-		const m = line.match(/^- \*\*(.+?)\*\*[（(]?[^:：]*?[)）]?[:：]\s*(.+)$/);
-		if (!m) continue;
-		const [, name, rest] = m;
+	const section = readmeSection(md, 'Features');
+	if (!section) problems.push('README.md: 「## Features」の節がありません');
+	const rows = (section ?? '').split('\n').filter((l) => l.startsWith('|'));
+	for (const line of rows.slice(2)) {
+		const [nameCell, textCell] = line.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+		if (!nameCell || !textCell) continue;
 		let url: string | null = null;
-		const link = rest.match(/\[[^\]]*\]\((docs\/[^)]+\.md)\)/);
+		const link = nameCell.match(/^\[([^\]]*)\]\(([^)]+)\)$/);
 		if (link) {
-			const r = resolveHref(link[1], 'README.md', table);
+			const r = resolveHref(link[2], 'README.md', table);
 			if ('error' in r) problems.push(`README.md: ${r.error}`);
 			else url = r.url;
 		}
-		const text = rest
-			.replace(/[（(][^（()）]*\[[^\]]*\]\([^)]*\)[^（()）]*[)）]/g, '')
+		const name = link ? link[1] : nameCell;
+		const text = textCell
 			.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
 			.replace(/`([^`]*)`/g, '$1')
-			.replace(/\*\*([^*]*)\*\*/g, '$1')
-			.trim();
+			.replace(/\*\*([^*]*)\*\*/g, '$1');
 		features.push({ name, text, url });
 	}
-	if (section && features.length === 0) problems.push('README.md: 「## 機能」の一覧を読めませんでした');
+	if (section && features.length === 0) problems.push('README.md: 「## Features」の一覧を読めませんでした');
 	return { tagline, shots, features };
 }
 
@@ -150,7 +149,7 @@ export function siteUrl(): string {
 
 async function build(): Promise<Site> {
 	const problems: string[] = [];
-	if (!fs.existsSync(path.join(ROOT, 'docs'))) throw new SiteError([`docs/ が見つかりません（${ROOT}）。site/ の中で実行してください`]);
+	if (!fs.existsSync(path.join(ROOT, 'docs'))) throw new SiteError([`${ROOT} に docs/ が見つかりません。site/ の中で実行してください`]);
 
 	const docFiles = fs
 		.readdirSync(path.join(ROOT, 'docs'))
@@ -163,7 +162,7 @@ async function build(): Promise<Site> {
 			for (const e of group.pages) {
 				const kind = e.kind ?? 'doc';
 				const key = `${tab.id}/${e.slug}`;
-				if (seen.has(e.slug)) problems.push(`nav.ts: 「${e.slug}」が 2 回あります（${seen.get(e.slug)} と ${key}）`);
+				if (seen.has(e.slug)) problems.push(`nav.ts: 「${e.slug}」が ${seen.get(e.slug)} と ${key} の 2 回あります`);
 				seen.set(e.slug, key);
 				if (kind === 'doc' && !docFiles.includes(e.slug)) problems.push(`nav.ts: docs/${e.slug}.md がありません`);
 				entries.push({ tab: tab.id, base: tab.base, group: group.title, slug: e.slug, label: e.label, kind });
@@ -172,11 +171,12 @@ async function build(): Promise<Site> {
 	}
 	for (const f of docFiles) {
 		if (!entries.some((e) => e.kind === 'doc' && e.slug === f)) {
-			problems.push(`docs/${f}.md がサイトの並び（site/src/lib/nav.ts）にありません`);
+			problems.push(`docs/${f}.md が site/src/lib/nav.ts のサイトの並びにありません`);
 		}
 	}
 
 	const readmeMd = read('README.md');
+	problems.push(...proseProblems(parse(readmeMd), 'README.md'));
 	const table: LinkTable = { pages: new Map(), anchors: new Map() };
 	table.pages.set('README.md', '/');
 	for (const e of entries) {
@@ -203,28 +203,28 @@ async function build(): Promise<Site> {
 				updated: lastUpdated(source), markdown: rewriteMarkdown(md, source, table, url)
 			});
 		} else {
-			const section = readmeSection(readmeMd, '起動とビルド');
+			const section = readmeSection(readmeMd, 'Build');
 			if (!section) {
-				problems.push('README.md: 「## 起動とビルド」の節がありません');
+				problems.push('README.md: 「## Build」の節がありません');
 				continue;
 			}
-			const oneLiner = readmeSection(readmeMd, 'インストール');
+			const oneLiner = readmeSection(readmeMd, 'Install');
 			if (!oneLiner) {
-				problems.push('README.md: 「## インストール」の節がありません');
+				problems.push('README.md: 「## Install」の節がありません');
 				continue;
 			}
-			const lead = `## ワンライナーで入れる\n\n${oneLiner}\n`;
-			const build = `## ソースからビルドする\n\n${section}\n`;
+			const lead = `## One-Line Install\n\n${oneLiner}\n`;
+			const build = `## Build from Source\n\n${section}\n`;
 			const md = `# ${e.label}\n\n${lead}\n${build}`;
 			const l = await render(lead, 'README.md', table, problems);
 			const r = await render(build, 'README.md', table, problems);
 			pages.push({
 				tab: e.tab, group: e.group, slug: e.slug, url: pageUrl, kind: e.kind, source: 'README.md',
-				title: e.label ?? 'インストール', label: e.label ?? 'インストール',
-				description: 'ワンライナーか GitHub Releases からのダウンロードで入れます。ソースからもビルドできます。',
+				title: e.label ?? 'Install', label: e.label ?? 'Install',
+				description: 'Install with one line, a download from GitHub Releases or a build from source.',
 				intro: l.html,
 				html: r.html,
-				headings: [...l.headings, { depth: 2, id: 'download', text: 'ダウンロードする' }, ...r.headings],
+				headings: [...l.headings, { depth: 2, id: 'download', text: 'Download' }, ...r.headings],
 				sections: [...l.sections, ...r.sections.filter((s) => s.id)], updated: lastUpdated('README.md'),
 				markdown: rewriteMarkdown(md, 'README.md', table, url)
 			});

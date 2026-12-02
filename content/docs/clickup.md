@@ -1,39 +1,44 @@
-# ClickUp との同期
+# ClickUp Sync
 
-設定の「連携と同期」で「連携を追加」→「ClickUp」を選び、「方法」を「同期する」にすると、ClickUp のリストとワークスペースを両方向に同期します。「ファイルから取り込む」は 1 回だけの取り込みです（[import.md](import.md)）。
+In “設定” › “連携と同期”, press “連携を追加”, pick “ClickUp” and set “方法” to “同期する” to sync ClickUp lists with workspaces both ways. “ファイルから取り込む” is a one-time [import](import.md).
 
-![「方法」を「同期する」にした ClickUp の入力欄](images/clickup-form.webp)
+![](images/clickup-form.webp)
 
-## つなぎ方
+## Connect
 
-1. ClickUp の「設定」→「アプリ」で、個人用 API トークン（`pk_…`）を作り、コピーします
-2. このアプリで「トークン」にトークンを入れて「次へ」（Enter）を押します。トークンは OS のキーチェーンに入れ、データベースとエクスポートには入れません
-3. 見えるリストが「スペース / フォルダー / リスト」の名前で並びます（ClickUp のワークスペースが 2 つ以上あるときは、前にワークスペースの名前が付きます）。同期するものにチェックを付けて「追加」を押すと、「ClickUp（ユーザーの名前）」のワークスペースの下に、リストの名前のサブワークスペースを作ってつなぎます
-
-つないだあとは CalDAV と同じく、このアプリでタスクを変えると少し待ってから送り、ClickUp は 1 分ごとに見に行きます。つなぎ直し・接続しない・外すも、CalDAV のアカウントと同じです（[caldav.md](caldav.md)）。
-
-## 同期するもの
-
-リストのタスク 1 件が 1 つのタスクです。サブタスクも同じリストに入ります。
-
-| このアプリ | ClickUp |
+| Step | Action |
 | --- | --- |
-| タイトル | タスクの名前 |
-| 説明 | 説明 |
-| 状態 | ステータス。「Open」の種類は未着手、途中のもの（「in progress」「review」など）は進行中、「Done」「Closed」の種類は完了（「cancelled」などの名前なら中止） |
-| 優先度 | 優先度（Urgent と High は高、Normal は中、Low は低、なしはなし）。このアプリで高にしたものは High で送ります |
-| 開始・期限 | 開始日・期日（時刻も） |
-| 予想工数 | 予想時間 |
-| 親タスク | 親タスク |
-| 担当 | 担当者（何人でも）。メールアドレスで、このアプリの担当者と結びます |
-| ラベル | タグ |
-| URL | タスクの URL |
+| 1 | In ClickUp “設定” › “アプリ”, create a personal API token starting with `pk_` and copy it. |
+| 2 | Enter it in “トークン” and press “次へ” or Enter. The token goes to the OS keychain, never to the database or exports. |
+| 3 | Visible lists appear as space / folder / list, prefixed with the workspace name when there are several. Check the ones to sync and press “追加”. Each becomes a subworkspace named after the list under a workspace named ClickUp and your user name. |
 
-- このアプリから状態を送るときは、未着手は「Open」の種類、進行中は「in progress」など（なければ途中のもののいちばん前）、完了は「Done」の種類、中止は「cancelled」など（なければ「Closed」の種類）のステータスにします
-- 担当者を送れるのは、リストのメンバーだけです。いない人は ClickUp に送らず、このアプリだけの担当として残ります
-- 進捗は同期せず、このアプリの値のまま残ります
-- 予想時間は分で持ちます。「1 日」の工数は、同じ長さのあいだ、このアプリの書き方のまま残ります。タグは ClickUp で小文字になることがあり、同じタグなら、このアプリの書き方のまま残ります
-- サブタスクをふつうのタスクに戻すのは、ClickUp でだけできます。このアプリで親を外しても、ClickUp の親に戻ります
-- このアプリでタスクを消しても、ClickUp のタスクは残ります。次の同期からも取り込みません。つないだワークスペースの外へ移したタスクは、ClickUp のタスクを削除します。ClickUp で消したタスクと、ほかのリストへ移したタスクは、このアプリでも消えます
-- 両方で同じ項目を変えていたら、ClickUp の値にして知らせます。このアプリの値は変更履歴に残ります
-- ClickUp の API は混んでいると待たされます（429）。待ってからやり直します
+As with CalDAV, local changes are sent after a short wait and ClickUp is checked every minute. Reconnecting, pausing and removing work like [CalDAV accounts](caldav.md).
+
+## Fields
+
+One task in the list is one task. Subtasks stay in the same list.
+
+| App | ClickUp |
+| --- | --- |
+| Title | Task name |
+| Description | Description |
+| Status | Status. Open type is not started, custom types in progress, Done and Closed types done, or canceled with a cancel name. |
+| Priority | Urgent and High are high, Normal normal, Low low. High is sent as High. |
+| Start, due | Start and due dates with time |
+| Estimate | Time estimate |
+| Parent | Parent task |
+| Assignees | Any number, matched by email |
+| Labels | Tags |
+| URL | Task URL |
+
+| Topic | Behavior |
+| --- | --- |
+| Cancel names | Names with 中止, キャンセル, 取り下げ, 却下, cancel or won't |
+| Sending status | Not started is the Open type, in progress a custom status with an in progress name or the first custom one, done the Done type, canceled a cancel name or the Closed type. |
+| Assignees | List members only. Others stay in the app only. |
+| Progress | Not synced |
+| Minutes and tags | Estimates are minutes. A “1 日” estimate stays in app form while the length matches. Tags may turn lowercase in ClickUp and keep app spelling while equal. |
+| Subtasks | Only ClickUp can turn a subtask back into a task. Removing the parent in the app reverts to the ClickUp parent. |
+| Deleting | A task deleted in the app leaves the ClickUp task and is not imported again. A task moved out of the synced workspace deletes it in ClickUp. Tasks deleted or moved in ClickUp disappear from the app. |
+| Conflicts | ClickUp wins and you are notified. The app value stays in the history. |
+| Rate limit | A 429 response is retried after a wait. |

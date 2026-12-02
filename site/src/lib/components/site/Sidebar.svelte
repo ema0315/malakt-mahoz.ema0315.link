@@ -16,7 +16,7 @@
 			class={cn(
 				'block rounded-md px-2.5 py-1.5 transition-colors hover:bg-accent',
 				here === tab.base && 'bg-accent font-bold'
-			)}>概要</a
+			)}>Overview</a
 		>
 	</div>
 	{#each tab.groups as g (g.title)}

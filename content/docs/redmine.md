@@ -1,39 +1,44 @@
-# Redmine との同期
+# Redmine Sync
 
-設定の「連携と同期」で「連携を追加」→「Redmine」を選び、「方法」を「同期する」にすると、Redmine のプロジェクトとワークスペースを両方向に同期します。「ファイルから取り込む」は 1 回だけの取り込みです（[import.md](import.md)）。
+In “設定” › “連携と同期”, press “連携を追加”, pick “Redmine” and set “方法” to “同期する” to sync Redmine projects with workspaces both ways. “ファイルから取り込む” is a one-time [import](import.md).
 
-![「方法」を「同期する」にした Redmine の入力欄](images/redmine-form.webp)
+![](images/redmine-form.webp)
 
-## つなぎ方
+## Connect
 
-1. Redmine の管理者が「管理」→「設定」→「API」で「RESTによるWebサービスを有効にする」をオンにします
-2. Redmine の「個人設定」の右にある「API アクセスキー」の「表示」で、キーをコピーします
-3. このアプリで「サーバー」に Redmine の URL（`redmine.ij8nrifm.example` や `https://ij8nrifm.example/redmine`）、「API キー」にキーを入れて「次へ」（Enter）を押します。キーは OS のキーチェーンに入れ、データベースとエクスポートには入れません
-4. 見えるプロジェクトが並びます（サブプロジェクトは「親 » 子」の名前）。同期するものにチェックを付けて「追加」を押すと、アカウントのワークスペースの下に、プロジェクトの名前のサブワークスペースを作ってつなぎます。終了したプロジェクトは読むだけです
-
-つないだあとは CalDAV と同じく、このアプリでタスクを変えると少し待ってから送り、Redmine は 1 分ごとに見に行きます。つなぎ直し・接続しない・外すも、CalDAV のアカウントと同じです（[caldav.md](caldav.md)）。
-
-## 同期するもの
-
-チケット 1 件が 1 つのタスクです。サブプロジェクトのチケットは、サブプロジェクトの側に入ります。
-
-| このアプリ | Redmine |
+| Step | Action |
 | --- | --- |
-| タイトル | 題名 |
-| 説明 | 説明 |
-| 状態 | ステータス。終了のステータスは完了（「却下」「中止」などは中止）。終了でないもののうち、いちばん前のもの（「新規」）は未着手、ほかは進行中 |
-| 優先度 | 優先度。標準の優先度（「通常」）が中、それより上が高、下が低。このアプリで高にしたものは標準の 1 つ上で送ります |
-| 開始・期限 | 開始日・期日 |
-| 進捗 | 進捗率 |
-| 予想工数 | 予定工数（時間） |
-| 親タスク | 親チケット |
-| 担当 | 担当者 |
-| URL | チケットの URL |
+| 1 | A Redmine admin turns on the REST web service in “管理” › “設定” › “API”. |
+| 2 | In “個人設定”, show and copy the API access key. |
+| 3 | Enter the Redmine URL in “サーバー” and the key in “API キー”, then press “次へ” or Enter. The URL looks like `redmine.ij8nrifm.example` or `https://ij8nrifm.example/redmine`. The key goes to the OS keychain, never to the database or exports. |
+| 4 | Visible projects appear, subprojects as parent » child. Check the ones to sync and press “追加”. Each becomes a subworkspace named after the project under the account workspace. Closed projects are read only. |
 
-- このアプリから状態を送るときは、未着手はいちばん前のステータス、進行中は「進行中」（なければ 2 番目）、完了は終了のステータスのうち「却下」などでないもの、中止は「却下」などのステータスにします。ワークフローで選べないステータスは、Redmine の失敗の文を画面に出します
-- Redmine の担当者は 1 人です。2 人目からと、プロジェクトのメンバーでない人は Redmine に送らず、このアプリだけの担当として残ります
-- ラベル（タグ）は同期せず、このアプリの値のまま残ります
-- 期日は日だけ、予定工数は時間で持ちます。時刻付きの期限や「1 日」の工数は、同じ日・同じ長さのあいだ、このアプリの書き方のまま残ります
-- 優先度を付けていないタスクは、Redmine では標準の優先度になり、このアプリでは付けていないまま残ります
-- このアプリでタスクを消しても、Redmine のチケットは残ります。次の同期からも取り込みません。つないだワークスペースの外へ移したタスクは、Redmine のチケットを削除します（Redmine の「チケットの削除」の権限が要ります）。Redmine で消したチケットと、ほかのプロジェクトへ移したチケットは、このアプリでも消えます
-- 両方で同じ項目を変えていたら、Redmine の値にして知らせます。このアプリの値は変更履歴に残ります
+As with CalDAV, local changes are sent after a short wait and Redmine is checked every minute. Reconnecting, pausing and removing work like [CalDAV accounts](caldav.md).
+
+## Fields
+
+One issue is one task. Subproject issues go to the subproject.
+
+| App | Redmine |
+| --- | --- |
+| Title | Subject |
+| Description | Description |
+| Status | Status. Closed statuses are done, or canceled with a cancel name. Among open ones, the first is not started and the rest in progress. |
+| Priority | Priority. The default “通常” is normal, above it high, below it low. High is sent as one above the default. |
+| Start, due | Start date, due date |
+| Progress | Done ratio |
+| Estimate | Estimated hours |
+| Parent | Parent issue |
+| Assignee | Assignee |
+| URL | Issue URL |
+
+| Topic | Behavior |
+| --- | --- |
+| Cancel names | Names with 中止, キャンセル, 取り下げ, 却下, cancel or won't |
+| Sending status | Not started is the first status, in progress “進行中” or the second, done a closed status without a cancel name, canceled a cancel name. A status the workflow refuses shows the Redmine error. |
+| Assignees | One. Others and non-members stay in the app only. |
+| Tag labels | Not synced |
+| Dates and hours | Redmine keeps days and hours. A due time or “1 日” estimate stays in app form while the day and length match. |
+| No priority | The default in Redmine, unset in the app |
+| Deleting | A task deleted in the app leaves the issue and is not imported again. A task moved out of the synced workspace deletes the issue, which needs the delete issue right. Issues deleted or moved in Redmine disappear from the app. |
+| Conflicts | Redmine wins and you are notified. The app value stays in the history. |

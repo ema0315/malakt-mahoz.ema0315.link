@@ -1,44 +1,55 @@
-# Slack リストとの同期
+# Slack List Sync
 
-設定の「連携と同期」で「連携を追加」→「Slack」を選び、「方法」を「同期する」にすると、Slack リストとワークスペースを両方向に同期します。「取り込む」は、Slack のリマインダーか Slack リストの 1 回だけの取り込みです（[import.md](import.md)）。
+In “設定” › “連携と同期”, press “連携を追加”, pick “Slack” and set “方法” to “同期する” to sync Slack lists with workspaces both ways. “取り込む” is a one-time [import](import.md) of Slack reminders or a Slack list.
 
-![「方法」を「同期する」にした Slack の入力欄](images/slack-form.webp)
+![](images/slack-form.webp)
 
-## つなぎ方
+## Connect
 
-Slack の呼び出しは、取り込みや Slack のリンクと同じく Slack CLI（`slack-cli`）の `api` を使います。トークンは Slack CLI が環境変数（`SLACK_USER_TOKEN` など）から読み、このアプリは保存しません（[ai.md](ai.md)）。
+Slack calls use the `api` command of the Slack CLI `slack-cli`, as with import and Slack links. The CLI reads the token from environment variables with `SLACK_USER_TOKEN`. The app never stores it. See [bots](ai.md).
 
-- トークンには、リストを読む `lists:read`、書く `lists:write`、担当者の名前を読む `users:read` が要ります。担当者をメールアドレスで結ぶには `users:read.email` も要ります
-- Slack リストは有料プランのワークスペースだけにあります
+The token needs `lists:read`, `lists:write` and `users:read`, plus `users:read.email` to match assignees by email. Slack lists exist only on paid plans.
 
-1. Slack でリストを開き、「リンクをコピー」で URL（`https://〜.slack.com/lists/…`）をコピーします
-2. このアプリで「リスト」に URL を入れて「次へ」（Enter）を押します。空白で区切れば、いくつでも入れられます
-3. リストが名前で並びます。同期するものにチェックを付けて「追加」を押すと、「Slack（ユーザーの名前）」のワークスペースの下に、リストの名前のサブワークスペースを作ってつなぎます
-
-Slack にはリストの一覧を読む API がないので、あとからリストを足すときは、もう一度「連携を追加」で URL を入れます。
-
-つないだあとは CalDAV と同じく、このアプリでタスクを変えると少し待ってから送り、Slack は 1 分ごとに見に行きます。つなぎ直し・接続しない・外すも、CalDAV のアカウントと同じです（[caldav.md](caldav.md)）。
-
-## 同期するもの
-
-リストの項目 1 つが 1 つのタスクです。列は種類と名前で使い分けます。
-
-| このアプリ | Slack リスト |
+| Step | Action |
 | --- | --- |
-| タイトル | いちばん左の列（名前の列） |
-| 説明 | 文字の列。「説明」「メモ」「Notes」などの名前の列、なければ最初の文字の列 |
-| 状態 | 完了のチェック（ToDo の列）と、「ステータス」「状態」「Status」などの名前の選択肢の列。チェックを付けたものは完了（選択肢が「中止」などなら中止）、付けていなければ選択肢の名前（「In progress」「進行中」などは進行中）で読みます |
-| 優先度 | 「優先度」「Priority」などの名前の選択肢の列（High・高は高、Medium・中は中、Low・低は低） |
-| 開始 | 「開始」「Start」などの名前の日付の列 |
-| 期限 | 期限（ToDo の列）か、開始でない日付の列 |
-| 担当 | 担当（ToDo の列）か、人の列。メールアドレスが読めればメールアドレスで、このアプリの担当者と結びます |
-| ラベル | 「タグ」「カテゴリ」「Tags」などの名前の選択肢の列 |
-| URL | 項目の URL（リストの URL に `?record_id=<ID>`） |
+| 1 | Open the list in Slack and copy its `https://….slack.com/lists/…` URL with “リンクをコピー”. |
+| 2 | Enter the URL in “リスト” and press “次へ” or Enter. Separate several URLs with spaces. |
+| 3 | The lists appear by name. Check the ones to sync and press “追加”. Each becomes a subworkspace named after the list under a workspace named Slack and your user name. |
 
-- このアプリから状態を送るときは、完了と中止でチェックを付け、選択肢の列があれば、名前が当たる選択肢にします。進行中と中止に当たる選択肢がなければ、未着手と完了の選択肢にし、このアプリでは進行中・中止のまま残ります
-- 日付の列は日だけです。時刻の付いた期限は、同じ日のあいだ、このアプリの時刻のまま残ります
-- 担当者を送れるのは、Slack のユーザーだけです。いない人は Slack に送らず、このアプリだけの担当として残ります
-- 選択肢にないラベルは Slack に送らず、このアプリだけのラベルとして残ります。選択肢は Slack で足します
-- リストにない列に当たる項目と、進捗・予想工数・親タスクは同期せず、このアプリの値のまま残ります
-- このアプリでタスクを消しても、Slack リストの項目は残ります。次の同期からも取り込みません。つないだワークスペースの外へ移したタスクは、Slack リストの項目を削除します。Slack で消した項目は、このアプリでも消えます
-- 両方で同じ項目を変えていたら、Slack の値にして知らせます。このアプリの値は変更履歴に残ります
+Slack has no API to list lists, so add a later list with “連携を追加” and its URL again.
+
+As with CalDAV, local changes are sent after a short wait and Slack is checked every minute. Reconnecting, pausing and removing work like [CalDAV accounts](caldav.md).
+
+## Fields
+
+One item is one task. Columns are matched by type and by words in the name, ignoring case.
+
+| Kind | Words |
+| --- | --- |
+| Description | description, note, 説明, メモ, 詳細, 内容 |
+| Status | status, 状態, ステータス, 進捗 |
+| Priority | priority, 優先 |
+| Start | start, 開始 |
+| Labels | tag, タグ, カテゴリ, category, label, ラベル |
+
+| App | Slack list |
+| --- | --- |
+| Title | Leftmost name column |
+| Description | Text column with a description name, else the first text column |
+| Status | Done check of the ToDo column and a select with a status name. Checked is done, or canceled with a cancel option. Unchecked reads the option, with in progress names as in progress. |
+| Priority | Select with a priority name. High and 高 high, Medium and 中 normal, Low and 低 low. |
+| Start | Date column with a start name |
+| Due | Due of the ToDo column, or a date column that is not the start |
+| Assignees | Assignee of the ToDo column or a people column, matched by email when readable |
+| Labels | Select with a label name |
+| URL | List URL with `?record_id=<ID>` |
+
+| Topic | Behavior |
+| --- | --- |
+| Sending status | Done and canceled check the item and pick the matching option. Without in progress or cancel options, not started and done options are used and the app keeps its status. |
+| Dates | Days only. A due time stays in the app while the day matches. |
+| Assignees | Slack users only. Others stay in the app only. |
+| Labels | Missing options stay as app labels. Add options in Slack. |
+| Not synced | Fields without a column, progress, estimate and parent |
+| Deleting | A task deleted in the app leaves the item and is not imported again. A task moved out of the synced workspace deletes the item. Items deleted in Slack disappear from the app. |
+| Conflicts | Slack wins and you are notified. The app value stays in the history. |

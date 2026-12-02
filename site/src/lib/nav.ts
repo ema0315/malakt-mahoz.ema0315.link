@@ -1,5 +1,6 @@
 export const REPO = 'ema0315/malakt-mahoz';
 export const REPO_URL = `https://github.com/${REPO}`;
+export const SITE_REPO_URL = 'https://github.com/ema0315/malakt-mahoz.ema0315.link';
 export const APP_NAME = 'Malakt Mahoz';
 
 export type Kind = 'doc' | 'install';
@@ -28,22 +29,22 @@ export interface Tab {
 export const TABS: Tab[] = [
 	{
 		id: 'docs',
-		label: 'ドキュメント',
+		label: 'Docs',
 		base: '/docs',
-		title: 'ドキュメント',
+		title: 'Docs',
 		groups: [
 			{
-				title: 'はじめに',
+				title: 'Getting Started',
 				pages: [
-					{ slug: 'install', label: 'インストール', kind: 'install' },
+					{ slug: 'install', label: 'Install', kind: 'install' },
 					{ slug: 'update' },
-					{ slug: 'startup', label: 'スタートアップ' },
+					{ slug: 'startup' },
 					{ slug: 'profiles' },
 					{ slug: 'lock' }
 				]
 			},
 			{
-				title: 'タスク管理',
+				title: 'Tasks',
 				pages: [
 					{ slug: 'timing' },
 					{ slug: 'repeat' },
@@ -65,7 +66,7 @@ export const TABS: Tab[] = [
 				]
 			},
 			{
-				title: '同期と取り込み',
+				title: 'Sync and Import',
 				pages: [
 					{ slug: 'caldav' },
 					{ slug: 'notion' },
@@ -82,13 +83,13 @@ export const TABS: Tab[] = [
 	},
 	{
 		id: 'dev',
-		label: '開発者',
+		label: 'Developers',
 		base: '/dev',
-		title: '開発者向け',
+		title: 'Developers',
 		groups: [
 			{
-				title: '拡張',
-				pages: [{ slug: 'plugins' }, { slug: 'api' }]
+				title: 'Extend',
+				pages: [{ slug: 'plugins' }]
 			}
 		]
 	}

@@ -1,12 +1,16 @@
-# 自動アップデート
+# Auto Update
 
-GitHub Releases から入れたアプリと、ワンライナーで入れたアプリで動きます。ソースからビルドしたものでは動きません。
+Works for apps installed from GitHub Releases or with the one-line installer. Apps built from source do not update.
 
-- 起動したときと、そのあと 6 時間ごとに、GitHub Releases の最新のリリースを見に行きます。見に行く先はここだけです。つながらなければ、次の回に見に行きます
-- 今より新しい版があれば、この OS 用のファイルを裏で取ってきて、同じリリースの `SHA256SUMS` と合うことを確かめます。合わなければ捨てて、画面に出します
-- 最後のウィンドウを閉じたとき（終了のとき）に、新しい版に入れ替えます。次に起動すると新しい版です。取ってきてある間は上のバーにボタンが出て、押すとその場で入れ替えて起動し直します
-- macOS は `.app` ごと、Windows と Linux は実行ファイルを入れ替えます。アプリを置いた場所に書き込めないとき（管理者しか書けないフォルダーなど）は入れ替えられず、次の起動で画面に出します。その版は見送り、次の版でもう一度試します
-- macOS で、ダウンロードしたフォルダーから動かしているときは入れ替えられません。「アプリケーション」フォルダーへ移してから使ってください
-- 取ってきた新しい版は、データベースの隣の `update` フォルダーに 1 つだけ置き、入れ替えたら消します
-- アプリを 2 つ同時に動かしていても、取ってくるのと入れ替えるのは片方だけです（`update` フォルダーの隣の `update.lock` で順番を決めます）
-- 右上の歯車で開く「設定」の「一般」の「アップデート」で無効にできます。無効にすると、取ってきた版を消し、どこにも見に行きません。今動いている版は、「設定」の左のいちばん下に出ます
+| Step | Behavior |
+| --- | --- |
+| Check | At launch and every 6 hours, the app checks the latest GitHub release. On a network error it tries again next time. |
+| Download | A newer version for this OS is downloaded in the background and checked against `SHA256SUMS` of the same release. A mismatch is discarded and shown on screen. |
+| Install | The new version replaces the app when the last window closes. While a download waits, a button in the top bar installs it and restarts right away. |
+| Target | macOS replaces the whole `.app`. Windows and Linux replace the executable. |
+| No write access | If the app folder is not writable, the install is skipped and shown at the next launch. The next version tries again. |
+| macOS Downloads | An app running from the download folder cannot update. Move it to “アプリケーション” first. |
+| Storage | One downloaded version sits in the `update` folder next to the database and is removed after the install. |
+| Two instances | Only one instance downloads and installs, ordered by `update.lock`. |
+
+Turn it off in “設定” › “一般” › “アップデート”. Turning it off removes the downloaded version and stops all checks. The running version appears at the bottom left of “設定”.

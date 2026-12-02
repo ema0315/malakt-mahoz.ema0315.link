@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { APP_NAME, REPO_URL } from '#lib/nav.js';
+	import { APP_NAME, SITE_REPO_URL } from '#lib/nav.js';
 	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 	import CopyMarkdown from './CopyMarkdown.svelte';
@@ -8,8 +8,7 @@
 
 	let { data }: { data: any } = $props();
 	const page = $derived(data.page);
-	const generated = $derived(page.source.startsWith('api/generated/'));
-	const sourceUrl = $derived(`${REPO_URL}/${generated ? 'blob' : 'edit'}/main/${page.source}`);
+	const sourceUrl = $derived(`${SITE_REPO_URL}/edit/main/content/${page.source}`);
 </script>
 
 <svelte:head>
@@ -38,21 +37,21 @@
 			<div class="grid gap-3 sm:grid-cols-2">
 				{#if data.prev}
 					<a href={data.prev.url} class="group flex flex-col gap-0.5 rounded-lg border p-3 transition-colors hover:bg-accent">
-						<span class="flex items-center gap-1 text-xs text-muted-foreground"><ChevronLeftIcon class="size-3.5" />前</span>
+						<span class="flex items-center gap-1 text-xs text-muted-foreground"><ChevronLeftIcon class="size-3.5" />Previous</span>
 						<span class="font-bold">{data.prev.label}</span>
 					</a>
 				{:else}<span></span>{/if}
 				{#if data.next}
 					<a href={data.next.url} class="group flex flex-col items-end gap-0.5 rounded-lg border p-3 text-right transition-colors hover:bg-accent">
-						<span class="flex items-center gap-1 text-xs text-muted-foreground">次<ChevronRightIcon class="size-3.5" /></span>
+						<span class="flex items-center gap-1 text-xs text-muted-foreground">Next<ChevronRightIcon class="size-3.5" /></span>
 						<span class="font-bold">{data.next.label}</span>
 					</a>
 				{/if}
 			</div>
 			<div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-				<span>最終更新: {page.updated ?? 'まだコミットしていません'}</span>
+				<span>Updated {page.updated ?? 'uncommitted'}</span>
 				<a class="underline underline-offset-2 hover:text-foreground" href={sourceUrl} target="_blank" rel="noopener">
-					{generated ? 'GitHub で見る' : 'GitHub で編集'}（{page.source}）
+					Edit on GitHub
 				</a>
 			</div>
 		</footer>

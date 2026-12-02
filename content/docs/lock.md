@@ -1,21 +1,27 @@
-# ロック
+# Lock
 
-ロックを有効にすると、アプリを開くときと、ロックしたあとに、OS のパスキー（Windows Hello、Touch ID、fprintd）を求めます。秘密は何も保存しません。
+With the lock on, the app asks for the OS passkey at launch and after locking. Windows uses Windows Hello, macOS uses Touch ID and Linux uses fprintd. No secret is stored.
 
-設定は右上の歯車で開く「設定」の「セキュリティ」の「ロック」にあります。
+The settings are in “設定” › “セキュリティ” › “ロック”.
 
-![「設定」の「セキュリティ」のロックの項目](images/lock-setting.webp)
+![](images/lock-setting.webp)
 
-| 項目 | 内容 |
+| Setting | Values |
 | --- | --- |
-| ロック | 「なし」か「パスキー」。変えるときにパスキーを求めます |
-| 自動でロック | キーやマウスの操作がないまま、この時間が過ぎたらロックします。しない / 1・5・10・15・30 分 / 1・2 時間。標準は「しない」 |
-| ロック中の通知 | ロック中の OS の通知に出すもの。「タイトルを出す」（標準）か「タイトルを出さない」 |
+| ロック | “なし” or “パスキー”. Changing it asks for the passkey. |
+| 自動でロック | Locks after this long without key or mouse input. Never, 1, 5, 10, 15 or 30 minutes, 1 or 2 hours. Default: never. |
+| ロック中の通知 | What OS notices show while locked. Default “タイトルを出す”, or “タイトルを出さない”. |
 
-- 「今すぐロック」は「設定」の「セキュリティ」の「ロック」、ウィンドウの上のバーの右クリックの「ロックする」、`Ctrl + Shift + L`（macOS は `⇧⌘L`）です。キーはターミナルやアプリ内ブラウザのページを見ているときも使えます（`Ctrl + L` はシェルとターミナルの「画面を消す」）
-- ロックが無効なときに「ロックする」を押すと、「設定」の「セキュリティ」の「ロック」を開きます
-- 操作は、アプリのどのウィンドウ（AI bot やシェルの別ウィンドウも）のキーとマウスを数えます。PC がスリープしていた時間も、操作がない時間に入ります
-- ロック中も、期限の通知（[docs/notices.md](notices.md)）や完了報告などの通知は OS の通知に出ます。コメントの本文はロック中は出しません。「タイトルを出さない」にすると「新しい通知があります」だけを出します
-- ロック中に通知を押すとパスキーを求め、解除したらそのタスクを開きます
-- ロック中も、[定期チェック](ai.md)は動きます。進展があれば、AI がタスクにコメントします
-- AI bot からも変えられます（`lock` ツールの `set_options`）
+## Locking Now
+
+Use “今すぐロック” in the lock settings, “ロックする” in the right-click menu of the top bar, or `Ctrl + Shift + L`. On macOS the key is `⇧⌘L`. The key also works in the terminal and the in-app browser. Clearing the terminal is `Ctrl + L`. With the lock off, “ロックする” opens the lock settings.
+
+## While Locked
+
+| Topic | Behavior |
+| --- | --- |
+| Idle time | Counted from keys and mouse in every window of the app, bot and shell windows included. Sleep time counts as idle. |
+| Notices | [Due notices](notices.md) and done reports still reach the OS. Comment text is hidden. With “タイトルを出さない”, only “新しい通知があります” appears. |
+| Clicking a notice | Asks for the passkey, then opens the task. |
+| Check-ins | [Check-ins](ai.md) keep running and comment on tasks with progress. |
+| AI | Bots change these settings with `set_options` of the `lock` tool. |

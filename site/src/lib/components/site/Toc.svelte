@@ -26,8 +26,8 @@
 </script>
 
 {#if headings.length}
-	<nav aria-label="このページ" class="text-sm">
-		<div class="mb-3 text-xs tracking-wider text-muted-foreground">このページ</div>
+	<nav aria-label="On this page" class="text-sm">
+		<div class="mb-3 text-xs tracking-wider text-muted-foreground">On this page</div>
 		<ul class="flex flex-col gap-1.5 border-l">
 			{#each headings as h (h.id)}
 				<li>

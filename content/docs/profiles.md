@@ -1,37 +1,43 @@
-# プロファイル
+# Profiles
 
-Chrome のプロファイルのように、データを丸ごと分けて使えます。プロファイルごとに、タスク・ワークスペース・bot・AI の会話・設定・見た目（テーマや書体）・API キー・アプリ内ブラウザのログインが別になります。プロファイルどうしで共有するのは、プロファイルの一覧だけです。
+Profiles split all data, like Chrome profiles. Each profile has its own tasks, workspaces, bots, chats, settings, look, API keys and browser sign-ins. Only the profile list is shared.
 
-上のバーの右の人のアイコンを押すと、プロファイルの一覧が開きます。
+Press the person icon on the right of the top bar to open the profile list.
 
-- 行を押すと、そのプロファイルを別のウィンドウで開きます。別のプロセスで動くので、今のプロファイルの bot や実行は止まりません。もう開いていれば、そのウィンドウが前に出ます
-- 「プロファイルを追加」を押すと、その場に名前の欄が出ます。Enter で足して、そのプロファイルを開きます。Esc で取り消します
-- 行に乗せると出るボタンで、名前の変更・アイコンと色の変更・削除ができます。削除は「はい」を押したときだけで、そのプロファイルのデータはすべて消えます。デフォルトと、今使っているプロファイルは削除できません
-- 最初のプロファイル（デフォルト）は名前なしです。名前を付けることもできます
-
-## アイコン
-
-プロファイルのアイコンと色は、アプリのアイコンの右下に丸い印として付きます。
-
-| OS | 印が付く所 |
+| Action | Behavior |
 | --- | --- |
-| Windows | タスクバーと Alt+Tab のウィンドウのアイコン。プロファイルごとにタスクバーのボタンが分かれます |
-| macOS | Dock のアイコン |
-| Linux（X11） | ウィンドウのアイコン |
+| Click a row | Opens that profile in a new window and process. Bots and runs of the current profile keep going. An open profile comes to the front. |
+| “プロファイルを追加” | A name field appears in place. Enter adds and opens the profile. Esc cancels. |
+| Row buttons | Rename, change icon and color, delete. Delete needs “はい” and removes all data of the profile. The default and the current profile cannot be deleted. |
+| Default profile | Has no name at first. You can name it. |
 
-## 置き場所
+## Icon
 
-| もの | 場所 |
+The icon and color of a profile appear as a dot at the bottom right of the app icon.
+
+| OS | Where |
 | --- | --- |
-| プロファイルの一覧 | OS のデータ用フォルダの `malakt-mahoz/profiles.json` |
-| デフォルトのデータ | `malakt-mahoz/data.sqlite3`（今までと同じ） |
-| ほかのプロファイルのデータ | `malakt-mahoz/profiles/<ID>/data.sqlite3` と、その隣の添付・ブラウザのデータなど |
-| API キーなど | OS のキーチェーンの `malakt-mahoz`（デフォルト）、`malakt-mahoz.<ID>`（ほかのプロファイル） |
+| Windows | Taskbar and Alt+Tab. Each profile gets its own taskbar button. |
+| macOS | Dock |
+| Linux X11 | Window icon |
 
-- コマンドから開くときは `malakt-mahoz --profile <ID>` です。`malakt-mahoz --profile <ID> mcp` のように、コマンドにも付けられます
-- アプリの中のターミナルで動かす Claude Code などの MCP サーバーは、そのウィンドウのプロファイルを使います
-- アクセスキーの画面でコピーする登録のコマンドと MCP の設定（`mcp config` も）には、そのプロファイルを選ぶ環境変数 `MALAKT_MAHOZ_PROFILE` が入ります
-- `--profile` を付けると、アプリの中のターミナルから受け継いだデータベースの場所（`MALAKT_MAHOZ_DB`）より、選んだプロファイルが先になります
-- スタートアップ（[startup.md](startup.md)）はプロファイルごとに登録します
-- 自動アップデートの新しい版の置き場は、すべてのプロファイルで 1 つです（実行ファイルが同じため）
-- 環境変数 `MALAKT_MAHOZ_DATA` で、すべてのプロファイルの親のフォルダを変えられます
+## Storage
+
+| Item | Location |
+| --- | --- |
+| Profile list | `malakt-mahoz/profiles.json` in the OS data folder |
+| Default data | `malakt-mahoz/data.sqlite3` |
+| Other profiles | `malakt-mahoz/profiles/<ID>/data.sqlite3` with attachments and browser data next to it |
+| API keys and tokens | OS keychain. `malakt-mahoz` for the default, `malakt-mahoz.<ID>` for others. |
+
+## Command Line
+
+| Topic | Behavior |
+| --- | --- |
+| Launch | `malakt-mahoz --profile <ID>`. Commands take it too, as in `malakt-mahoz --profile <ID> mcp`. |
+| In-app terminal | Agents there use the profile of the window for MCP. |
+| MCP config | The copied register command and `mcp config` include `MALAKT_MAHOZ_PROFILE`. |
+| Priority | `--profile` wins over `MALAKT_MAHOZ_DB` inherited from the in-app terminal. |
+| Data root | `MALAKT_MAHOZ_DATA` moves the parent folder of all profiles. |
+
+[Startup](startup.md) is registered per profile. All profiles share one auto update download, since they share one executable.

@@ -1,40 +1,44 @@
-# Backlog との同期
+# Backlog Sync
 
-設定の「連携と同期」で「連携を追加」→「Backlog」を選び、「方法」を「同期する」にすると、Backlog のプロジェクトとワークスペースを両方向に同期します。「ファイルから取り込む」は 1 回だけの取り込みです（[import.md](import.md)）。
+In “設定” › “連携と同期”, press “連携を追加”, pick “Backlog” and set “方法” to “同期する” to sync Backlog projects with workspaces both ways. “ファイルから取り込む” is a one-time [import](import.md).
 
-![「方法」を「同期する」にした Backlog の入力欄](images/backlog-form.webp)
+![](images/backlog-form.webp)
 
-## つなぎ方
+## Connect
 
-1. Backlog の「個人設定」→「API」で、メモを付けて API キーを発行し、コピーします
-2. このアプリで「サーバー」にスペースの URL（`bbjl7a6u.backlog.jp` や `bbjl7a6u.backlog.com`）、「API キー」にキーを入れて「次へ」（Enter）を押します。キーは OS のキーチェーンに入れ、データベースとエクスポートには入れません
-3. 参加しているプロジェクト（アーカイブしたものを除く）が並びます。同期するものにチェックを付けて「追加」を押すと、アカウントのワークスペースの下に、プロジェクトの名前のサブワークスペースを作ってつなぎます
-
-つないだあとは CalDAV と同じく、このアプリでタスクを変えると少し待ってから送り、Backlog は 1 分ごとに見に行きます。つなぎ直し・接続しない・外すも、CalDAV のアカウントと同じです（[caldav.md](caldav.md)）。
-
-## 同期するもの
-
-課題 1 件が 1 つのタスクです。
-
-| このアプリ | Backlog |
+| Step | Action |
 | --- | --- |
-| タイトル | 件名 |
-| 説明 | 詳細 |
-| 状態 | 状態。「完了」は完了（完了理由が「対応しない」「無効」「重複」「再現しない」なら中止）。いちばん前の状態（「未対応」）は未着手、ほか（「処理中」「処理済み」と足した状態）は進行中 |
-| 優先度 | 優先度（高・中・低） |
-| 開始・期限 | 開始日・期限日 |
-| 予想工数 | 予定時間 |
-| 親タスク | 親課題 |
-| 担当 | 担当者 |
-| ラベル | カテゴリー |
-| URL | 課題の URL |
+| 1 | In Backlog, issue an API key in “個人設定” › “API” and copy it. |
+| 2 | Enter the space URL in “サーバー” and the key in “API キー”, then press “次へ” or Enter. The space URL looks like `bbjl7a6u.backlog.jp` or `bbjl7a6u.backlog.com`. The key goes to the OS keychain, never to the database or exports. |
+| 3 | Your projects appear, archived ones left out. Check the ones to sync and press “追加”. Each becomes a subworkspace named after the project under the account workspace. |
 
-- このアプリから状態を送るときは、未着手はいちばん前の状態、進行中は「処理中」（なければ 2 番目）、完了と中止は「完了」にします。中止は完了理由を「対応しない」にし、中止から完了に戻すと「対応済み」にします
-- 新しいタスクは、プロジェクトのいちばん前の種別の課題として作り、作ったあとで状態を変えます。状態を変えられなかったときは、作った課題を消して、失敗を画面に出します
-- 担当者は 1 人です。2 人目からと、プロジェクトのメンバーでない人は Backlog に送らず、このアプリだけの担当として残ります
-- プロジェクトにないカテゴリーは送らず、このアプリだけのラベルとして残ります
-- 進捗は同期せず、このアプリの値のまま残ります
-- 期限日は日だけ、予定時間は時間で持ちます。時刻付きの期限や「1 日」の工数は、同じ日・同じ長さのあいだ、このアプリの書き方のまま残ります
-- 優先度を付けていないタスクは、Backlog では「中」になり、このアプリでは付けていないまま残ります
-- このアプリでタスクを消しても、Backlog の課題は残ります。次の同期からも取り込みません。つないだワークスペースの外へ移したタスクは、Backlog の課題を削除します（課題の削除の権限が要ります）。Backlog で消した課題と、ほかのプロジェクトへ移した課題は、このアプリでも消えます
-- 両方で同じ項目を変えていたら、Backlog の値にして知らせます。このアプリの値は変更履歴に残ります
+As with CalDAV, local changes are sent after a short wait and Backlog is checked every minute. Reconnecting, pausing and removing work like [CalDAV accounts](caldav.md).
+
+## Fields
+
+One issue is one task.
+
+| App | Backlog |
+| --- | --- |
+| Title | Summary |
+| Description | Description |
+| Status | Status. “完了” is done, or canceled with the resolutions “対応しない”, “無効”, “重複”, “再現しない”. The first status is not started. Others are in progress. |
+| Priority | High, normal, low |
+| Start, due | Start date, due date |
+| Estimate | Estimated hours |
+| Parent | Parent issue |
+| Assignee | Assignee |
+| Labels | Categories |
+| URL | Issue URL |
+
+| Topic | Behavior |
+| --- | --- |
+| Sending status | Not started is the first status, in progress “処理中”, done and canceled “完了”. Without “処理中”, the second status. Canceled sets “対応しない”, and canceled back to done sets “対応済み”. |
+| New tasks | Created with the first issue type, then the status is set. If that fails, the issue is deleted and the error shown. |
+| Assignees | One. Others and non-members stay in the app only. |
+| Categories | Missing ones stay as app labels. |
+| Progress | Not synced |
+| Dates and hours | Backlog keeps days and hours. A due time or “1 日” estimate stays in app form while the day and length match. |
+| No priority | Normal in Backlog, unset in the app |
+| Deleting | A task deleted in the app leaves the issue and is not imported again. A task moved out of the synced workspace deletes the issue, which needs delete rights. Issues deleted or moved in Backlog disappear from the app. |
+| Conflicts | Backlog wins and you are notified. The app value stays in the history. |

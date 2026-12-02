@@ -1,11 +1,15 @@
 <script lang="ts">
 	import './layout.css';
+	import { onNavigate } from '$app/navigation';
 	import { ModeWatcher } from 'mode-watcher';
+	import { crossfade } from '#lib/transition.js';
 	import Header from '#lib/components/site/Header.svelte';
 	import Search from '#lib/components/site/Search.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
+
+	onNavigate((navigation) => crossfade(navigation, document));
 </script>
 
 <svelte:head>
@@ -17,7 +21,7 @@
 <a
 	href="#main"
 	class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:shadow"
-	>本文へ</a
+	>Skip to content</a
 >
 <Header tabs={data.tabs} />
 <main id="main">

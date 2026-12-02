@@ -1,51 +1,53 @@
-# 期限の通知
+# Notices
 
-期限が近づいたタスクを、アプリの通知（ベル）と OS の通知で知らせます。知らせるのは、自分が担当のタスクと担当者のいないタスクで、未完了のものだけです。
+Due tasks appear in the bell and as OS notifications. Only open tasks assigned to you or to nobody count.
 
-## いつ知らせるか
+## Due Timing
 
-右上の歯車で開く「設定」の「通知」で選びます。どれもいくつでも選べ、何も選ばなければ知らせません。
+Choose in “設定” › “通知”. Any number of choices. No choice means no notice.
 
-| 項目 | 選べるもの | 標準 |
+| Setting | Values | Default |
 | --- | --- | --- |
-| 時刻つきの期限 | 期限ちょうど / 5・10・15・30 分前 / 1・2 時間前 / 1・2 日前 / 1 週間前 | 期限ちょうど |
-| 日付だけの期限 | 当日 / 前日 / 2 日前 / 1 週間前 | 当日 |
-| 日付だけの期限の時刻 | 0:00 / 6:00 / 7:00 / 8:00 / 9:00 / 10:00 / 12:00 / 18:00 | 9:00 |
+| Due with time | At due, 5, 10, 15, 30 minutes, 1, 2 hours, 1, 2 days, 1 week before | At due |
+| Due date only | Same day, 1 day, 2 days, 1 week before | Same day |
+| Time for date only | 0:00, 6:00, 7:00, 8:00, 9:00, 10:00, 12:00, 18:00 | 9:00 |
 
-![「設定」の「通知」の期限の項目](images/notices-due.webp)
+![](images/notices-due.webp)
 
-- タスクごとに変えるときは、タスクの詳細の「通知」のメニューで選びます。「標準に合わせる」で全体の標準に戻ります。時刻つきの期限と日付だけの期限は別々に覚えるので、期限の時刻を消しても、日付だけの期限の側は標準のままです
-- 通知の文は、残りの時間に合わせて「期限まであと 5 分です」「期限は明日の 18:00 です」「期限は今日です」のようになります
-- アプリを閉じている間に知らせる時刻が過ぎていたら、開いたときに、そのうちいちばん新しいものを 1 回だけ知らせます。期限の日を過ぎたものは知らせません
-- 期限を変えると、新しい期限で知らせ直します
-- OS のリマインダーとの連携（[docs/reminders.md](reminders.md)）を使っているときは、リマインダーの通知も同じ時刻に出ます
-- ロック中も OS の通知は出ます（[docs/lock.md](lock.md)）
-- AI bot と MCP からも変えられます（`get_due_alerts` / `set_due_alerts`）
-- タスクごとの設定はエクスポートの zip に入り、取り込むと戻ります。全体の標準は入りません
+| Topic | Behavior |
+| --- | --- |
+| Per task | Pick in “通知” of the task detail. “標準に合わせる” returns to the default. Due with time and date only are kept apart. |
+| Text | Follows the time left: “期限まであと 5 分です”, “期限は明日の 18:00 です”, “期限は今日です”. |
+| App closed | On launch, only the newest missed notice appears. Past due dates are skipped. |
+| Due change | Notices follow the new due date. |
+| [Reminders](reminders.md) | Their alerts come at the same time. |
+| [Lock](lock.md) | OS notices still appear. |
+| AI and MCP | `get_due_alerts` and `set_due_alerts`. |
+| Export | Per task settings are exported. The global default is not. |
 
-## タイマーとポモドーロ
+## Timer and Pomodoro
 
-タイマー（[docs/timer.md](timer.md)）のカウントダウンが 0 になったときと、ポモドーロ（[docs/pomodoro.md](pomodoro.md)）の段が時刻どおりに終わったときも、アプリの通知と OS の通知に 1 回出ます。
+A [timer](timer.md) reaching 0 and a [pomodoro](pomodoro.md) step ending on time each make one notice.
 
-- 文は「タイマーが終わりました」（2 行目に長さ）と「作業が終わりました」（2 行目に次の段）です
-- 通知を押すと、タイマーかポモドーロのウィンドウが手前に出ます
-- AI bot や MCP から動かしたタイマーでも同じです。アプリを閉じている間に終わったものは、次に開いたときに出ます
-- 「次の段へ」で飛ばした段や、リセットしたタイマーでは出ません
+| Topic | Behavior |
+| --- | --- |
+| Text | Timer: “タイマーが終わりました” with the length. Pomodoro: “作業が終わりました” with the next step. |
+| Click | Brings the timer or pomodoro window to the front. |
+| AI and MCP | Timers started by bots or MCP notify too. One that ended while the app was closed appears at the next launch. |
+| No notice | Steps skipped with “次の段へ” and reset timers. |
 
-## ほかの人の完了
+## Done by Others
 
-ほかの人が完了チケット（[docs/tickets.md](tickets.md)）で完了を報告すると、通知に出します。「設定」の「通知」で、どの完了を知らせるかを選べます。
+When someone reports done with a [done ticket](tickets.md), a notice appears. Choose which in “設定” › “通知”.
 
-| 項目 | 選べるもの | 標準 |
+| Setting | Values | Default |
 | --- | --- | --- |
-| ほかの人の完了 | オン / オフ | オン |
-| 知らせるとき | 1 人ずつ（1 人が自分の分を完了にするたび） / タスクが完了したとき | 1 人ずつ |
-| 完了にした人の役 | R・A・C・I（いくつでも、1 つ以上） | すべて |
-| 知らせる担当者 | 担当者ごとに入れる・外す | 全員 |
-| 知らせるワークスペース | ワークスペースごとに入れる・外す（外すとサブワークスペースのタスクも知らせない） | すべて |
+| ほかの人の完了 | On, off | On |
+| When | Each person's share, or the whole task | Each share |
+| Roles | One or more of R, A, C, I | All |
+| Assignees | Each on or off | All |
+| Workspaces | Each on or off. Off also hides subworkspaces. | All |
 
-![「設定」の「通知」のほかの人の完了の項目](images/notices-done.webp)
+![](images/notices-done.webp)
 
-- オフにしても、報告のコメントと完了はそのまま入ります。報告の中のメンションは、メンションの通知として出ます
-- AI bot と MCP からも変えられます（`get_done_notices` / `set_done_notices`）
-- 全体の設定なので、エクスポートの zip には入りません
+With it off, report comments and done states still arrive. Mentions in a report notify as mentions. AI and MCP use `get_done_notices` and `set_done_notices`. These global settings are not exported.

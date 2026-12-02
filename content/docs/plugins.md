@@ -1,20 +1,20 @@
-# プラグイン
+# Plugins
 
-プラグインで、タスクやワークスペースの右クリックのメニューのコマンド、プラグインの設定、タスクの詳細の欄、タスクの一覧の列、アプリの中の AI と MCP のツールを足せます。プラグインは [WebAssembly](https://webassembly.org/)（WASM）で、[Extism](https://extism.org/) の上で動きます。アプリの操作には、MCP やアプリの中の AI と同じツール（[docs/api.md](api.md)）を使います。
+Plugins add right-click commands on tasks and workspaces, plugin settings, task detail fields, task list columns, and tools for the app AI and MCP. A plugin is [WebAssembly](https://webassembly.org/) running on [Extism](https://extism.org/). Plugins drive the app with the same [tools](https://github.com/ema0315/malakt-mahoz/blob/main/docs/api.md) as MCP and the app AI.
 
-![タスクの右クリックのメニューに出た「Markdown でコピー」](images/plugins-task-menu.webp)
+![](images/plugins-task-menu.webp)
 
-## 置く場所
+## Location
 
-フォルダーの直下に、プラグインごとのフォルダー（`plugin.toml` と WASM のファイル）を置きます。
+Each plugin is a folder holding `plugin.toml` and a WASM file, placed directly inside a plugin folder.
 
-| フォルダー | 変え方 |
+| Folder | Control |
 | --- | --- |
-| `~/.malakt-mahoz/plugins`（標準） | 設定の「プラグイン」でオフにできる。データベースのフォルダーとは別 |
-| 設定で足したフォルダー | 設定の「プラグイン」の「フォルダーを追加」。いくつでも足せる |
-| 環境変数 `MALAKT_MAHOZ_PLUGINS` のフォルダー | OS のパスの区切り（macOS・Linux は `:`、Windows は `;`）で複数 |
+| Default `~/.malakt-mahoz/plugins` | Can be turned off in “設定” › “プラグイン”. Separate from the database folder. |
+| Folders added in settings | “フォルダーを追加” in “設定” › “プラグイン”, any number |
+| `MALAKT_MAHOZ_PLUGINS` | Several folders split by the OS path separator, `:` on macOS and Linux, `;` on Windows |
 
-上の表の順に読み、同じ ID のプラグインがあれば先に見つけたものを使います。
+Folders are read in table order. For plugins with the same ID, the first one found wins.
 
 ```
 ~/.malakt-mahoz/plugins/
@@ -23,125 +23,121 @@
     plugin.wasm
 ```
 
-![設定の「プラグイン」の一覧とフォルダー](images/plugins-settings.webp)
+![](images/plugins-settings.webp)
 
-## 有効にする
+## Enabling
 
-見つけたプラグインは、最初は無効です。設定の「プラグイン」でスイッチを押すと、プラグインに許すこと（権限）、コマンドの場所、詳細の欄、一覧の列、AI と MCP のツールが出ます。「有効にする」を押すと有効になります。ロックが有効なら、パスキーでも確かめます。
+Found plugins start disabled. The switch in “設定” › “プラグイン” shows the requested rights, command places, detail fields, list columns and AI and MCP tools. “有効にする” enables the plugin. With the lock on, the passkey is asked too.
 
-![有効にするときの確認（権限とコマンドの場所）](images/plugins-approve.webp)
+![](images/plugins-approve.webp)
 
-有効にしたときの `plugin.toml` と WASM の中身（ハッシュ）を覚えます。そのあとでファイルが変わったら「変更あり」になり、もう一度有効にするまで動きません。
+Enabling records hashes of `plugin.toml` and the WASM. If a file changes later, the plugin shows “変更あり” and stays off until enabled again.
 
 ## plugin.toml
 
 ```toml
-id = "task-markdown"          # 英小文字・数字・-（64 文字まで）。承認はこの ID で覚える
-name = "Markdown でコピー"     # 1〜60 文字
+id = "task-markdown"          # up to 64 lowercase letters, digits and -. Approval is tied to it.
+name = "Copy as Markdown"     # 1 to 60 characters
 version = "1.0.0"
-api = 1                       # 使う API の版。今は 1
-description = "タスクとサブタスクを Markdown のチェックリストにしてコピーする"
-permissions = ["read"]        # read・write
-wasm = "plugin.wasm"          # 省くと plugin.wasm。plugin.toml のフォルダーの中のファイル
+api = 1                       # API version, currently 1
+description = "Copy a task and its subtasks as a Markdown checklist"
+permissions = ["read"]        # read, write
+wasm = "plugin.wasm"          # file in the plugin.toml folder, plugin.wasm when omitted
 
 [[commands]]
-id = "copy"                   # 英小文字・数字・-
-title = "Markdown でコピー"    # メニューに出す名前
-on = "task"                   # task（タスクの右クリック）・workspace（ワークスペースの右クリック）
+id = "copy"                   # lowercase letters, digits and -
+title = "Copy as Markdown"    # menu label
+on = "task"                   # task or workspace right-click menu
 
-[[settings]]                  # 設定の「プラグイン」のつまみのボタンで変える項目
-id = "due"                    # 英小文字・数字・-
-title = "期限を付ける"
-type = "toggle"               # toggle（オンとオフ）・text（文字、1000 文字まで）・select（options から選ぶ）
-default = true                # 省くと toggle はオフ、text は空、select は options の最初
+[[settings]]                  # items edited with the knob in plugin settings
+id = "due"                    # lowercase letters, digits and -
+title = "Include due date"
+type = "toggle"               # toggle, text up to 1000 characters, or select from options
+default = true                # off, empty or the first option when omitted
 
 [[settings]]
 id = "bar"
-title = "進み具合の印"
+title = "Progress mark"
 type = "select"
 options = ["■□", "●○"]
 
-[[fields]]                    # タスクの詳細の「説明」の下に出す欄
+[[fields]]                    # field under the description in the task detail
 id = "progress"
-title = "サブタスクの進み具合"
+title = "Subtask progress"
 
-[[columns]]                   # タスクの一覧（表）の右に足す列
+[[columns]]                   # column added to the right of the task table
 id = "subtasks"
-title = "サブタスク"
+title = "Subtasks"
 
-[[tools]]                     # アプリの中の AI と MCP に出すツール
-name = "checklist"            # 英小文字・数字・_。AI と MCP には「<プラグインの id>__<name>」で出る
-description = "タスクとサブタスクを Markdown のチェックリストにする"
-[tools.input]                 # 引数の JSON Schema（type = "object"）。省くと引数なし
+[[tools]]                     # tool for the app AI and MCP
+name = "checklist"            # lowercase letters, digits and _. Shown as <plugin id>__<name>.
+description = "Turn a task and its subtasks into a Markdown checklist"
+[tools.input]                 # JSON Schema of a type = "object" argument, none when omitted
 type = "object"
 required = ["task_id"]
 [tools.input.properties.task_id]
 type = "string"
 ```
 
-書いていない項目があると読み込みません。設定の「プラグイン」に、どのファイルの何が正しくないかが出ます。
+Unknown keys stop the plugin from loading. “設定” › “プラグイン” names the file and the bad entry.
 
-| 権限 | 呼べるツール |
+| Right | Tools |
 | --- | --- |
-| `read` | `list_` と `get_` で始まるもの |
-| `write` | それ以外（作る・書き換える・削除する） |
+| `read` | Names starting with `list_` and `get_` |
+| `write` | Create, edit, delete and the rest |
 
-PC のファイルを読むツール（`add_attachment`、`add_schedule_attachment`）と、アプリの中の AI だけのツール（シェル、GitHub、Slack）は呼べません。プラグインは、ファイルとネットワークにも触れられません。WASI は付けますが、フォルダーを渡さず、ネットワークも許しません（使えるのは時計と乱数など）。HTTP の関数は付けません。
+Plugins cannot call `add_attachment` and `add_schedule_attachment`, which read local files, or the app AI only tools for shell, GitHub and Slack. Plugins have no file or network access. WASI is linked with no folders and no network, so only the clock and random numbers work. No HTTP functions are linked.
 
-## 設定
+## Settings
 
-`[[settings]]` があるプラグインは、設定の「プラグイン」の行につまみのボタンが出ます。押すと設定の画面が開き、オンとオフはスイッチ、文字は入力欄（Enter か、ほかを押したときに保存）、選ぶものはメニューで変えます。値は変えた項目だけを保存するので、画面を開いている間に AI がほかの項目を変えても、古い値に戻しません。保存先はプラグインごとの設定 `plugins.values.<id>` です。
+Plugins with `[[settings]]` get a knob button on their row in “設定” › “プラグイン”. It opens a settings screen with switches, text fields and menus. Text saves on Enter or when focus leaves. Only changed items are saved, so changes the AI makes meanwhile are kept. Values live in `plugins.values.<id>`.
 
-設定の値は、どの関数の入力にも `settings`（項目の id → 値。保存していない項目は `default`）で渡ります。
+Every function input carries `settings`, mapping item IDs to values, with `default` for unsaved items.
 
-## 中身（ABI）
+## Function Contract
 
-WASM は、使うものの関数を出します。入力と出力は JSON です。出力にほかの項目があると失敗にします。
+The WASM exports the functions it uses. Input and output are JSON. Unknown output keys are an error.
 
-| 関数 | いつ呼ぶか | 入力 | 出力 |
+| Function | Called | Input | Output |
 | --- | --- | --- | --- |
-| `command` | 右クリックのコマンドを押したとき | `{"command": "<コマンドの id>", "task_id": "…", "settings": {…}}`（`on = "task"`）か `{"command": "…", "workspace_id": "…", "settings": {…}}`（`on = "workspace"`） | `{"notice": "画面に出す知らせ", "copy": "クリップボードに入れる文字"}`。どちらも省けます。空の出力でもかまいません |
-| `field` | 詳細を開いたとき、データが変わったとき | `{"field": "<欄の id>", "task_id": "…", "settings": {…}}` | `{"markdown": "欄に出す Markdown"}`。`null` か空なら欄を出しません |
-| `column` | 一覧を出したとき、一覧かデータが変わったとき | `{"column": "<列の id>", "task_ids": ["…"], "settings": {…}}`（今出ているタスク） | `{"values": {"<タスクの id>": "セルの文字（200 文字まで）"}}`。ないタスクのセルは空 |
-| `tool` | AI か MCP がツールを呼んだとき | `{"tool": "<ツールの name>", "args": {…}, "settings": {…}}` | ツールの結果として返す文字（ふつうは JSON）。空なら `{}` |
+| `command` | Right-click command pressed | `{"command": "<command id>", "task_id": "…", "settings": {…}}` for `on = "task"`, `workspace_id` for `on = "workspace"` | `{"notice": "text shown on screen", "copy": "text for the clipboard"}`. Both optional, empty output allowed. |
+| `field` | Detail opened or data changed | `{"field": "<field id>", "task_id": "…", "settings": {…}}` | `{"markdown": "Markdown for the field"}`. `null` or empty hides the field. |
+| `column` | List shown, list or data changed | `{"column": "<column id>", "task_ids": ["…"], "settings": {…}}` for visible tasks | `{"values": {"<task id>": "cell text up to 200 characters"}}`. Missing tasks get empty cells. |
+| `tool` | The AI or MCP called the tool | `{"tool": "<tool name>", "args": {…}, "settings": {…}}` | Text returned as the tool result, usually JSON. Empty means `{}`. |
 
-詳細の欄と一覧の列は描くたびに作り直すので、`write` の権限があっても読むツールだけを呼べます。一覧の列は、表の幅に入る分だけ出し、入らない列は出しません。見出しにホバーすると、プラグインの名前が出ます。列を作れなかったときは、見出しが赤くなり、画面のエラーに理由が出ます。
+Fields and columns rebuild on every draw, so they call only read tools even with `write`. Columns show as the table width allows. Hovering a header shows the plugin name. A failed column turns its header red with the reason in the screen errors.
 
-アプリの操作は、ホストの関数 `call_tool`（名前空間 `extism:host/user`）で行います。
+The app is driven through the host function `call_tool` in namespace `extism:host/user`. Input is `{"name": "get_task", "args": {"id": "…"}}`. The answer is `{"ok": <tool result>}` or `{"error": "<text>"}`.
 
-- 入力: `{"name": "get_task", "args": {"id": "…"}}`
-- 返事: `{"ok": <ツールの結果>}` か `{"error": "<文>"}`
+`malakt-mahoz api` prints tool names and arguments. Each write call is one `Ctrl/⌘ + Z` step, and the history records the plugin name.
 
-ツールの名前と引数は `malakt-mahoz api` で出せます。書き込みは、ツールの呼び出し 1 回ずつ元に戻す段になり（`Ctrl/⌘ + Z`）、変更履歴にはプラグインの名前が残ります。
+One call may take 5 seconds and 64 MiB. Waiting for `call_tool` does not count toward the 5 seconds. A failed command shows the plugin, command and reason on screen. A failed field shows the reason in the field.
 
-1 回の呼び出しは 5 秒（`call_tool` でアプリの返事を待つ間は数えません）、メモリ 64 MiB までで、超えたら止めます。コマンドが失敗したら、画面にプラグインの名前とコマンドと理由が出ます。欄が失敗したら、欄に理由が出ます。
+## Building
 
-## 作り方
-
-Extism の PDK がある言語で作れます。見本は Rust です（[examples/plugins/task-markdown](https://github.com/ema0315/malakt-mahoz/tree/main/examples/plugins/task-markdown)）。
+Any language with an Extism PDK works. The sample is Rust in [examples/plugins/task-markdown](https://github.com/ema0315/malakt-mahoz/tree/main/examples/plugins/task-markdown).
 
 ```sh
-mise run plugin-example     # 見本をビルドして plugin.wasm を作り直す
+mise run plugin-example     # build the sample and rebuild plugin.wasm
 ```
 
-| 言語 | PDK | WASM にするもの |
+| Language | PDK | Build |
 | --- | --- | --- |
 | Rust | [extism-pdk](https://github.com/extism/rust-pdk) | `cargo build --target wasm32-unknown-unknown` |
-| Go | [go-pdk](https://github.com/extism/go-pdk) | [TinyGo](https://tinygo.org/)（`tinygo build -target wasip1 -buildmode=c-shared`）。ふつうの Go（1.24 以降、`GOOS=wasip1 go build -buildmode=c-shared`）でも作れるが、ファイルが大きくなる |
+| Go | [go-pdk](https://github.com/extism/go-pdk) | `tinygo build -target wasip1 -buildmode=c-shared` with [TinyGo](https://tinygo.org/). Go 1.24 and later also build with `GOOS=wasip1 go build -buildmode=c-shared`, with larger files. |
 | JavaScript | [js-pdk](https://github.com/extism/js-pdk) | `extism-js` |
-| ほか | Zig、C、AssemblyScript、.NET、Haskell | 各 PDK の手順 |
+| Others | Zig, C, AssemblyScript, .NET, Haskell | Steps of each PDK |
 
-## アプリの大きさ
+## App Size
 
-Extism（Wasmtime）を入れたことで、アプリの実行ファイルは約 15 MB 大きくなりました。コンパイルしたプラグインのキャッシュはディスクに置きません。
+Extism with Wasmtime adds about 15 MB to the executable. Compiled plugins are not cached on disk.
 
-## AI から
+## AI Control
 
-アプリの中の AI は `list_plugins`、`run_plugin_command`、`set_plugin_enabled`、`plugin_folder`、`set_plugin_default_folder`、`set_plugin_setting` を使えます。有効にするときは承認の画面を出し、ユーザーが「有効にする」を押したときだけ有効になります。
+The app AI uses `list_plugins`, `run_plugin_command`, `set_plugin_enabled`, `plugin_folder`, `set_plugin_default_folder` and `set_plugin_setting`. Enabling shows the approval screen, and only your “有効にする” enables a plugin.
 
-## プラグインのツール
+## Plugin Tools
 
-有効なプラグインの `[[tools]]` は、アプリの中の AI と MCP（`tools/list`）に `<プラグインの id>__<name>` の名前で出ます。説明の頭には「プラグイン「<name>」のツール。」が付きます。呼ばれると関数 `tool` が動き、その出力が AI と MCP への結果になります。プラグインが呼ぶツールは、ほかの関数と同じく権限の分だけです。
+`[[tools]]` of enabled plugins appear in the app AI and in MCP `tools/list` as `<plugin id>__<name>`. Descriptions start with a note naming the plugin. A call runs the `tool` function, and its output is the result. Tools called from the plugin follow its rights.
 
-- 毎日の声かけのような読むだけの実行と、MCP の読み取りのみの接続では、`write` の権限がないプラグインのツールだけを使えます
-- 無効にしたプラグインと、有効にしたあとでファイルが変わったプラグインのツールは出ません。呼ばれたら、そう返します
+Read only runs like daily check-ins and read only MCP connections get only tools of plugins without `write`. Disabled plugins and plugins changed after enabling show no tools and say so when called.
