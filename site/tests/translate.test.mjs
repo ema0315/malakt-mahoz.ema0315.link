@@ -2,16 +2,47 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { load } from './vite.mjs';
 
-const { translateUrl } = await load('/src/lib/translate.ts');
+const tr = await load('/src/lib/translate.ts');
 
-test('translateUrl opens the page in Google Translate in the language of the browser', () => {
-	assert.equal(
-		translateUrl('https://q7xk2mvp.example/docs/r9tn?k3vb=1#x8hc', 'fr-FR'),
-		'https://translate.google.com/translate?sl=en&tl=fr&u=https%3A%2F%2Fq7xk2mvp.example%2Fdocs%2Fr9tn%3Fk3vb%3D1%23x8hc'
-	);
+test('targetLanguage picks the language of the browser and Japanese for an English browser', () => {
+	assert.equal(tr.targetLanguage('fr-FR'), 'fr');
+	assert.equal(tr.targetLanguage('en-US'), 'ja');
+	assert.equal(tr.targetLanguage('ja'), 'ja');
 });
 
-test('translateUrl picks Japanese when the browser is in English', () => {
-	assert.ok(translateUrl('https://q7xk2mvp.example/', 'en-US').includes('&tl=ja&'));
-	assert.ok(translateUrl('https://q7xk2mvp.example/', 'ja').includes('&tl=ja&'));
+test('translatedTo reads the language from the Google Translate cookie', () => {
+	assert.equal(tr.translatedTo('q7xk=r9tn; googtrans=/en/ja; x8hc=m2pd'), 'ja');
+	assert.equal(tr.translatedTo('googtrans=%2Fen%2Ffr'), 'fr');
+	assert.equal(tr.translatedTo('googtrans=/en/en'), null);
+	assert.equal(tr.translatedTo('q7xk=r9tn'), null);
+});
+
+test('translateCookies sets the cookie for the page and clears it for English', () => {
+	assert.deepEqual(tr.translateCookies('ja', 'q7xk2mvp.example'), [
+		'googtrans=/en/ja; path=/',
+		'googtrans=/en/ja; path=/; domain=.q7xk2mvp.example'
+	]);
+	const clear = tr.translateCookies(null, 'q7xk2mvp.example');
+	assert.equal(clear.length, 2);
+	for (const c of clear) assert.match(c, /^googtrans=; path=\/.*; expires=Thu, 01 Jan 1970 00:00:00 GMT$/);
+});
+
+test('startTranslator loads the Google Translate element once into the page', () => {
+	const added = [];
+	const doc = {
+		getElementById: (id) => added.find((s) => s.id === id) ?? null,
+		createElement: () => ({}),
+		head: { append: (s) => added.push(s) }
+	};
+	const made = [];
+	const win = {
+		document: doc,
+		google: { translate: { TranslateElement: function (options, id) { made.push([options, id]); } } }
+	};
+	tr.startTranslator(win);
+	tr.startTranslator(win);
+	assert.equal(added.length, 1);
+	assert.equal(added[0].src, 'https://translate.google.com/translate_a/element.js?cb=siteTranslateInit');
+	win.siteTranslateInit();
+	assert.deepEqual(made, [[{ pageLanguage: 'en', autoDisplay: false }, 'site-translate']]);
 });
