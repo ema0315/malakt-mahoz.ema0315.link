@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
+	import { beforeNavigate } from '$app/navigation';
 	import { APP_NAME, REPO_URL, type NavTab } from '#lib/nav.js';
 	import { search } from '#lib/search.svelte.js';
 	import { cn } from '#lib/utils.js';
@@ -11,7 +12,7 @@
 	import SearchIcon from '@lucide/svelte/icons/search';
 	import DownloadIcon from '@lucide/svelte/icons/download';
 	import LanguagesIcon from '@lucide/svelte/icons/languages';
-	import { translateUrl } from '#lib/translate.js';
+	import { TRANSLATE_ELEMENT, startTranslator, targetLanguage, translateCookies, translatedTo } from '#lib/translate.js';
 	import Logo from './Logo.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 	import Sidebar from './Sidebar.svelte';
@@ -21,10 +22,26 @@
 	let mac = $state(false);
 	onMount(() => {
 		mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-		language = navigator.language;
+		translated = translatedTo(document.cookie) !== null;
+		if (translated) startTranslator(window);
 	});
-	let language = $state('ja');
-	const translate = $derived(translateUrl(page.url.href, language));
+	let translated = $state(false);
+	function toggleTranslate() {
+		const target = translated ? null : targetLanguage(navigator.language);
+		for (const cookie of translateCookies(target, location.hostname)) document.cookie = cookie;
+		if (translated) {
+			location.reload();
+			return;
+		}
+		translated = true;
+		startTranslator(window);
+	}
+	beforeNavigate((navigation) => {
+		if (!translated || !navigation.to || navigation.willUnload) return;
+		if (navigation.to.url.pathname === page.url.pathname) return;
+		navigation.cancel();
+		location.href = navigation.to.url.href;
+	});
 
 	const here = $derived(page.url.pathname);
 	const links = $derived([
@@ -34,7 +51,7 @@
 	const current = $derived(tabs.find((t) => here === t.base || here.startsWith(`${t.base}/`)));
 </script>
 
-<header class="sticky top-0 z-40 [view-transition-name:site-header] border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+<header class="sticky top-0 z-40 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
 	<div class="mx-auto flex h-14 max-w-[90rem] items-center gap-2 px-4 sm:px-6 lg:px-8">
 		<Sheet.Root bind:open={menu}>
 			<Sheet.Trigger>
@@ -98,9 +115,18 @@
 					/></svg
 				>
 			</Button>
-			<Button variant="ghost" size="icon" href={translate} target="_blank" rel="noopener noreferrer" aria-label="Google Translate" title="Google Translate">
+			<Button
+				variant="ghost"
+				size="icon"
+				onclick={toggleTranslate}
+				translate="no"
+				aria-pressed={translated}
+				aria-label={translated ? 'Show in English' : 'Google Translate'}
+				title={translated ? 'Show in English' : 'Google Translate'}
+			>
 				<LanguagesIcon />
 			</Button>
+			<div id={TRANSLATE_ELEMENT} class="hidden"></div>
 			<ThemeToggle />
 			<Button href="/docs/install" class="ml-1 hidden sm:inline-flex">
 				<DownloadIcon />Download

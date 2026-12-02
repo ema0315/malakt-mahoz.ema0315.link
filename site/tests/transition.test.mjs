@@ -35,13 +35,18 @@ test('crossfade leaves a jump inside the same page and a browser without view tr
 	assert.equal(started, 0);
 });
 
-test('the layout crossfades pages and keeps the header and the sidebar in place', () => {
+test('the layout crossfades the whole page in one step with no gap between the old and the new page', () => {
 	const read = (rel) => fs.readFileSync(path.join(site, rel), 'utf8');
 	assert.match(read('src/routes/+layout.svelte'), /onNavigate\(\(navigation\) => crossfade\(navigation, document\)\)/);
-	assert.match(read('src/lib/components/site/Header.svelte'), /\[view-transition-name:site-header\]/);
-	assert.match(read('src/lib/components/site/DocsShell.svelte'), /\[view-transition-name:site-sidebar\]/);
+	for (const rel of ['src/lib/components/site/Header.svelte', 'src/lib/components/site/DocsShell.svelte']) {
+		assert.doesNotMatch(read(rel), /view-transition-name/, rel);
+	}
 	const css = read('src/routes/layout.css');
-	assert.match(css, /::view-transition-old\(root\)[^}]*site-fade-out/);
-	assert.match(css, /::view-transition-new\(root\)[^}]*site-fade-in/);
+	const rules = [...css.matchAll(/([^{}]*::view-transition[^{}]*)\{([^}]*)\}/g)].map((m) => [m[1].trim(), m[2]]);
+	assert.deepEqual(rules[0], [
+		'::view-transition-old(root),\n::view-transition-new(root)',
+		'\n\tanimation-duration: 180ms;\n\tanimation-timing-function: ease;\n'
+	]);
+	assert.doesNotMatch(css, /animation-delay|filter: blur|::view-transition-(old|new)\(root\)\s*\{[^}]*animation:/);
 	assert.match(css, /prefers-reduced-motion: reduce/);
 });
