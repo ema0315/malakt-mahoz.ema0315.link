@@ -1,0 +1,130 @@
+name: Deploy docs site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Deploy even if nothing changed
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  SOURCE_REPO: ema0315/malakt-mahoz
+  MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}/src
+
+jobs:
+  deploy:
+    name: Build and deploy to Cloudflare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check secrets
+        shell: bash
+        env:
+          CF_ID: ${{ secrets.CF_ID }}
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+        run: |
+          missing=()
+          [ -n "$CF_ID" ] || missing+=(CF_ID)
+          [ -n "$CF_TOKEN" ] || missing+=(CF_TOKEN)
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::Missing repository secrets: ${missing[*]}"
+            exit 1
+          fi
+          echo "SITE_DOMAIN=${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
+
+      - name: Read source state
+        id: state
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          main=$(gh api "repos/$SOURCE_REPO/commits/main" --jq .sha)
+          releases=$(gh api "repos/$SOURCE_REPO/releases?per_page=100" --jq '[.[] | [.id, .tag_name, .draft, .prerelease, .updated_at]]' | sha256sum | cut -c1-16)
+          echo "main=$main" >> "$GITHUB_OUTPUT"
+          echo "key=deployed-$main-$releases-${GITHUB_SHA:0:12}" >> "$GITHUB_OUTPUT"
+
+      - name: Look up last deploy
+        id: last
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.force)
+        uses: actions/cache/restore@v4
+        with:
+          path: .deployed
+          key: ${{ steps.state.outputs.key }}
+          lookup-only: true
+
+      - name: Nothing changed
+        if: steps.last.outputs.cache-hit == 'true'
+        run: echo "Already deployed ${{ steps.state.outputs.key }}"
+
+      - uses: actions/checkout@v4
+        if: steps.last.outputs.cache-hit != 'true'
+
+      - uses: actions/checkout@v4
+        if: steps.last.outputs.cache-hit != 'true'
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ steps.state.outputs.main }}
+          path: src
+          fetch-depth: 0
+
+      - uses: jdx/mise-action@v2
+        if: steps.last.outputs.cache-hit != 'true'
+        with:
+          working_directory: src
+          install_args: node
+
+      - name: Build site
+        if: steps.last.outputs.cache-hit != 'true'
+        working-directory: src
+        run: mise run site-build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SITE_URL: https://${{ env.SITE_DOMAIN }}
+
+      - name: Deploy to Cloudflare
+        if: steps.last.outputs.cache-hit != 'true'
+        shell: bash
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_TOKEN }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          npx --yes wrangler@4.169.1 deploy --domain "$SITE_DOMAIN" \
+            --message "${SOURCE_REPO}@${{ steps.state.outputs.main }}"
+
+      - name: Check the deployed page
+        if: steps.last.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://$SITE_DOMAIN/" || true)
+            if [ "$code" = "200" ]; then
+              echo "https://$SITE_DOMAIN/ returned 200"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::https://$SITE_DOMAIN/ did not return 200 (last: $code)"
+          exit 1
+
+      - name: Remember this deploy
+        if: steps.last.outputs.cache-hit != 'true'
+        run: mkdir -p .deployed && echo "${{ steps.state.outputs.key }}" > .deployed/key
+
+      - uses: actions/cache/save@v4
+        if: steps.last.outputs.cache-hit != 'true'
+        with:
+          path: .deployed
+          key: ${{ steps.state.outputs.key }}
