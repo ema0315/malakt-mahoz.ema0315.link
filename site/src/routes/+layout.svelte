@@ -5,6 +5,7 @@
 	import { crossfade } from '#lib/transition.js';
 	import Header from '#lib/components/site/Header.svelte';
 	import Search from '#lib/components/site/Search.svelte';
+	import Zoom from '#lib/components/site/Zoom.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -28,3 +29,4 @@
 	{@render children()}
 </main>
 <Search />
+<Zoom />
