@@ -20,14 +20,15 @@
 	<img
 		src={s.light}
 		alt=""
+		data-zoom={s.alt}
 		width={s.width}
 		height={s.height}
 		loading={eager ? 'eager' : 'lazy'}
 		decoding="async"
-		class={['h-auto w-full rounded-lg border', s.dark && 'only-light']}
+		class={['h-auto w-full cursor-zoom-in rounded-lg border', s.dark && 'only-light']}
 	/>
 	{#if s.dark}
-		<img src={s.dark} alt="" width={s.width} height={s.height} loading={eager ? 'eager' : 'lazy'} decoding="async" class="only-dark h-auto w-full rounded-lg border" />
+		<img src={s.dark} alt="" data-zoom={s.alt} width={s.width} height={s.height} loading={eager ? 'eager' : 'lazy'} decoding="async" class="only-dark h-auto w-full cursor-zoom-in rounded-lg border" />
 	{/if}
 {/snippet}
 
