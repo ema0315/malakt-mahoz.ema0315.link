@@ -20,8 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SOURCE_REPO: ema0315/malakt-mahoz
-  MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}/src
+  APP_REPO: ema0315/malakt-mahoz
 
 jobs:
   deploy:
@@ -50,10 +49,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          main=$(gh api "repos/$SOURCE_REPO/commits/main" --jq .sha)
-          releases=$(gh api "repos/$SOURCE_REPO/releases?per_page=100" --jq '[.[] | [.id, .tag_name, .draft, .prerelease, .updated_at]]' | sha256sum | cut -c1-16)
-          echo "main=$main" >> "$GITHUB_OUTPUT"
-          echo "key=deployed-$main-$releases-${GITHUB_SHA:0:12}" >> "$GITHUB_OUTPUT"
+          releases=$(gh api "repos/$APP_REPO/releases?per_page=100" --jq '[.[] | [.id, .tag_name, .draft, .prerelease, .updated_at]]' | sha256sum | cut -c1-16)
+          echo "key=deployed-$GITHUB_SHA-$releases" >> "$GITHUB_OUTPUT"
 
       - name: Look up last deploy
         id: last
@@ -70,24 +67,16 @@ jobs:
 
       - uses: actions/checkout@v4
         if: steps.last.outputs.cache-hit != 'true'
-
-      - uses: actions/checkout@v4
-        if: steps.last.outputs.cache-hit != 'true'
         with:
-          repository: ${{ env.SOURCE_REPO }}
-          ref: ${{ steps.state.outputs.main }}
-          path: src
           fetch-depth: 0
 
       - uses: jdx/mise-action@v2
         if: steps.last.outputs.cache-hit != 'true'
         with:
-          working_directory: src
           install_args: node
 
       - name: Build site
         if: steps.last.outputs.cache-hit != 'true'
-        working-directory: src
         run: mise run site-build
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -95,7 +84,7 @@ jobs:
 
       - name: Add response headers
         if: steps.last.outputs.cache-hit != 'true'
-        run: cp _headers src/site/build/_headers
+        run: cp _headers site/build/_headers
 
       - name: Deploy to Cloudflare
         if: steps.last.outputs.cache-hit != 'true'
@@ -106,7 +95,7 @@ jobs:
           WRANGLER_SEND_METRICS: "false"
         run: |
           npx --yes wrangler@4.169.1 deploy --domain "$SITE_DOMAIN" \
-            --message "${SOURCE_REPO}@${{ steps.state.outputs.main }}"
+            --message "${GITHUB_REPOSITORY}@${GITHUB_SHA}"
 
       - name: Check the deployed page
         if: steps.last.outputs.cache-hit != 'true'

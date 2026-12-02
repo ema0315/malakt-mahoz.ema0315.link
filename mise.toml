@@ -1,0 +1,16 @@
+[tools]
+node = "26.13.1"
+
+[tasks.site]
+description = "ドキュメントサイトを開発用に起動する。content/ を書き換えると、開いているページに出る"
+dir = "site"
+run = ["npm install --prefer-offline --no-audit --no-fund --silent", "npm run dev"]
+
+[tasks.site-build]
+description = "ドキュメントサイトを site/build に書き出す。更新履歴とダウンロードのために、アプリの GitHub Releases を読む"
+dir = "site"
+run = ["npm ci --no-audit --no-fund", "npm run check", "npm test", "npm run build"]
+
+[tasks.verify]
+description = "push の前の確認（型、テスト、書き出し）。pre-push フックが実行する"
+run = ".githooks/site"
