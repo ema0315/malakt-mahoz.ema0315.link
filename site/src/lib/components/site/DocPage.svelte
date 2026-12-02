@@ -28,6 +28,7 @@
 
 		<div class="doc mt-8">
 			{#if page.kind === 'install'}
+				{@html page.intro}
 				<Downloads latest={data.latest} />
 			{/if}
 			{@html page.html}
