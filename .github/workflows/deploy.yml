@@ -93,6 +93,10 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           SITE_URL: https://${{ env.SITE_DOMAIN }}
 
+      - name: Add response headers
+        if: steps.last.outputs.cache-hit != 'true'
+        run: cp _headers src/site/build/_headers
+
       - name: Deploy to Cloudflare
         if: steps.last.outputs.cache-hit != 'true'
         shell: bash
