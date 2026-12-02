@@ -6,7 +6,7 @@ Each task takes an estimate. Finished tasks show the elapsed time from start to 
 
 Press “予想工数” in the task detail to open the field.
 
-![](images/timing-estimate.webp)
+![](images/timing-estimate@2x.webp)
 
 | Action | Result |
 | --- | --- |
@@ -36,7 +36,7 @@ Where counting starts and ends depends on the work.
 | PR の 1 回目のレビュー | First approval, change request or comment review by someone other than the author |
 | PR をマージした時 | When the linked PR was merged |
 
-![](images/timing-basis.webp)
+![](images/timing-basis@2x.webp)
 
 | Topic | Behavior |
 | --- | --- |
@@ -60,7 +60,7 @@ Where counting starts and ends depends on the work.
 
 “所要時間” in the detail shows the elapsed time and the gap to the estimate, like “+30分” or “−1時間”. Hover shows the counted span and basis. With an estimate, a bar shows progress against it, green within and red past it.
 
-![](images/timing-time.webp)
+![](images/timing-time@2x.webp)
 
 The list has “予想工数” and “所要時間” columns, hidden at first. Right-click a column header to show them. Elapsed time past the estimate is red. Both sort, and filters cover with estimate, without estimate and over estimate.
 

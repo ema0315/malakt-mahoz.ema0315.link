@@ -8,11 +8,11 @@ A workspace routine lives in “ルーティン” of the workspace right-click 
 
 Routines outside any workspace live in “設定” › “AI” › “ルーティン” with the place set to “未所属”.
 
-![](images/routine-workspace.webp)
+![](images/routine-workspace@2x.webp)
 
 “＋” opens “新規ルーティン” with the name ready to type. Click a row to edit in place. Esc discards a draft. “有効 / 停止” pauses it.
 
-![](images/routine-editor.webp)
+![](images/routine-editor@2x.webp)
 
 ## Fields
 

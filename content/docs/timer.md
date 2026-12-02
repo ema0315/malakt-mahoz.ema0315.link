@@ -2,9 +2,9 @@
 
 A plain countdown and stopwatch. Right-click the top bar and pick “新しいウィンドウ” › “タイマー” to open it in its own window. On macOS, use “タイマー” in the app menu or “設定” › “一般” › “ウィンドウ”.
 
-![](images/timer-open.webp)
+![](images/timer-open@2x.webp)
 
-![](images/timer-window.webp)
+![](images/timer-window@2x.webp)
 
 | Topic | Behavior |
 | --- | --- |
@@ -21,7 +21,7 @@ A plain countdown and stopwatch. Right-click the top bar and pick “新しい�
 
 The palette on the right of the top bar picks one of 10 faces, remembered across launches.
 
-![](images/timer-faces.webp)
+![](images/timer-faces@2x.webp)
 
 | Face | Look |
 | --- | --- |

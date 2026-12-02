@@ -12,7 +12,7 @@ Choose in “設定” › “通知”. Any number of choices. No choice means 
 | Due date only | Same day, 1 day, 2 days, 1 week before | Same day |
 | Time for date only | 0:00, 6:00, 7:00, 8:00, 9:00, 10:00, 12:00, 18:00 | 9:00 |
 
-![](images/notices-due.webp)
+![](images/notices-due@2x.webp)
 
 | Topic | Behavior |
 | --- | --- |
@@ -48,6 +48,6 @@ When someone reports done with a [done ticket](tickets.md), a notice appears. Ch
 | Assignees | Each on or off | All |
 | Workspaces | Each on or off. Off also hides subworkspaces. | All |
 
-![](images/notices-done.webp)
+![](images/notices-done@2x.webp)
 
 With it off, report comments and done states still arrive. Mentions in a report notify as mentions. AI and MCP use `get_done_notices` and `set_done_notices`. These global settings are not exported.

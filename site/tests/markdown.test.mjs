@@ -11,7 +11,12 @@ const root = path.resolve(site, '..', 'content');
 const images = fs.readdirSync(path.join(root, 'docs/images'));
 const pair = images.find((f) => /-light\.\w+$/.test(f) && images.includes(f.replace('-light', '-dark')));
 const single = images.find((f) => !/-(light|dark)\.\w+$/.test(f));
-const sizeOf = (f) => imageSize(fs.readFileSync(path.join(root, 'docs/images', f)));
+const pixels = (f) => imageSize(fs.readFileSync(path.join(root, 'docs/images', f)));
+const sizeOf = (f) => {
+	const { width, height } = pixels(f);
+	const scale = /@2x\.\w+$/.test(f) ? 2 : 1;
+	return { width: width / scale, height: height / scale };
+};
 
 const table = () => ({
 	pages: new Map([
@@ -85,6 +90,14 @@ test('imageInfo gives the url and size of an image under docs/images', () => {
 	const { width, height } = sizeOf(single);
 	assert.deepEqual(md.imageInfo(`docs/images/${single}`), { url: `/images/${single}`, width, height });
 	assert.equal(md.imageInfo('Cargo.toml'), null);
+});
+
+test('imageInfo shows a @2x image at half its pixel size and a plain image at its pixel size', () => {
+	assert.match(single, /@2x\.webp$/);
+	const hi = pixels(single);
+	assert.deepEqual(md.imageInfo(`docs/images/${single}`), { url: `/images/${single}`, width: hi.width / 2, height: hi.height / 2 });
+	const plain = pixels(pair);
+	assert.deepEqual(md.imageInfo(`docs/images/${pair}`), { url: `/images/${pair}`, width: plain.width, height: plain.height });
 });
 
 test('clip cuts by characters and appends an ellipsis', () => {

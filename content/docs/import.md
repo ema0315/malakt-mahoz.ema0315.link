@@ -10,7 +10,7 @@ Imports exports of Notion, Redmine, Backlog and ClickUp, plus Slack reminders an
 | “設定” › “連携と同期” | Press “連携を追加”, pick a service, a file and a target, then “取り込む”. Slack takes a kind instead of a file. The target is a new or existing workspace. With a server URL, Redmine and Backlog put issue URLs into task URLs. |
 | AI and MCP | The `import_tasks` tool. `source` is `file`, `slack_reminders` or `slack_list`. |
 
-![](images/import-file.webp)
+![](images/import-file@2x.webp)
 
 One import is one step, undone whole with Ctrl+Z.
 
