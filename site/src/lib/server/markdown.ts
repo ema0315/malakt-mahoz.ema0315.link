@@ -108,7 +108,7 @@ export function imageInfo(repoPath: string): { url: string; width: number; heigh
 
 export function imageDims(abs: string): { width: number; height: number } {
 	const { width, height } = imageSize(fs.readFileSync(abs));
-	const scale = /@2x\.\w+$/.test(abs) ? 2 : 1;
+	const scale = /-2x\.\w+$/.test(abs) ? 2 : 1;
 	return { width: Math.round((width ?? 0) / scale), height: Math.round((height ?? 0) / scale) };
 }
 

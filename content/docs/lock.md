@@ -4,7 +4,7 @@ With the lock on, the app asks for the OS passkey at launch and after locking. W
 
 The settings are in “設定” › “セキュリティ” › “ロック”.
 
-![](images/lock-setting@2x.webp)
+![](images/lock-setting-2x.webp)
 
 | Setting | Values |
 | --- | --- |

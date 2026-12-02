@@ -2,7 +2,7 @@
 
 Plugins add right-click commands on tasks and workspaces, plugin settings, task detail fields, task list columns, and tools for the app AI and MCP. A plugin is [WebAssembly](https://webassembly.org/) running on [Extism](https://extism.org/). Plugins drive the app with the same [tools](https://github.com/ema0315/malakt-mahoz/blob/main/docs/api.md) as MCP and the app AI.
 
-![](images/plugins-task-menu@2x.webp)
+![](images/plugins-task-menu-2x.webp)
 
 ## Location
 
@@ -23,13 +23,13 @@ Folders are read in table order. For plugins with the same ID, the first one fou
     plugin.wasm
 ```
 
-![](images/plugins-settings@2x.webp)
+![](images/plugins-settings-2x.webp)
 
 ## Enabling
 
 Found plugins start disabled. The switch in “設定” › “プラグイン” shows the requested rights, command places, detail fields, list columns and AI and MCP tools. “有効にする” enables the plugin. With the lock on, the passkey is asked too.
 
-![](images/plugins-approve@2x.webp)
+![](images/plugins-approve-2x.webp)
 
 Enabling records hashes of `plugin.toml` and the WASM. If a file changes later, the plugin shows “変更あり” and stays off until enabled again.
 

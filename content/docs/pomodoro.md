@@ -2,9 +2,9 @@
 
 A timer that alternates work and breaks. Right-click the top bar and pick “新しいウィンドウ” › “ポモドーロ” to open it in its own window. On macOS, use “ポモドーロ” in the app menu or “設定” › “一般” › “ウィンドウ”.
 
-![](images/pomodoro-open@2x.webp)
+![](images/pomodoro-open-2x.webp)
 
-![](images/pomodoro-window@2x.webp)
+![](images/pomodoro-window-2x.webp)
 
 | Topic | Behavior |
 | --- | --- |
@@ -20,7 +20,7 @@ A timer that alternates work and breaks. Right-click the top bar and pick “新
 
 The palette on the right of the top bar picks one of 10 faces, stored in `pomodoro.face`.
 
-![](images/pomodoro-faces@2x.webp)
+![](images/pomodoro-faces-2x.webp)
 
 Ring, jacket, analog, dots, segments, flip, roman, kanji, minimal and tomato. The tomato fills with color for the minutes left and turns green during breaks. The rest match the [timer](timer.md), with the tomato in place of the hourglass. AI and MCP pass `ring`, `jacket`, `analog`, `dots`, `segments`, `flip`, `roman`, `kanji`, `minimal` or `tomato` to `face` of `set_settings` in `pomodoro`.
 
@@ -38,7 +38,7 @@ Open with the gear in the window.
 | 作業を始めたときの音楽 | None | None, play, pause |
 | 休憩を始めたときの音楽 | None | None, play, pause |
 
-![](images/pomodoro-settings@2x.webp)
+![](images/pomodoro-settings-2x.webp)
 
 ## Music
 

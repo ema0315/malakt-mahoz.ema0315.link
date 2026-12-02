@@ -6,7 +6,7 @@ Bots run only with an API key or a local AI. Without a key, nothing is sent anyw
 
 Without an API key for the chosen service, launch shows the “AI で楽々タスク管理” dialog. “AI bot を開く” opens the chat on the right, “API キーを設定” goes to settings, and “ローカル AI を使う” switches to local AI, finds a local server and uses its first model. “今後は表示しない” hides it for good via `ai.promo.hidden`. While locked, it waits for unlock.
 
-![](images/ai-chat@2x.webp)
+![](images/ai-chat-2x.webp)
 
 ## Bots
 
@@ -20,7 +20,7 @@ Make any number of bots. Each has a name, instructions, an icon and a color. Ins
 | Tool lines | Tools the AI used fold into one line that opens to the full content, commands included. A timer appears after 1 second next to the line, “考え中” and “コマンドを実行中”. |
 | By chat | Ask in chat to add, change or delete bots. Tools: `list_ai_bots`, `create_ai_bot`, `update_ai_bot`, `delete_ai_bot`, `set_bot_icon`. Changes undo with `Ctrl/⌘ + Z` and export to `data/ai_bots.json`. |
 
-![](images/ai-bot-edit@2x.webp)
+![](images/ai-bot-edit-2x.webp)
 
 ### Main Bot
 
@@ -64,7 +64,7 @@ Pick a time in “毎日の声かけ” of a bot, hourly from 6:00 to 22:00, or 
 | Once a day | Missed times run when the app opens that day. A time already past on the day it is set starts the next day. The last day lives in `ai.bot.check_in.<bot ID>`. |
 | Record | Runs as a parallel chat kept in the list. Failures notify too. |
 
-![](images/ai-check-in@2x.webp)
+![](images/ai-check-in-2x.webp)
 
 ## Services and Models
 
