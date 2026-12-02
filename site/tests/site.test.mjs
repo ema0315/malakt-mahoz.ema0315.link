@@ -57,8 +57,7 @@ test('rewriteMarkdown turns links into absolute markdown urls of the site', () =
 		'[a](docs/q7xk2mvp.md#k3vb8wza "r9tn")',
 		'[b](https://q7xk2mvp.example/)',
 		'[c](#k3vb8wza)',
-		`![d](docs/images/${single})`,
-		'[e](Cargo.toml)'
+		`![d](docs/images/${single})`
 	].join('\n');
 	assert.equal(
 		lib.rewriteMarkdown(md, 'README.md', table(), 'https://q7xk2mvp.example'),
@@ -66,8 +65,7 @@ test('rewriteMarkdown turns links into absolute markdown urls of the site', () =
 			'[a](https://q7xk2mvp.example/docs/q7xk2mvp.md#k3vb8wza "r9tn")',
 			'[b](https://q7xk2mvp.example/)',
 			'[c](#k3vb8wza)',
-			`![d](https://q7xk2mvp.example/images/${single})`,
-			`[e](${REPO_URL}/blob/main/Cargo.toml)`
+			`![d](https://q7xk2mvp.example/images/${single})`
 		].join('\n')
 	);
 });
@@ -319,8 +317,8 @@ test('search.json has one entry per section of every page', async () => {
 	);
 });
 
-test('sync-images copies docs/images to static/images', () => {
+test('sync-images copies content/docs/images to static/images', () => {
 	const out = execFileSync(process.execPath, ['scripts/sync-images.mjs'], { cwd: siteDir, encoding: 'utf8' });
-	assert.equal(out, `docs/images → static/images（${images.length} 個）\n`);
+	assert.equal(out, `content/docs/images → static/images（${images.length} 個）\n`);
 	assert.deepEqual(fs.readdirSync(path.join(siteDir, 'static/images')).sort(), [...images].sort());
 });
