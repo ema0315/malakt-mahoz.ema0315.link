@@ -17,14 +17,15 @@ test('translatedTo reads the language from the Google Translate cookie', () => {
 	assert.equal(tr.translatedTo('q7xk=r9tn'), null);
 });
 
-test('translateCookies sets the cookie for the page and clears it for English', () => {
-	assert.deepEqual(tr.translateCookies('ja', 'q7xk2mvp.example'), [
-		'googtrans=/en/ja; path=/',
-		'googtrans=/en/ja; path=/; domain=.q7xk2mvp.example'
+test('translateCookies sets the cookie for the page and clears it for the host and every parent domain', () => {
+	assert.deepEqual(tr.translateCookies('ja', 'q7xk.r9tn.example'), ['googtrans=/en/ja; path=/']);
+	const clear = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+	assert.deepEqual(tr.translateCookies(null, 'q7xk.r9tn.example'), [
+		clear,
+		`${clear}; domain=.q7xk.r9tn.example`,
+		`${clear}; domain=.r9tn.example`
 	]);
-	const clear = tr.translateCookies(null, 'q7xk2mvp.example');
-	assert.equal(clear.length, 2);
-	for (const c of clear) assert.match(c, /^googtrans=; path=\/.*; expires=Thu, 01 Jan 1970 00:00:00 GMT$/);
+	assert.deepEqual(tr.translateCookies(null, 'localhost'), [clear]);
 });
 
 test('startTranslator loads the Google Translate element once into the page', () => {

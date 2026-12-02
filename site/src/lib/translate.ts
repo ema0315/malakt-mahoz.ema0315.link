@@ -17,10 +17,17 @@ export function translatedTo(cookie: string): string | null {
 	return null;
 }
 
+export function cookieDomains(host: string): string[] {
+	const labels = host.split('.');
+	const domains: string[] = [];
+	for (let i = 0; i < labels.length - 1; i++) domains.push(labels.slice(i).join('.'));
+	return domains;
+}
+
 export function translateCookies(target: string | null, host: string): string[] {
-	const value = target ? `/en/${target}` : '';
-	const expires = target ? '' : '; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-	return [`${TRANSLATE_COOKIE}=${value}; path=/${expires}`, `${TRANSLATE_COOKIE}=${value}; path=/; domain=.${host}${expires}`];
+	if (target) return [`${TRANSLATE_COOKIE}=/en/${target}; path=/`];
+	const clear = `${TRANSLATE_COOKIE}=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
+	return [clear, ...cookieDomains(host).map((d) => `${clear}; domain=.${d}`)];
 }
 
 type Translator = { translate: { TranslateElement: new (options: object, id: string) => unknown } };
