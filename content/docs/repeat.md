@@ -6,7 +6,7 @@ For tasks on a fixed cycle, like weekly reports.
 
 Press “繰り返し” in the task detail to open its menu.
 
-![](images/repeat-menu@2x.webp)
+![](images/repeat-menu-2x.webp)
 
 | Field | Values |
 | --- | --- |
@@ -31,7 +31,7 @@ At the set time, the task is copied as the next copy and the repeat moves to it.
 | Current copy | With an AI instruction, if today is a repeat day and the time is ahead, the AI runs it on the current task without copying. |
 | Next run | Shown next to “繰り返し”. |
 
-![](images/repeat-next@2x.webp)
+![](images/repeat-next-2x.webp)
 
 Copies are made only while the app runs, also while locked. For time passed while the app was closed, launch makes only the newest copy, so copies never pile up. Deleting the newest copy ends the repeat.
 

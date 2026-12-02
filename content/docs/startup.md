@@ -2,7 +2,7 @@
 
 Turn on “ログインしたときに起動” in “設定” › “一般” › “スタートアップ” to launch the app at login. Off by default.
 
-![](images/startup-setting@2x.webp)
+![](images/startup-setting-2x.webp)
 
 | OS | Entry |
 | --- | --- |

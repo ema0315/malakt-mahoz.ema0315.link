@@ -6,19 +6,19 @@ Makes a new task each time a set time comes, like a weekly report. A template in
 
 A workspace schedule lives in “定時タスク” of the workspace right-click menu or the workspace settings, and makes tasks in that workspace.
 
-![](images/schedule-menu@2x.webp)
+![](images/schedule-menu-2x.webp)
 
 Schedules for tasks outside any workspace live in “設定” › “AI” › “定時タスク” with the place set to “未所属”.
 
 “＋” opens “新規定時タスク” with the title ready to type. Click a row to edit in place. Esc discards a draft. Switch “有効” to “停止” to pause.
 
-![](images/schedule-place@2x.webp)
+![](images/schedule-place-2x.webp)
 
 ## Template
 
 A template holds every task field, copied as is into each new task.
 
-![](images/schedule-form@2x.webp)
+![](images/schedule-form-2x.webp)
 
 | Field | Detail |
 | --- | --- |

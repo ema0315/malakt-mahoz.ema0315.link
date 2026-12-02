@@ -2,7 +2,7 @@
 
 In “設定” › “連携と同期”, press “連携を追加”, pick “Redmine” and set “方法” to “同期する” to sync Redmine projects with workspaces both ways. “ファイルから取り込む” is a one-time [import](import.md).
 
-![](images/redmine-form@2x.webp)
+![](images/redmine-form-2x.webp)
 
 ## Connect
 
