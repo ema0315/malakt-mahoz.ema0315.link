@@ -1,91 +1,97 @@
-# 予想工数と所要時間
+# Estimates and Elapsed Time
 
-タスクごとに、どれくらいかかりそうか（予想工数）を決められます。終わったタスクには、実際にかかった時間（所要時間）が出ます。ポモドーロで測る「作業時間」（[docs/pomodoro.md](pomodoro.md)）とは別のもので、所要時間は始まりから終わりまでの経過です。
+Each task takes an estimate. Finished tasks show the elapsed time from start to finish. Elapsed time is not the work time measured by the [pomodoro](pomodoro.md).
 
-## 予想工数
+## Estimate
 
-詳細の「予想工数」を押すと、その場に欄が開きます。
+Press “予想工数” in the task detail to open the field.
 
-![予想工数の欄](images/timing-estimate.webp)
+![](images/timing-estimate.webp)
 
-- 書いて Enter: 「1日3時間」「90分」「1.5h」「2週間」「1か月」「1:30」のように書けます。月・週・日・時間・分を組み合わせられます（週は 7 日として読みます）。数字だけなら時間です
-- チップ: 15分・30分・1時間・2時間・4時間・1日・2日・3日・7日・1か月。押すとすぐ入ります
-- 単位ごとの − ＋: 月・日・時間は 1 ずつ、分は 15 分ずつ
-- クリア: 予想工数を外して閉じます
-- 読めない書き方のときは「解釈できません」と出て、保存しません。Esc で書きかけを捨てて閉じます
-
-並べ替えや「予想工数を超えた」の比べ方では、1 か月を 30 日、1 日を 24 時間として数えます。
-
-## 所要時間の基準
-
-どこから数え始めて、どこで終わりにするかは、仕事によって違います。基準は次から選びます。
-
-| 開始 | |
+| Action | Result |
 | --- | --- |
-| 作った時（標準） | タスクを作った時刻 |
-| 担当が付いた時 | 担当がいない状態から、担当が付いた時刻 |
-| 進行中にした時 | 状態を「進行中」にした時刻。「未着手」に戻すと数え直します |
-| 開始日 | タスクの開始日（時刻がなければその日の 0:00） |
-| PR を作った時 | タスクに付けた GitHub の PR を作った時刻 |
+| Type and Enter | Forms like “1日3時間”, “90分”, “1.5h”, “2週間”, “1か月”, “1:30”. Months, weeks, days, hours and minutes combine. A week is 7 days. A bare number is hours. |
+| Chips | 15 minutes to 1 month, applied at once |
+| − ＋ per unit | Months, days and hours by 1, minutes by 15 |
+| Clear | Removes the estimate and closes |
 
-| 完了 | |
+Unreadable input shows “解釈できません” and is not saved. Esc discards a draft. Sorting and the over estimate filter count a month as 30 days and a day as 24 hours.
+
+## Time Basis
+
+Where counting starts and ends depends on the work.
+
+| Start | Meaning |
 | --- | --- |
-| 完了にした時 | タスクを完了にした時刻 |
-| 自分の分を完了にした時（標準） | 担当者のうち自分の分を完了にした時刻（自分が担当でなければ、タスクを完了にした時刻） |
-| PR の 1 回目のレビュー | タスクに付けた GitHub の PR に、作った人以外が初めてレビュー（承認・変更の依頼・コメント）した時刻 |
-| PR をマージした時 | タスクに付けた GitHub の PR をマージした時刻 |
+| 作った時 | Default. When the task was made. |
+| 担当が付いた時 | When the first assignee was added |
+| 進行中にした時 | When set to “進行中”. Going back to “未着手” restarts it. |
+| 開始日 | The start date, 0:00 without a time |
+| PR を作った時 | When the linked GitHub PR was opened |
 
-![所要時間の基準のメニュー](images/timing-basis.webp)
-
-- 基準は「全体の標準」→「ワークスペース」→「タスク」の順に上書きできます。全体の標準は統計の画面か設定の「タスク」の「統計」、ワークスペースはワークスペースの設定、タスクは詳細の「所要時間」の基準のボタンで変えます。ワークスペースで決めていなければ、親のワークスペースの基準を使います
-- 選んだ開始の時刻がないまま終わったタスク（進行中にしないで完了にした、など）は、進行中にした時 → 担当が付いた時 → 作った時 の順に、あるものから数えます。そのときはホバーにどこから数えたかが出ます
-- 終わっていないタスクは、選んだ開始の時刻があれば、今までの経過を数え続けます
-- 中止したタスクは数えません
-- PR の終わりの時刻がまだない（PR がない、まだレビューやマージがない）まま完了にしたタスクは、完了にした時まで数えます。PR の終わりの時刻が来たら、タスクが完了でなくてもそこで終わりです
-
-### GitHub の PR の時刻
-
-- タスクに付けた PR は、URL 欄 → タイトル → 説明の順に探した最初の PR のリンク（`https://github.com/owner/repo/pull/12`）です
-- 基準に PR の時刻を選んだタスクだけ、アプリが `gh pr view` で読みます（`gh auth login` したアカウントで読むので、非公開のリポジトリも読めます）。基準を PR にしたとき、データを変えたとき、1 時間ごとに、まだ読んでいない PR と、マージしていない PR を読み直します。完了にしたタスクは完了から 7 日まで読み直します
-- 詳細の「所要時間」の下に、PR の作成・1 回目のレビュー・マージの時刻が出ます。基準のメニューの「PR の時刻を読み直す」ですぐに読み直せます
-- 読めなかった PR は、どの PR かと理由がエラーに出ます。PR のリンクを別の PR に付け替えたら、読み直すまで前の PR の時刻では数えません
-- 進行中にした時刻と担当が付いた時刻は、タスクに残します。この機能より前に作ったタスクは、変更履歴から埋めます
-
-## 一覧と詳細
-
-- 詳細の「所要時間」に、所要時間と、予想工数との差（超えたら「+30分」、収まったら「−1時間」）が出ます。ホバーで数えた区間と基準が出ます
-- 予想工数があれば、その下に予想工数に対してどこまで来たかの棒が出ます。収まっている間は緑で伸び、超えたら超えた分が赤になります。ホバーで割合が出ます
-
-![所要時間と予想工数との差・予想工数に対する進み](images/timing-time.webp)
-
-- 一覧の列に「予想工数」と「所要時間」を出せます（最初は隠してあります。列の見出しを右クリックして出します）。予想工数を超えた所要時間は赤で出ます
-- 並べ替え: 予想工数が短い順、所要時間が短い順
-- 絞り込み: 予想工数あり・予想工数なし・予想工数を超えた
-
-## 統計
-
-上のバーの統計のボタンで開きます。ワークスペースを開いているときはそのワークスペース（サブワークスペースを含む）、それ以外は全体の統計です。
-
-- 期間: 1 週間・1 か月・3 か月・1 年・すべて（その期間に終わったタスク）。開いたときの期間は設定の「タスク」の「統計」で選びます（最初は 1 か月）
-- 完了の数、所要時間の平均・中央値・合計
-- 予想工数に収まった割合、予想工数の合計に対する所要時間の合計の割合
-- 終わっていないタスクの数と、残りの予想工数、予想工数を超えて数えているタスクの数
-- 担当者ごと、ワークスペースごと（全体なら最上位のワークスペース、ワークスペースならサブワークスペース）
-
-### グラフ
-
-数字の下に 3 つの棒グラフが出ます（その期間に終わったタスクがあるとき）。どの棒も、終わったタスクを「予想工数に収まった」「予想工数を超えた」「予想工数なし」に分けて積みます。棒にホバーすると件数と内訳が出ます。
-
-| グラフ | 横軸 |
+| End | Meaning |
 | --- | --- |
-| 終わった数の推移 | 1 週間・1 か月は日ごと、3 か月は週ごと（設定の「週の区切り」で、今日から 7 日ずつ・月曜始まり・日曜始まりを選べます）、1 年は月ごと、すべては月ごと（2 年を超えたら年ごと） |
-| 所要時間の分布 | 〜1時間・〜4時間・〜1日・〜3日・〜1週間・〜1か月・1か月〜 |
-| 予想工数との比 | 所要時間 ÷ 予想工数。〜50%・〜80%・〜100%・〜125%・〜150%・〜200%・200%〜（予想工数のあるタスクだけ） |
+| 完了にした時 | When the task was marked done |
+| 自分の分を完了にした時 | Default. When your share was done, else when the task was done. |
+| PR の 1 回目のレビュー | First approval, change request or comment review by someone other than the author |
+| PR をマージした時 | When the linked PR was merged |
 
-## ほかの機能とのつながり
+![](images/timing-basis.webp)
 
-- 定時タスクと繰り返し: 雛形にも予想工数と基準を入れられ、作ったタスクにそのまま入ります
-- アプリ内 AI と MCP: `create_task` / `update_task` の `estimate`（「1日3時間」か ISO 8601 の `P1DT3H`）と `time_basis`、`get_task` の `time`、`get_time_stats`、`set_time_basis`（[docs/mcp.md](mcp.md)）
-- CalDAV: 予想工数は VTODO の ESTIMATED-DURATION で同期します（1 か月は 30 日で送ります）。所要時間の基準は送りません（[docs/caldav.md](caldav.md)）
-- 変更履歴: 予想工数と基準の変更が残ります
-- エクスポート: 予想工数は ISO 8601 の期間（`P1M2DT3H30M`）、基準は `in_process>completed` の形でタスクとワークスペースに入ります。全体の標準は端末の設定なので書き出しません
+| Topic | Behavior |
+| --- | --- |
+| Override | The global default, then workspace, then task. Global: the stats screen or “設定” › “タスク” › “統計”. Workspace: its settings. Task: the basis button of “所要時間”. A workspace without its own basis uses its parent's. |
+| Missing start | Falls back to in progress, then assigned, then made. Hover shows which. |
+| Open tasks | Keep counting while the start exists. |
+| Canceled tasks | Not counted |
+| Missing PR end | Counts to the done time. A PR end that comes later ends the count even before done. |
+
+### GitHub PR Times
+
+| Topic | Behavior |
+| --- | --- |
+| Linked PR | The first `https://github.com/<owner>/<repo>/pull/<number>` link in URLs, then title, then description. |
+| Reading | Only tasks with a PR basis are read with `gh pr view`, using the `gh auth login` account, so private repositories work. Unread and unmerged PRs are read again on basis change, data change and every hour. Done tasks are read for 7 days after done. |
+| Display | PR opened, first review and merge times appear under “所要時間”. “PR の時刻を読み直す” reads them now. |
+| Errors | A PR that cannot be read shows its link and the reason. A relinked PR is not used until read again. |
+| History | In progress and assigned times are stored on the task. Older tasks fill them from the history. |
+
+## List and Detail
+
+“所要時間” in the detail shows the elapsed time and the gap to the estimate, like “+30分” or “−1時間”. Hover shows the counted span and basis. With an estimate, a bar shows progress against it, green within and red past it.
+
+![](images/timing-time.webp)
+
+The list has “予想工数” and “所要時間” columns, hidden at first. Right-click a column header to show them. Elapsed time past the estimate is red. Both sort, and filters cover with estimate, without estimate and over estimate.
+
+## Stats
+
+Open with the stats button in the top bar. With a workspace open, stats cover it and its subworkspaces. Otherwise they cover everything.
+
+| Item | Detail |
+| --- | --- |
+| Period | 1 week, 1 month, 3 months, 1 year or all, counting tasks finished in it. The opening period is set in “設定” › “タスク” › “統計”, 1 month at first. |
+| Done | Count, mean, median and total elapsed time |
+| Estimates | Share within estimate, total elapsed against total estimate |
+| Open | Count, remaining estimate, count over estimate |
+| Breakdown | Per assignee and per workspace. Top level workspaces for global stats, subworkspaces for a workspace. |
+
+### Charts
+
+With finished tasks in the period, three bar charts appear. Each bar stacks within estimate, over estimate and no estimate. Hover shows counts.
+
+| Chart | Axis |
+| --- | --- |
+| Finished over time | Days for 1 week and 1 month, weeks for 3 months, months for 1 year and all, years past 2 years. Weeks follow “週の区切り”: rolling 7 days, Monday or Sunday. |
+| Elapsed time | Up to 1 hour, 4 hours, 1 day, 3 days, 1 week, 1 month, over 1 month |
+| Against estimate | Elapsed ÷ estimate: up to 50, 80, 100, 125, 150, 200%, over 200% |
+
+## Related Features
+
+| Feature | Link |
+| --- | --- |
+| Schedules and repeats | Templates hold the estimate and basis. |
+| App AI and [MCP](mcp.md) | `estimate` and `time_basis` of `create_task` and `update_task`, `time` of `get_task`, `get_time_stats`, `set_time_basis`. `estimate` takes “1日3時間” or ISO 8601 like `P1DT3H`. |
+| [CalDAV](caldav.md) | Estimates sync as ESTIMATED-DURATION with a month as 30 days. The basis does not sync. |
+| History | Estimate and basis changes are recorded. |
+| Export | Estimates as ISO 8601 durations like `P1M2DT3H30M`, the basis like `in_process>completed`. The global default stays on the device. |

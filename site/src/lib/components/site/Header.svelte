@@ -10,6 +10,8 @@
 	import MenuIcon from '@lucide/svelte/icons/menu';
 	import SearchIcon from '@lucide/svelte/icons/search';
 	import DownloadIcon from '@lucide/svelte/icons/download';
+	import LanguagesIcon from '@lucide/svelte/icons/languages';
+	import { translateUrl } from '#lib/translate.js';
 	import Logo from './Logo.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 	import Sidebar from './Sidebar.svelte';
@@ -19,28 +21,31 @@
 	let mac = $state(false);
 	onMount(() => {
 		mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+		language = navigator.language;
 	});
+	let language = $state('ja');
+	const translate = $derived(translateUrl(page.url.href, language));
 
 	const here = $derived(page.url.pathname);
 	const links = $derived([
 		...tabs.map((t) => ({ href: t.base, label: t.label, active: here === t.base || here.startsWith(`${t.base}/`) })),
-		{ href: '/changelog', label: '更新履歴', active: here === '/changelog' }
+		{ href: '/changelog', label: 'Changelog', active: here === '/changelog' }
 	]);
 	const current = $derived(tabs.find((t) => here === t.base || here.startsWith(`${t.base}/`)));
 </script>
 
-<header class="sticky top-0 z-40 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+<header class="sticky top-0 z-40 [view-transition-name:site-header] border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
 	<div class="mx-auto flex h-14 max-w-[90rem] items-center gap-2 px-4 sm:px-6 lg:px-8">
 		<Sheet.Root bind:open={menu}>
 			<Sheet.Trigger>
 				{#snippet child({ props })}
-					<Button {...props} variant="ghost" size="icon" class="-ml-2 lg:hidden" aria-label="メニュー">
+					<Button {...props} variant="ghost" size="icon" class="-ml-2 lg:hidden" aria-label="Menu">
 						<MenuIcon />
 					</Button>
 				{/snippet}
 			</Sheet.Trigger>
 			<Sheet.Content side="left" class="w-80 overflow-y-auto p-5 pt-14">
-				<Sheet.Title class="sr-only">メニュー</Sheet.Title>
+				<Sheet.Title class="sr-only">Menu</Sheet.Title>
 				<div class="flex flex-col gap-1 border-b pb-4">
 					{#each links as l (l.href)}
 						<a
@@ -58,10 +63,10 @@
 
 		<a href="/" class="mr-4 flex shrink-0 items-center gap-2 font-bold">
 			<Logo />
-			<span>{APP_NAME}</span>
+			<span translate="no">{APP_NAME}</span>
 		</a>
 
-		<nav class="hidden items-center gap-1 text-sm md:flex" aria-label="サイト">
+		<nav class="hidden items-center gap-1 text-sm md:flex" aria-label="Site">
 			{#each links as l (l.href)}
 				<a
 					href={l.href}
@@ -80,10 +85,10 @@
 				class="hidden w-56 justify-between text-muted-foreground sm:flex"
 				onclick={() => (search.open = true)}
 			>
-				<span class="flex items-center gap-2"><SearchIcon />検索</span>
+				<span class="flex items-center gap-2"><SearchIcon />Search</span>
 				<Kbd>{mac ? '⌘K' : 'Ctrl K'}</Kbd>
 			</Button>
-			<Button variant="ghost" size="icon" class="sm:hidden" aria-label="検索" onclick={() => (search.open = true)}>
+			<Button variant="ghost" size="icon" class="sm:hidden" aria-label="Search" onclick={() => (search.open = true)}>
 				<SearchIcon />
 			</Button>
 			<Button variant="ghost" size="icon" href={REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -93,9 +98,12 @@
 					/></svg
 				>
 			</Button>
+			<Button variant="ghost" size="icon" href={translate} target="_blank" rel="noopener noreferrer" aria-label="Google Translate" title="Google Translate">
+				<LanguagesIcon />
+			</Button>
 			<ThemeToggle />
 			<Button href="/docs/install" class="ml-1 hidden sm:inline-flex">
-				<DownloadIcon />ダウンロード
+				<DownloadIcon />Download
 			</Button>
 		</div>
 	</div>

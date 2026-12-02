@@ -5,94 +5,95 @@
 [![License](https://img.shields.io/github/license/ema0315/malakt-mahoz)](https://github.com/ema0315/malakt-mahoz/blob/main/LICENSE)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue)
 
-AI時代のタスク管理ツール 
+Task management tools for the AI generation
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/list-dark.webp"><img alt="タスクの一覧" src="docs/images/list-light.webp"></picture>
-<sub>タスクの一覧</sub>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/list-dark.webp"><img alt="Task list" src="docs/images/list-light.webp"></picture>
 
 <table>
-<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.webp"><img alt="ホーム" src="docs/images/home-light.webp"></picture><br><sub>ホーム</sub></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/detail-dark.webp"><img alt="タスクの詳細" src="docs/images/detail-light.webp"></picture><br><sub>タスクの詳細</sub></td></tr>
-<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/date-dark.webp"><img alt="開始と期限の入力" src="docs/images/date-light.webp"></picture><br><sub>開始と期限の入力</sub></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/panes-dark.webp"><img alt="ペイン" src="docs/images/panes-light.webp"></picture><br><sub>ペイン</sub></td></tr>
-<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/stats-dark.webp"><img alt="統計" src="docs/images/stats-light.webp"></picture><br><sub>統計</sub></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/ai-dark.webp"><img alt="AI bot とターミナル" src="docs/images/ai-light.webp"></picture><br><sub>AI bot とターミナル</sub></td></tr>
-<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/browser-dark.webp"><img alt="アプリ内ブラウザのダウンロード" src="docs/images/browser-light.webp"></picture><br><sub>アプリ内ブラウザのダウンロード</sub></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.webp"><img alt="設定" src="docs/images/settings-light.webp"></picture><br><sub>設定</sub></td></tr>
-<tr><td colspan="2" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/pomodoro-dark.webp"><img alt="ポモドーロ（別ウィンドウ）" src="docs/images/pomodoro-light.webp" width="320"></picture><br><sub>ポモドーロ（別ウィンドウ）</sub></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.webp"><img alt="Home" src="docs/images/home-light.webp"></picture></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/detail-dark.webp"><img alt="Task detail" src="docs/images/detail-light.webp"></picture></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/date-dark.webp"><img alt="Dates" src="docs/images/date-light.webp"></picture></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/panes-dark.webp"><img alt="Panes" src="docs/images/panes-light.webp"></picture></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/stats-dark.webp"><img alt="Stats" src="docs/images/stats-light.webp"></picture></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/ai-dark.webp"><img alt="Bots and terminal" src="docs/images/ai-light.webp"></picture></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/browser-dark.webp"><img alt="Browser downloads" src="docs/images/browser-light.webp"></picture></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.webp"><img alt="Settings" src="docs/images/settings-light.webp"></picture></td></tr>
+<tr><td colspan="2" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/pomodoro-dark.webp"><img alt="Pomodoro" src="docs/images/pomodoro-light.webp" width="320"></picture></td></tr>
 </table>
 
-## 機能
+## Features
 
-- **ワークスペース**: 入れ子にできます。タスクはどこにも入れずに置くこともできます
-- **タスク**: 状態、優先度、URL（複数。タイトルの下に並び、押すとアプリ内ブラウザで開く）、開始と期限（「明日」「11/27 14時」のように入力。一覧では「11/24～11/27」か「あと 3 日」で表示）、進捗、ラベル（ワークスペースごと）、サブタスク、説明（Markdown）、変更履歴（誰がいつ作り、何をどう変えたか。自分・AI・外のエージェントを分けて残す）
-- **予想工数と所要時間**: 予想工数は「1日3時間」のように月・日・時間・分を組み合わせて決めます。所要時間はどこから数えてどこで終わりにするか（作った時・担当が付いた時・進行中にした時・開始日 → 完了・自分の分の完了）を全体・ワークスペース・タスクで選べます。統計はタスク・ワークスペース・全体で（[docs/timing.md](docs/timing.md)）
-- **担当者**: 名前だけで登録でき、役（RACI）を付けられます。複数人のときは 1 人ずつ完了にできます
-- **コメント**: Markdown、ピン留め、`@名前`、完了報告、説明の文章に付けるレビューコメント、コメントして完了・中止にしてコメント・再開してコメント（担当者は自分の分）、ファイルの添付（貼り付け・ドロップ、画像はその場で表示）
-- **添付ファイル**: 1 ファイル 10 MiB、1 タスク 500 件まで
-- **タスク追加時の既定値**: ワークスペースごとに担当者・期限・優先度・ラベル・説明の雛形
-- **一覧**: 検索（タイトル・説明・ラベル・担当者・URL・コメント・添付のファイル名・アーティファクトの題）、絞り込み、並べ替え、複数選択での一括変更
-- **ホーム**: 期限が 30 日以内のタスクと期限が過ぎたタスク
-- **繰り返し**: 毎日・平日・毎週◯曜・毎月◯日・毎年と、何日・何週間ごと。時刻が来ると次の回のタスクを作ります。回を作ったときに AI に頼むこと（報告の下書きなど）も書けます（[docs/repeat.md](docs/repeat.md)）
-- **定時タスク**: ワークスペースごとに、決まった時刻が来るたびに雛形（タスクと同じ項目と AI への指示）から新しいタスクを作ります（[docs/schedule.md](docs/schedule.md)）
-- **bot のルーティン**: ワークスペースごとに、決まった時刻が来るたびに bot が指示（今週のまとめを書くなど）を実行し、結果を通知に出します。今すぐ 1 回実行もできます（[docs/routine.md](docs/routine.md)）
-- **通知**: 期限が近いタスク（何分前・何日前に知らせるかを選べます。[docs/notices.md](docs/notices.md)）、ほかの人からの完了報告、タイマーとポモドーロの終わり
-- **ペイン**: 画面を分けて、配置に名前を付けてプリセットとして保存
-- **カスタマイズ**: テーマ 13 個、レイアウト、密度、背景の画像、書体の優先順（画面と等幅）、色。自分のテーマを保存
-- **マルチウィンドウ**: `Ctrl/⌘ + N`。どのウィンドウも、上のバーの右クリックの「常に最前面に表示」で最前面に出せます。出している間はバーの右にピンが出て、押すと元に戻ります。ウィンドウごとに覚えて、次に開いたときも最前面に出ます（Linux は X11 のセッションだけ）
-- **ポモドーロ**（別ウィンドウ）: タスクを選んで作業と休憩を測り、作業時間をタスクに残す。作業や休憩の始まりに OS で再生中の音楽を再生・一時停止できる（[docs/pomodoro.md](docs/pomodoro.md)）
-- **タイマー**（別ウィンドウ）: カウントダウンとストップウォッチ。カウントダウンが 0 になると通知が出る（[docs/timer.md](docs/timer.md)）
-- **プロファイル**: Chrome のプロファイルのように、タスク・bot・設定・見た目を丸ごと分けて、別のウィンドウで同時に使う。プロファイルごとにアプリのアイコンに印を付けられる（[docs/profiles.md](docs/profiles.md)）
-- **ロック**: パスキー（Windows Hello、Touch ID、fprintd）。`Ctrl + Shift + L`（macOS は `⇧⌘L`）か、上のバーの右クリック。操作がないときに自動でロックする時間を選べます。ロック中も OS の通知は届きます（[docs/lock.md](docs/lock.md)）
-- **エクスポート / インポート**: 全データを zip 1 つに書き出し、別の端末で取り込み
-- **ほかのツールからの取り込み**: Notion・Redmine・Backlog・ClickUp のエクスポートと、Slack のリマインダー・Slack リスト。同じものは二度取り込みません（[docs/import.md](docs/import.md)）
-- **リマインダーとの連携**（標準はオフ）: macOS の「リマインダー」との同期、Windows の通知の予約（[docs/reminders.md](docs/reminders.md)）
-- **スタートアップ**（標準はオフ）: PC にログインしたときに起動（[docs/startup.md](docs/startup.md)）
-- **CalDAV との同期**（標準はオフ）: Fastmail・Nextcloud などのサーバーのタスクを、ワークスペースと両方向に同期（[docs/caldav.md](docs/caldav.md)）
-- **Notion との同期**（標準はオフ）: Notion のデータベースを、ワークスペースと両方向に同期（[docs/notion.md](docs/notion.md)）
-- **Redmine との同期**（標準はオフ）: Redmine のプロジェクトのチケットを、ワークスペースと両方向に同期（[docs/redmine.md](docs/redmine.md)）
-- **Backlog との同期**（標準はオフ）: Backlog のプロジェクトの課題を、ワークスペースと両方向に同期（[docs/backlog.md](docs/backlog.md)）
-- **ClickUp との同期**（標準はオフ）: ClickUp のリストのタスクを、ワークスペースと両方向に同期（[docs/clickup.md](docs/clickup.md)）
-- **Slack リストとの同期**（標準はオフ）: Slack リストの項目を、Slack CLI でワークスペースと両方向に同期（[docs/slack.md](docs/slack.md)）
-- **自動アップデート**: GitHub Releases の新しい版に入れ替え（[docs/update.md](docs/update.md)）
-- **完了チケット**: コマンドからタスクを完了にする（[docs/tickets.md](docs/tickets.md)）
-- **bots**: `Ctrl/⌘ + J`（[docs/ai.md](docs/ai.md)）
-- **アーティファクト**: AI bot が作る 1 枚のページ（HTML か Markdown）。JavaScript や localStorage が使え、タスクの詳細・説明・コメント・AI bot の返事のチップからアプリ内ブラウザで開く（[docs/artifacts.md](docs/artifacts.md)）
-- **ターミナル**: アプリの中で WSL や zsh を開き、Claude Code などをそのまま動かす（[docs/terminal.md](docs/terminal.md)）
-- **MCP サーバー**: Claude Code などのエージェントからタスクを読み書き。アクセスキーで、エージェントごとに読み取りのみ・ロック中も使えるかを選べる。キーなしで使える条件（時間帯・ロック中）も決められ、HTTP のポートでも開ける（[docs/mcp.md](docs/mcp.md)）
-- **プラグイン**: WASM のプラグインで、タスクやワークスペースの右クリックにコマンドを足す。有効にするのは、許すことを確かめて承認したものだけ（[docs/plugins.md](docs/plugins.md)）
+| Feature | Summary |
+| --- | --- |
+| Workspaces | Nested. Tasks can also live outside any workspace. |
+| Tasks | Status, priority, URLs, start and due, progress, labels, subtasks, Markdown and history. Dates are typed like “明日” or “11/27 14時”. History tells you, the AI and outside agents apart. |
+| [Estimates](docs/timing.md) | Estimates like “1日3時間”, a chosen time basis and stats per task, workspace and overall. |
+| Assignees | Names only, with RACI roles and per person done. |
+| Comments | Markdown, pins, mentions, done reports, review comments, comment and done, cancel and comment, reopen and comment, attachments. |
+| Attachments | 10 MiB per file, 500 per task. |
+| Task defaults | Assignees, due, priority, labels and a description template per workspace. |
+| List | Search into comments and attachments, filters, sorting, bulk edits. |
+| Home | Tasks due within 30 days and overdue. |
+| [Repeats](docs/repeat.md) | Daily to yearly cycles with an AI instruction per copy. |
+| [Scheduled tasks](docs/schedule.md) | A new task from a template at set times. |
+| [Routines](docs/routine.md) | A bot runs an instruction at set times. |
+| [Notices](docs/notices.md) | Due notices, done reports, timer and pomodoro ends. |
+| Panes | Split the screen and save layouts as presets. |
+| Customize | 13 themes, layout, density, backdrop, fonts and colors. |
+| Windows | `Ctrl/⌘ + N`. Any window can stay on top. |
+| [Pomodoro](docs/pomodoro.md) | Work and break timer that logs work on tasks and controls OS media. |
+| [Timer](docs/timer.md) | Countdown and stopwatch. |
+| [Profiles](docs/profiles.md) | Fully separate data side by side, like Chrome profiles. |
+| [Lock](docs/lock.md) | OS passkey lock with idle lock. |
+| Export and import | All data in one zip. |
+| [Import](docs/import.md) | Notion, Redmine, Backlog, ClickUp and Slack. |
+| [Reminders](docs/reminders.md) | Off by default. macOS Reminders and Windows notices. |
+| [Startup](docs/startup.md) | Off by default. Launch at login. |
+| [CalDAV](docs/caldav.md) | Off by default. Two-way task sync. |
+| [Notion](docs/notion.md) | Off by default. Two-way database sync. |
+| [Redmine](docs/redmine.md) | Off by default. Two-way issue sync. |
+| [Backlog](docs/backlog.md) | Off by default. Two-way issue sync. |
+| [ClickUp](docs/clickup.md) | Off by default. Two-way list sync. |
+| [Slack lists](docs/slack.md) | Off by default. Two-way list sync via the Slack CLI. |
+| [Auto update](docs/update.md) | New GitHub releases replace the app. |
+| [Done tickets](docs/tickets.md) | Mark tasks done from the command line. |
+| [Bots](docs/ai.md) | `Ctrl/⌘ + J`. |
+| [Artifacts](docs/artifacts.md) | Single HTML or Markdown pages made by bots. |
+| [Terminal](docs/terminal.md) | WSL or zsh in the app for agent CLIs. |
+| [MCP server](docs/mcp.md) | Agents read and write tasks with per agent keys. |
+| [Plugins](docs/plugins.md) | WASM plugins with approved rights. |
 
-## インストール
+## Install
 
-macOS と Linux はターミナルで次を実行します。
+On macOS and Linux, run this in a terminal.
 
 ```sh
 curl -fsSL https://malakt-mahoz.ema0315.link/install.sh | sh
 ```
 
-Windows は PowerShell で次を実行します。
+On Windows, run this in PowerShell.
 
 ```powershell
 irm https://malakt-mahoz.ema0315.link/install.ps1 | iex
 ```
 
-GitHub Releases の最新の版を取得し、同じリリースの `SHA256SUMS` と合うことを確認してから入れます。もう一度実行すると最新の版に入れ替わります。入れたアプリは[自動アップデート](docs/update.md)で新しい版に入れ替わります。
+The script downloads the latest version from GitHub Releases, checks it against `SHA256SUMS` in the same release and installs it. Running it again replaces the app with the latest version. After that, [Auto Update](docs/update.md) keeps the app current.
 
-| OS | 入れる場所 |
+| OS | Location |
 | --- | --- |
-| macOS | `/Applications/Malakt Mahoz.app`、書き込めないときは `~/Applications/Malakt Mahoz.app` |
-| Windows | `%LOCALAPPDATA%\Programs\Malakt Mahoz\malakt-mahoz.exe` とスタートメニューのショートカット |
-| Linux | `~/.local/bin/malakt-mahoz` とアプリの一覧の項目 |
+| macOS | `/Applications/Malakt Mahoz.app`, or `~/Applications/Malakt Mahoz.app` when that folder is read-only |
+| Windows | `%LOCALAPPDATA%\Programs\Malakt Mahoz\malakt-mahoz.exe` and a Start menu shortcut |
+| Linux | `~/.local/bin/malakt-mahoz` and an app menu entry |
 
-## 起動とビルド
+## Build
 
-[mise](https://mise.jdx.dev/) を使います。
+Uses [mise](https://mise.jdx.dev/).
 
 ```sh
-mise install        # Rust を入れる
-mise run dev        # 開発用に起動する
-mise run start      # リリースビルドで起動する
-mise run build      # target/release/malakt-mahoz を作る（手元で使う）
-mise run dist       # target/dist/malakt-mahoz を作る（配布する）
+mise install        # install Rust
+mise run dev        # run for development
+mise run start      # run a release build
+mise run build      # build target/release/malakt-mahoz
+mise run dist       # build target/dist/malakt-mahoz for distribution
 ```
 
-Linux では次のライブラリが必要です（Ubuntu の例）。
+Ubuntu needs these libraries.
 
 ```sh
 sudo apt-get install clang pkg-config libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev \
@@ -100,45 +101,45 @@ sudo apt-get install clang pkg-config libxcb1-dev libxkbcommon-dev libxkbcommon-
   libwebkit2gtk-4.1-dev libgtk-3-dev
 ```
 
-データベースは OS のデータ用フォルダの `malakt-mahoz/data.sqlite3` です（ほかのプロファイルは `malakt-mahoz/profiles/<ID>/`）。環境変数 `MALAKT_MAHOZ_DB` で場所を変えられます。
+The database is `malakt-mahoz/data.sqlite3` in the OS data folder. Other profiles live in `malakt-mahoz/profiles/<ID>/`. `MALAKT_MAHOZ_DB` moves it.
 
-## テスト
+## Tests
 
 ```sh
-mise run test       # ユニットテストとシナリオテスト
-mise run lint       # 書式と clippy
-mise run verify     # 書式、clippy、テスト
-mise run hooks      # コミットの前に verify を走らせるフックを入れる
-mise run bench      # 1 万件のタスクでの一覧・検索・エクスポートの時間
-mise run mutants    # ミューテーションテスト（cargo-mutants が必要）
-mise run api        # API の定義（api/*.tsp）からツールの一覧を作り直す
+mise run test       # unit and scenario tests
+mise run lint       # format and clippy
+mise run verify     # format, clippy and tests
+mise run hooks      # install the pre-commit verify hook
+mise run bench      # list, search and export timing with 10,000 tasks
+mise run mutants    # mutation tests with cargo-mutants
+mise run api        # rebuild the tool list from api/*.tsp
 ```
 
-## ドキュメント
+## Docs
 
-- [繰り返しのタスク](docs/repeat.md)
-- [定時タスク](docs/schedule.md)
-- [bot のルーティン](docs/routine.md)
-- [完了チケット](docs/tickets.md)
-- [bots](docs/ai.md)
-- [アーティファクト](docs/artifacts.md)
-- [ターミナル](docs/terminal.md)
-- [Claude Code などから使う（MCP）](docs/mcp.md)
-- [API の定義（TypeSpec）](docs/api.md)
-- [リマインダーとの連携](docs/reminders.md)
-- [スタートアップ](docs/startup.md)
-- [CalDAV との同期](docs/caldav.md)
-- [Notion との同期](docs/notion.md)
-- [Redmine との同期](docs/redmine.md)
-- [Backlog との同期](docs/backlog.md)
-- [ClickUp との同期](docs/clickup.md)
-- [Slack リストとの同期](docs/slack.md)
-- [ほかのツールからの取り込み](docs/import.md)
-- [ポモドーロ](docs/pomodoro.md)
-- [タイマー](docs/timer.md)
-- [自動アップデート](docs/update.md)
-- [エクスポートの形式](docs/export.md)
+- [Repeats](docs/repeat.md)
+- [Scheduled Tasks](docs/schedule.md)
+- [Routines](docs/routine.md)
+- [Done Tickets](docs/tickets.md)
+- [Bots](docs/ai.md)
+- [Artifacts](docs/artifacts.md)
+- [Terminal](docs/terminal.md)
+- [MCP Server](docs/mcp.md)
+- [API](https://github.com/ema0315/malakt-mahoz/blob/main/docs/api.md)
+- [Reminders](docs/reminders.md)
+- [Startup](docs/startup.md)
+- [CalDAV](docs/caldav.md)
+- [Notion](docs/notion.md)
+- [Redmine](docs/redmine.md)
+- [Backlog](docs/backlog.md)
+- [ClickUp](docs/clickup.md)
+- [Slack Lists](docs/slack.md)
+- [Import](docs/import.md)
+- [Pomodoro](docs/pomodoro.md)
+- [Timer](docs/timer.md)
+- [Auto Update](docs/update.md)
+- [Export Format](docs/export.md)
 
-## ライセンス
+## License
 
 Apache-2.0

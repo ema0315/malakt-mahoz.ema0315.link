@@ -1,15 +1,29 @@
-# リマインダーとの連携
+# Reminders
 
-選んだときだけ動きます。サーバーは使いません。
+Off until you turn it on. No server is involved.
 
-- **macOS**: 右上の歯車で開く「設定」の「連携と同期」で「連携を追加」を押し、「リマインダー」を選びます。やめるときは、「連携と同期」のリマインダーの行のごみ箱を押し、確認で「はい」を選びます
-- **Windows**: 「設定」の「通知」の「期限の通知を予約」をオンにします
+| OS | Setup |
+| --- | --- |
+| macOS | In “設定” › “連携と同期”, press “連携を追加” and pick “リマインダー”. To stop, press the trash button on its row and confirm with “はい”. |
+| Windows | Turn on “期限の通知を予約” in “設定” › “通知”. |
 
+## macOS
 
-- **macOS**: 未完了のタスクを「リマインダー」アプリに入れます。ワークスペースごとにリストができ（入れ子は「冬のイベント / 会場」のような名前）、どこにも入れていないタスクは「Malakt Mahoz」のリストに入ります。期限・優先度・説明も入り、設定の「通知」で選んだ時刻（[docs/notices.md](notices.md)）に通知が出ます。最初に、macOS がリマインダーへのアクセスの許可を聞きます
-- **Windows**: 標準のリマインダーアプリがないので、設定の「通知」で選んだ時刻に出る通知を Windows に予約します。アプリを閉じていても出ます。通知の見出しがワークスペースの名前になります
-- タスクを変えると、リマインダーもすぐ変わります。完了は両方向で、「リマインダー」で完了にする（完了を外す）と、1 分以内にタスクにも反映されます。「リマインダー」の側でのほかの変更（タイトルや期限）は、タスクには反映されません
-- タスクを中止・削除すると、そのリマインダーも消えます。「リマインダー」の側でリマインダーを消しても、タスクは消えません（未完了なら作り直されます）
-- 触るのは、このアプリが作ったリマインダーとリストだけです。自分で足したリマインダーが入っているリストは消しません
-- 同期をやめる（通知の予約をオフにする）と、このアプリが作ったリマインダー（予約した通知）とリストを消します。タスクはそのままです
-- エクスポートの zip には、連携の設定と控えは入りません
+Open tasks go to the Reminders app with one list per workspace. A nested workspace list is named parent / child. Tasks outside any workspace go to the “Malakt Mahoz” list. Due date, priority and description come along, and alerts follow the time chosen in [“通知”](notices.md). macOS asks for access on first use.
+
+## Windows
+
+Windows has no built-in reminders app, so the app schedules Windows notifications at the time chosen in “通知”. They appear even while the app is closed. The notification title is the workspace name.
+
+## Sync Rules
+
+| Event | Result |
+| --- | --- |
+| Task change | The reminder updates at once. |
+| Done or undone | Syncs both ways. A change in Reminders reaches the task within a minute. |
+| Title or due date edited in Reminders | Not synced back. |
+| Task canceled or deleted | Its reminder is removed. |
+| Reminder deleted in Reminders | The task stays. An open task gets its reminder again. |
+| Sync turned off | Reminders and lists made by the app are removed. On Windows the scheduled notifications are removed. Tasks stay. |
+
+The app touches only reminders and lists it created. A list holding your own reminders is never removed. The export zip has no reminder settings or records.

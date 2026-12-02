@@ -1,95 +1,90 @@
-# CalDAV との同期
+# CalDAV Sync
 
-右上の歯車で開く「設定」の「連携と同期」の「連携」でアカウントを足し、サーバーのカレンダーをワークスペースにつないだときだけ動きます。標準ではどこにもつながりません。macOS の「リマインダー」アプリとの同期も、同じ「連携を追加」から選びます（[reminders.md](reminders.md)）。ほかのツールからの取り込みと、Notion のデータベース・Redmine と Backlog のプロジェクト・ClickUp のリスト・Slack リストとの同期も、ここから選びます（[import.md](import.md)、[notion.md](notion.md)、[redmine.md](redmine.md)、[backlog.md](backlog.md)、[clickup.md](clickup.md)、[slack.md](slack.md)）。
+Runs only after you add an account in “設定” › “連携と同期” › “連携” and link a server calendar to a workspace. Nothing connects by default. [Reminders](reminders.md), [imports](import.md) and sync with [Notion](notion.md), [Redmine](redmine.md), [Backlog](backlog.md), [ClickUp](clickup.md) and [Slack lists](slack.md) start from the same “連携を追加”.
 
-CalDAV のタスク（VTODO）を扱えるサーバーなら、どれとも同期できます（Nextcloud、Radicale、Baïkal、Synology Calendar、Fastmail など）。Google Tasks・Microsoft To Do・iCloud の新しい形式のリマインダーは CalDAV のタスクを出さないので、つなげません。そのため「連携を追加」の一覧にもありません。
+Any server with CalDAV VTODO tasks works, including Nextcloud, Radicale, Baïkal, Synology Calendar and Fastmail. Google Tasks, Microsoft To Do and the new iCloud reminders expose no CalDAV tasks, so they are not offered.
 
-## つなぎ方
+## Connect
 
-1. 「連携と同期」の「連携を追加」を押し、プロバイダを選びます
-   - **Fastmail**: サーバーは `https://caldav.fastmail.com/` に決まっているので、ユーザー名（メールアドレス）と、Fastmail の設定で作ったアプリパスワードだけを入れます
-   - **Nextcloud**・**その他の CalDAV アカウント**: サーバーも入れます。`https://` は省けます。サーバーのトップ（`ij8nrifm.example`）でも、CalDAV の場所（`https://ij8nrifm.example/remote.php/dav/`）でもかまいません。`/.well-known/caldav` から自分のカレンダーの場所を探します
+Press “連携を追加” and pick a provider. Fastmail has a fixed server, so enter only your email and an app password made in Fastmail. Nextcloud and other CalDAV accounts also take a server. `https://` is optional. The server top like `ij8nrifm.example` or the CalDAV path like `https://ij8nrifm.example/remote.php/dav/` both work. Calendars are found from `/.well-known/caldav`.
 
-![「連携を追加」で選ぶプロバイダ](images/caldav-add.webp)
+![](images/caldav-add.webp)
 
-2. ユーザー名・パスワードを入れて「次へ」（Enter）を押します
-   - 「説明」は一覧に出す名前です。省くと `ユーザー名@サーバー` で出ます
-   - 2 段階認証のあるサービスでは、そのサービスで作ったアプリパスワードを使います
-   - パスワードは OS のキーチェーン（macOS のキーチェーン、Windows の資格情報マネージャー、Linux の Secret Service）に入れます。このアプリのデータベースとエクスポートには入りません
-   - 「キャンセル」か Esc で閉じると、調べている途中でもアカウントは足しません
+Enter the user name and password, then press “次へ” or Enter. “説明” is the name in the list, `user@server` when empty. Services with two-step sign-in need an app password. The password goes to the OS keychain: Keychain on macOS, Credential Manager on Windows, Secret Service on Linux. It never goes to the database or exports. “キャンセル” or Esc adds nothing, even mid-check.
 
-![Fastmail の入力欄（ユーザー名とアプリパスワード）](images/caldav-form.webp)
+![](images/caldav-form.webp)
 
-3. タスクを入れられるカレンダーが並びます。最初は全部にチェックが付いています。同期しないものはチェックを外し、「追加」を押します
-   - チェックしたカレンダーは、アカウントの名前（説明）のワークスペースの下に、カレンダーの名前のサブワークスペースを作ってつなぎます
-4. 足したあとも、「連携と同期」の一覧のチェックボックスで、つなぐ・接続しないを切り替えられます
-   - チェックを付けると、アカウントのワークスペースの下の、カレンダーと同じ名前でどこにもつないでいないサブワークスペースにつなぎます。なければ作ります（外して付け直すと、前のワークスペースに戻ります）
-   - つないでいるカレンダーの右のメニューで、つなぐワークスペースを選び直せます。「新しいワークスペース」はアカウントのワークスペースの下に作り、「接続しない」は同期をやめます
-   - 1 つのカレンダーにつなげるワークスペースは 1 つ、1 つのワークスペースにつなげるカレンダーも 1 つです
-   - 鍵のアイコンのカレンダーは読み取りのみです。サーバーのタスクは入りますが、このアプリで変えたことは送れず、サーバーの内容に戻ります
+Calendars that hold tasks appear, all checked. Uncheck the ones to skip and press “追加”. Each checked calendar becomes a subworkspace named after it under a workspace named after the account.
 
-つなぐとすぐに同期します。そのあとは、このアプリでタスクを変えると少し待ってから送り、サーバーは 1 分ごとに見に行きます。「今すぐ同期」の ↻ は、カレンダーの一覧も読み直します。
+The checkboxes in “連携と同期” link and unlink later.
 
-## 同期するもの
-
-| このアプリ | CalDAV（VTODO） |
+| Topic | Behavior |
 | --- | --- |
-| タイトル | SUMMARY |
-| 説明 | DESCRIPTION |
-| URL | URL と、説明の末尾の URL だけの行（下を参照） |
-| 状態（未着手・進行中・完了・中止） | STATUS（NEEDS-ACTION・IN-PROCESS・COMPLETED・CANCELLED） |
-| 優先度 | PRIORITY |
-| 進み具合 | PERCENT-COMPLETE |
-| 予想工数 | ESTIMATED-DURATION（DURATION には月がないので、1 か月は 30 日で送ります） |
-| 開始日・期限 | DTSTART・DUE（日付だけなら日付、時刻つきなら UTC で書きます） |
-| ラベル | CATEGORIES |
-| 親タスク | RELATED-TO（RELTYPE=PARENT） |
-| 担当者と RACI | ATTENDEE（R は REQ-PARTICIPANT、A は CHAIR、C は OPT-PARTICIPANT、I は NON-PARTICIPANT。担当者ごとの完了は PARTSTAT=COMPLETED） |
+| Checking | Links to an unlinked subworkspace of the same name under the account workspace, made if missing. Rechecking returns to the earlier workspace. |
+| Menu | The menu right of a linked calendar picks another workspace. “新しいワークスペース” makes one under the account workspace. “接続しない” stops syncing. |
+| One to one | One workspace per calendar and one calendar per workspace. |
+| Read only | Calendars with a lock icon bring tasks in. Local changes are not sent and revert to the server. |
 
-- コメント・添付・変更履歴・繰り返し・AI の記録・所要時間の基準は、このアプリだけのものです。サーバーには送りません
-- このアプリが扱わない項目（通知の VALARM、繰り返しの RRULE、`X-` で始まる項目など）は、サーバーにあったとおりに残して送り返します
-- 担当者は、自分のアカウントの URI（メールアドレスなど）なら「自分」になります。知らない人は、そのワークスペースの担当者として足します。このアプリの担当者は `urn:uuid:` の URI で送ります
-- 知らない人の名前はサーバーの名前（CN）です。名前のない人は、メールアドレスならその前半、ほかは「名前のない担当者」になり、あとでサーバーから名前が届いたらその名前に変わります。URI の中の ID を名前にはしません（前の版が ID を名前にした担当者は、開いたときと同期の前に直します）。名前を付け直した担当者は、そのままです
-- サーバーの人の名前はサーバーが決めるので、このアプリで付け直した名前は送りません
-- 同期しているタスクでは、詳細に担当者の役（R・A・C・I）を出さず、このアプリでは役を変えません。サーバーの役はそのまま残ります
-- 1 人に複数の役を付けているときは、R、A、C、I の順で最初の役を送ります。サーバーから同じ役が返ってきたときは、このアプリの複数の役をそのまま残します
+Linking syncs at once. After that, local changes are sent after a short wait and the server is checked every minute. ↻ “今すぐ同期” also reloads the calendar list.
 
-### 説明の末尾の URL
+## Fields
 
-サービスによっては、そのサービスのタスクの画面の URL を説明の末尾に足して返します。受け取った説明の末尾にある URL だけの行（空行で区切られたもの）は、本文から外してタスクの URL 欄（タイトルの下）に出します。送り返すときは、外した URL を元の位置に戻します。
+| App | CalDAV VTODO |
+| --- | --- |
+| Title | SUMMARY |
+| Description | DESCRIPTION |
+| URL | URL and [URL lines at the end of the description](#url-lines-in-the-description) |
+| Status | STATUS. NEEDS-ACTION, IN-PROCESS, COMPLETED, CANCELLED. |
+| Priority | PRIORITY |
+| Progress | PERCENT-COMPLETE |
+| Estimate | ESTIMATED-DURATION. A month is sent as 30 days. |
+| Start, due | DTSTART, DUE. Dates as dates, times in UTC. |
+| Labels | CATEGORIES |
+| Parent | RELATED-TO with RELTYPE=PARENT |
+| Assignees and RACI | ATTENDEE. R is REQ-PARTICIPANT, A CHAIR, C OPT-PARTICIPANT, I NON-PARTICIPANT. Per person done is PARTSTAT=COMPLETED. |
 
-- 本文を書き換えても、末尾の URL はそのまま残ります
-- URL 欄で消した URL は、サーバーの説明からも消えます
-- サーバーの URL 項目には、URL 欄の URL のうち説明の末尾から来たもの以外の最初の 1 つを送ります。2 つ目からは、このアプリだけに残ります
+| Topic | Behavior |
+| --- | --- |
+| App only | Comments, attachments, history, repeats, AI logs and the time basis are not sent. |
+| Kept fields | Fields the app does not handle, VALARM, RRULE and `X-` fields included, go back as they came. |
+| People | Your own account URI is “自分”. Unknown people are added to the workspace. App people are sent as `urn:uuid:` URIs. |
+| Names | Unknown people take the server CN. Without one, the email local part, else “名前のない担当者”, replaced when the server sends a name. IDs inside URIs never become names. Renamed people keep your name. |
+| Server names | Names you change in the app are not sent. |
+| Roles | Synced tasks hide R, A, C, I roles in the detail and keep the server roles. |
+| Several roles | The first of R, A, C, I is sent. The app keeps its roles when the server returns the same one. |
 
-## 同期しているワークスペースとタスク
+### URL Lines in the Description
 
-カレンダーにつないでいるワークスペースには、左のメニューの名前の右に ↻ の印が出ます。乗せると「同期: CalDAV（me@ij8nrifm.example）「仕事」」のように、サービス・アカウント・カレンダーの名前が出ます。サーバーとつながっているタスクには、詳細の状態の下に同じ名前が出ます。ほかのサービス（Notion、Redmine、Backlog、ClickUp、Slack リスト）との同期も同じです。
+Some services append a link to their own task page at the end of the description. URL lines after a blank line at the end are taken out of the text and shown in the task URLs under the title. They go back in place when sent.
 
-- 同期で入ってきたタスクは、AI の「新しいタスクを整える」で整えません。AI のルールは、ユーザーがそのタスクかワークスペースを名指ししたときだけ当てはめます（[ai.md](ai.md)）
+Editing the text keeps them. Removing one from the task URLs removes it from the server too. The server URL field gets the first task URL that did not come from the description. Others stay in the app.
 
-## 両方で変えたとき
+## Synced Workspaces and Tasks
 
-項目ごとに、前の同期のあとでどちらが変えたかを見ます。片方だけが変えた項目はその内容に、両方が同じ項目を変えたときはサーバーの内容にして、何がそうなったかを画面に出します。このアプリで書いていた内容は、タスクの変更履歴に残っています。
+Linked workspaces show ↻ after their name in the side menu, with the service, account and calendar on hover. Linked tasks show the same under the status in the detail. Notion, Redmine, Backlog, ClickUp and Slack lists work the same. Synced tasks skip AI task setup. [AI rules](ai.md) apply only when you name the task or workspace.
 
-担当者は 1 人ずつ見ます。このアプリで足した・外した人はそのままにし、サーバーで足した・外した人はサーバーに合わせます。同じ人の役や完了を両方で変えていたときは、このアプリの値にします。サーバーでほかの人の名前や完了が変わっても、このアプリで変えた担当は消えません。
+## Conflicts
 
-- サーバーで消したタスクは、このアプリでも消します。ただし、このアプリで変えていたときは、サーバーに作り直します
-- このアプリで消したタスクは、サーバーに残ります。次の同期からも取り込みません（カレンダーをつなぎ直したときも同じです）。「元に戻す」で戻すと、同じサーバーのタスクとして同期を続けます
-- つないだワークスペースの外へ移したタスクは、サーバーから消します
-- サーバーから受け取った変更は、このアプリの「元に戻す」の相手になりません
-- 同期の間にこのアプリで変えたことは、上書きしません。次の同期で送ります
+Each field is checked for which side changed it since the last sync. A field changed on one side takes that change. A field changed on both sides takes the server value, and the screen says which. Your text stays in the task history.
 
-## つながらないとき
+Assignees are compared one by one. People you added or removed stay so. People added or removed on the server follow the server. Roles or done of the same person changed on both sides take the app value.
 
-サーバーにつながらない間も、このアプリのタスクはそのまま使えます。つながったときに、たまっていた変更を送ります。失敗したときは、画面の上にエラーを出し、「連携と同期」のアカウントの行に ☁ の印を出します（乗せると理由が出ます）。
+| Event | Result |
+| --- | --- |
+| Deleted on the server | Deleted in the app, or recreated on the server if you changed it. |
+| Deleted in the app | Stays on the server and is not imported again, even after relinking. Undo resumes the same task. |
+| Moved out of the workspace | Deleted on the server |
+| Server changes | Not undo steps |
+| Changes during a sync | Never overwritten, sent next time |
 
-## 外すとき
+## Offline
 
-- カレンダーのチェックを外すか、メニューで「接続しない」を選ぶと、同期をやめます。タスクとワークスペースは両方に残ります
-- アカウントのごみ箱を押して確認で「はい」を選ぶと、アカウントとキーチェーンのパスワードを消します。タスクは両方に残ります
-- つないだワークスペースを消すと、つながりだけが外れます。サーバーのタスクは残ります
+Tasks work as usual while the server is unreachable. Waiting changes are sent on reconnect. Failures show an error at the top and ☁ on the account row, with the reason on hover.
 
-## 書き出し
+## Removing
 
-エクスポートの zip には、アカウント・カレンダーのつながり・同期の控えは入りません（パスワードはもともとこのアプリのデータベースにありません）。別の端末では、アカウントを足し直します（チェックしたカレンダーは新しいワークスペースにつながります）。取り込んだワークスペースにつなぐと、サーバーから来たタスクが二重になることがあります。
+Unchecking a calendar or picking “接続しない” stops syncing and keeps tasks and workspaces on both sides. The account trash button with “はい” removes the account and its keychain password and keeps tasks on both sides. Deleting a linked workspace removes only the link.
+
+## Export
+
+The export zip has no accounts, calendar links or sync records, and the database holds no passwords. On another device, add the account again. Checked calendars link to new workspaces. Linking an imported workspace may duplicate server tasks.

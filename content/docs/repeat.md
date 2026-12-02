@@ -1,52 +1,55 @@
-# 繰り返しのタスク
+# Repeating Tasks
 
-週次定例の報告や日報のように、決まった間隔でするタスクに使います。
+For tasks on a fixed cycle, like weekly reports.
 
-## 付け方
+## Setup
 
-タスクの詳細の「繰り返し」を押すと、その場でメニューが開きます。
+Press “繰り返し” in the task detail to open its menu.
 
-![「繰り返し」を押すと出る一覧](images/repeat-menu.webp)
+![](images/repeat-menu.webp)
 
-- なし / 毎日 / 平日 / 毎週◯ / 毎月◯日 / 毎年◯/◯
-- 間隔: 2 日ごと、2 週間ごと、3 か月ごとなど
-- 曜日（毎週のとき）: 何曜でもいくつでも
-- 時刻: 次の回を作る時刻（標準は 0:00）
+| Field | Values |
+| --- | --- |
+| Repeat | None, daily, weekdays, weekly, monthly on a day, yearly on a date |
+| Interval | Every 1 to 99 days, weeks, months or years |
+| Weekdays | Any number of days for weekly |
+| Time | When the next copy is made. Default 0:00. |
 
-曜日・日付は、タスクの開始日（なければ期限、どちらもなければ今日）から始まります。繰り返しのあるタスクは、一覧のタイトルの下に印が出ます。
+Days count from the start date, else the due date, else today. Repeating tasks show a mark under the title in the list.
 
-## 次の回
+## Next Copy
 
-時刻が来ると、そのタスクを写した次の回を作り、繰り返しは新しい回へ移ります。
+At the set time, the task is copied as the next copy and the repeat moves to it.
 
-- 写すもの: タイトル、説明、優先度、担当者と役、ラベル、URL、ワークスペース、一緒に表示するワークスペース、期限の通知の設定、サブタスク（10000 件まで）
-- 状態は未着手、進捗は 0% に戻ります。開始日と期限は、回の日に合わせて同じ日数だけずれます（時刻はそのまま）
-- 前の回はそのまま残ります。完了にしていなくても、次の回は作られます
-- 作った人は「繰り返し」として変更履歴に残ります
-- 繰り返しを付けたとき・変えたときには回を作りません。次の回は、時刻がまだ来ていない最初の回です
-- 繰り返しを付けたタスクが今の回です。AI への指示があり、今の回の日（開始日、なければ期限、どちらもなければ付けた日）が繰り返しの日で、時刻がまだなら、その時刻に今のタスクで AI が指示を実行します（タスクは写しません）。例: 月曜の昼に「毎週 月 15:00」と指示を付けると、その日の 15:00 に今のタスクにコメントが付き、次の週からは新しい回を作ります
-- 次の回を作る日時は、「繰り返し」の横に出ます
+| Topic | Behavior |
+| --- | --- |
+| Copied | Title, description, priority, assignees and roles, labels, URLs, workspaces, due notice settings and up to 10000 subtasks. |
+| Reset | Status goes to not started and progress to 0%. Start and due dates shift by the same number of days and keep their time. |
+| Previous copy | Stays as is. The next copy is made even if it is not done. |
+| History | The creator is recorded as “繰り返し”. |
+| Adding or editing | Makes no copy. The next copy is the first one whose time is still ahead. |
+| Current copy | With an AI instruction, if today is a repeat day and the time is ahead, the AI runs it on the current task without copying. |
+| Next run | Shown next to “繰り返し”. |
 
-![繰り返しと次の回の日（毎週 火の例）](images/repeat-next.webp)
+![](images/repeat-next.webp)
 
-アプリが動いている間だけ作ります（ロック中も作ります）。アプリを閉じていた間に時刻が過ぎた回は、起動したときにいちばん新しい 1 回だけを作ります。1 つの繰り返しから 1 回に作るのは 1 つだけなので、溜まることはありません。
+Copies are made only while the app runs, also while locked. For time passed while the app was closed, launch makes only the newest copy, so copies never pile up. Deleting the newest copy ends the repeat.
 
-間隔は 99 までです。いちばん新しい回を削除すると、繰り返しも終わります。
+## AI Instruction
 
-## AI への指示（定期実行）
+A repeating task takes an AI instruction of up to 4000 characters in “AI への指示”.
 
-繰り返しがあるタスクには、詳細の「AI への指示」に、回を作ったときに AI に頼むことを書けます（4000 文字まで）。
+| Topic | Behavior |
+| --- | --- |
+| Run | The app AI runs it on each new copy and comments the result there. |
+| No API key | Nothing is sent. The failure stays above the chat and in “AI の記録” of the task, with a retry. |
+| Commands | git, gh and agent requests run without confirmation. Delete and import never run. |
+| Queue | Waiting and failed instructions are all kept. |
 
-- 次の回を作ると、アプリの AI がその指示を実行し、結果をその回のタスクにコメントします。例: 「前の回のコメントと、ワークスペースの今週のタスクから、報告の下書きを書く」
-- AI の API キーがないときは通信しません。失敗としてチャットの上とタスクの「AI の記録」に残り、そこからやり直せます
-- コマンドの実行（git や gh など）とエージェントへの依頼は、確認を出さずに実行します。削除と取り込みは行いません
-- 待っている指示と失敗した指示は、全部残ります
+## Undo and Export
 
-## 元に戻す・エクスポート
+Changes to the repeat and its instruction undo with `Ctrl/⌘ + Z`. Copies made by the app are not undone, and undo never makes the same copy twice. Repeats go to `data/repeats.json` in the export zip.
 
-- 繰り返しの変更と AI への指示の変更は、`Ctrl/⌘ + Z` で戻せます。アプリが自動で作った回は、元に戻す相手になりません（戻しても、同じ回をもう一度は作りません）
-- エクスポートの zip に入ります（`data/repeats.json`）
+## AI and MCP
 
-## AI と MCP
-
-チャットで「毎週月曜 9 時に週次報告のタスクを作って、前の週のまとめを下書きして」のように頼めます。AI と MCP のツールは `set_repeat` です。`get_task` の `repeat` に今の繰り返しと次の回の日時が入ります。
+Tell a bot when to repeat and what to ask, and it sets the repeat. The tool is `set_repeat`. `repeat` of `get_task` has the repeat and the next run.

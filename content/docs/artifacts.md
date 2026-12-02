@@ -1,62 +1,64 @@
-# アーティファクト
+# Artifacts
 
-AI bot が作る 1 枚のページです。表・グラフ・図・ダッシュボード・長い文書のように、文章よりページで見せたほうが分かりやすいものに使います。アプリ内ブラウザのタブで開きます。
+A single page made by a bot, for content that reads better as a page than as text: tables, charts, diagrams, dashboards and long documents. It opens in a tab of the in-app browser.
 
-## 作る・直す
+## Making and Editing
 
-AI bot に「このワークスペースの進み具合をグラフにして」「この表を見やすいページにして」のように頼みます。直すときは「さっきのページの色を変えて」のように頼むと、同じアーティファクトを書き換え、開いているタブはその場で新しい中身になります。
+Ask a bot to chart the progress of a workspace or turn a table into a page. Ask again to change it, and the bot rewrites the same artifact while an open tab updates in place.
 
-手でも作れます。左のメニューの「アーティファクト」で一覧を開き、「＋」で HTML か Markdown を選ぶと、最初の題名ですぐにでき、そのまま題名を書けます。鉛筆で題名・種類・中身を直します（中身の欄は色分けと行番号つき）。直す画面を開いている間に AI bot やほかのウィンドウが同じ項目を書き換えたら、保存せずに知らせます。「読み直す」で今の中身になります。
+You can also make one by hand. Open “アーティファクト” in the side menu and pick HTML or Markdown with “＋”. It is made at once with a default title ready to edit. The pencil edits title, kind and content, with syntax colors and line numbers. If a bot or another window changes the same field while you edit, saving stops and tells you. “読み直す” loads the current content.
 
-中身は 2 種類です。
-
-| 種類 | 中身 |
+| Kind | Content |
 | --- | --- |
-| HTML | 1 つで完結した HTML。CSS と JavaScript、localStorage などが使える |
-| Markdown | 表・チェックリストなどの GFM。アプリがページにして見せる（OS の明るい・暗いに合わせる） |
+| HTML | One self-contained page. CSS, JavaScript and localStorage work. |
+| Markdown | GFM with tables and checklists, shown in light or dark to match the OS. |
 
-## 開く
+## Opening
 
-- **一覧**: 左のメニューの「アーティファクト」。行を押すと開き、ごみ箱で削除（`Ctrl/⌘ + Z` で戻せる）
-- **AI bot の返事**: 返事の中のチップを押す
-- **タスクの詳細**: タスクに付けたアーティファクトは、タイトルの下に URL と並んでチップで出る。× で削除（`Ctrl/⌘ + Z` で戻せる）
-- **説明・コメント**: `malakt-mahoz://artifact/<ID>` と書くと、今の題名のチップになる
+| Place | How |
+| --- | --- |
+| List | “アーティファクト” in the side menu. Click a row to open it. The trash deletes it and `Ctrl/⌘ + Z` brings it back. |
+| Bot reply | Click the chip in the reply. |
+| Task detail | Artifacts of a task appear as chips under the title next to URLs. × deletes, `Ctrl/⌘ + Z` brings back. |
+| Description, comment | `malakt-mahoz://artifact/<ID>` becomes a chip with the current title. |
 
-チップを押すと、アプリ内ブラウザのタブで開きます。同じアーティファクトのタブがあれば、そのタブを見せます。開いていたタブは、アプリを開き直しても残ります。
+A chip opens a browser tab, or shows the tab already open for it. Open tabs come back after a restart.
 
-## 保存
+## Storage
 
-- 中身はデータベースに今の版だけを置きます（1 つ 4 MB まで）。前の版は `Ctrl/⌘ + Z` の記録（メモリの中）にだけあり、アプリを閉じると消えます
-- タスクに付けたアーティファクトは、タスクを削除すると一緒に消えます
-- エクスポートに入り（`data/artifacts.json`）、インポートで戻ります
+The database keeps only the current version, up to 4 MB each. Earlier versions live only in the in-memory `Ctrl/⌘ + Z` record and vanish at quit. Deleting a task deletes its artifacts. Artifacts go to `data/artifacts.json` in the export zip.
 
-## ページにできること
+## Page Sandbox
 
-ページは `artifact://a<ID>/` という、アーティファクトごとに別の場所で開きます。
+Each page opens at its own origin, `artifact://a<ID>/`.
 
-- localStorage などの保存先は、アーティファクトごとに分かれます。ほかのアーティファクトや Web のページからは読めません
-- 削除したアーティファクトの保存先は残ります。`Ctrl/⌘ + Z` で戻すと、同じ保存先のまま開きます
-- 手元のファイルは読めません（ページはファイルではなく、アプリがデータベースから渡します）
-- 外へは、cdnjs.cloudflare.com・cdn.jsdelivr.net・unpkg.com からスクリプト・スタイル・フォントを読むことだけができます。`fetch` などの通信、外の画像、フォームの送信はできません
-- ページの中のリンクで Web のページへ移るときは、新しいタブで開きます。アーティファクトのタブは、そのアーティファクトのままです
+| Topic | Behavior |
+| --- | --- |
+| Storage | localStorage and other storage are per artifact, unreadable by other artifacts and web pages. |
+| Deleted artifact | Its storage stays. Undo reopens it with the same storage. |
+| Files | The page comes from the database, so local files cannot be read. |
+| Network | Only scripts, styles and fonts from cdnjs.cloudflare.com, cdn.jsdelivr.net and unpkg.com. No `fetch`, outside images or form posts. |
+| Links | Web links open in a new tab. The artifact tab stays. |
 
-## タスクのデータを読む
+## Reading Task Data
 
-HTML のページの JavaScript から、アプリのデータを読めます。`window.malakt.call(ツールの名前, 引数)` に、`list_` と `get_` で始まるツール（[docs/api.md](api.md)）の名前と引数を渡すと、ツールの結果（JSON）で解決する Promise が返ります。開くたびに今のデータを読むので、数を書き写したページと違って、いつも今の数が出ます。
+JavaScript in an HTML page can read app data. `window.malakt.call(name, args)` takes a [tool](https://github.com/ema0315/malakt-mahoz/blob/main/docs/api.md) name starting with `list_` or `get_` and returns a Promise of its JSON result. Each open reads live data, so the numbers stay current.
 
 ```html
 <ul id="list"></ul>
 <script type="module">
   const { tasks } = await window.malakt.call("list_tasks", { include_done: true });
-  list.innerHTML = tasks.map((t) => `<li>${t.title}（${t.status}）</li>`).join("");
+  list.innerHTML = tasks.map((t) => `<li>${t.title} ${t.status}</li>`).join("");
 </script>
 ```
 
-- 読むだけです。書くツール、PC のファイルを読むツール、アプリの中の AI だけのツール（シェル、GitHub、Slack）は、理由を付けて断ります（Promise が失敗します）
-- アプリがロックされている間は読めません
-- アーティファクトのページにだけあります。Web のページと、ページの中の `iframe` からは使えません
-- 頼んだあとでほかの場所へ移ったページには答えません
+| Topic | Behavior |
+| --- | --- |
+| Read only | Write tools, local file tools and app AI only tools for shell, GitHub and Slack are refused with a reason. |
+| Lock | Nothing can be read while the app is locked. |
+| Scope | Artifact pages only. Web pages and an `iframe` inside a page cannot call it. |
+| Navigation | A page that moved away after asking gets no answer. |
 
-## AI のツール
+## AI Tools
 
-`list_artifacts` / `get_artifact` / `create_artifact` / `update_artifact` / `delete_artifact`。[MCP](mcp.md) からも使えます。`update_artifact` の `edits` で、中身の一部だけを書き換えられます。
+`list_artifacts`, `get_artifact`, `create_artifact`, `update_artifact` and `delete_artifact`, also over [MCP](mcp.md). `edits` of `update_artifact` changes part of the content.

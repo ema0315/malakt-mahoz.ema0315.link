@@ -13,7 +13,7 @@ import { visit, SKIP } from 'unist-util-visit';
 import { toString as mdToString } from 'mdast-util-to-string';
 import { toString as hastToString } from 'hast-util-to-string';
 import { imageSize } from 'image-size';
-import type { Root as MdRoot, Heading as MdHeading, Paragraph } from 'mdast';
+import type { Root as MdRoot, Heading as MdHeading, Paragraph, Text, Image, Html } from 'mdast';
 import type { Root as HRoot, Element, ElementContent } from 'hast';
 
 export const ROOT = path.resolve(process.cwd(), '..', 'content');
@@ -124,6 +124,14 @@ function img(src: string, alt: string, size: { width: number; height: number }, 
 	};
 }
 
+export function rehypeNoTranslate() {
+	return (tree: HRoot) => {
+		visit(tree, 'element', (node: Element) => {
+			if (node.tagName === 'pre' || node.tagName === 'code') node.properties = { ...node.properties, translate: 'no' };
+		});
+	};
+}
+
 function rehypeSite(opts: { from: string; table: LinkTable; errors: string[]; out: { headings: Heading[]; sections: Section[] }; title: string }) {
 	return (tree: HRoot) => {
 		visit(tree, 'element', (node: Element, index, parent) => {
@@ -197,13 +205,57 @@ function rehypeSite(opts: { from: string; table: LinkTable; errors: string[]; ou
 	};
 }
 
+const NADO = '\u306a\u3069';
+const PROSE_RULES: [pattern: RegExp, message: string][] = [
+	[/[\uff08\uff09()]/, '括弧があります。括弧の中身は、括弧なしの文に書き直してください'],
+	[new RegExp(NADO), `「${NADO}」があります。集合を表す名前に言い換えてください`],
+	[/\betc\b/i, '「etc.」があります。集合を表す名前に言い換えてください']
+];
+
+export const LIST_ITEM_LIMIT = 20;
+
+function htmlProse(html: string): string {
+	const alts = [...html.matchAll(/\balt="([^"]*)"/g)].map((m) => m[1]);
+	return [...alts, html.replace(/<[^>]*>/g, ' ')].join(' ').trim();
+}
+
+export function proseProblems(tree: MdRoot, from: string): string[] {
+	const problems: string[] = [];
+	visit(tree, 'listItem', (node) => {
+		const text = mdToString(node).replace(/\s+/g, ' ').trim();
+		if (Array.from(text).length > LIST_ITEM_LIMIT) {
+			const line = node.position?.start.line ?? 0;
+			problems.push(`${from}:${line}: 箇条書きの 1 項目が ${LIST_ITEM_LIMIT} 文字を超えています。名詞にするか、表か文に書き直してください: ${clip(text, 60)}`);
+		}
+	});
+	visit(tree, (node) => {
+		const text =
+			node.type === 'text'
+				? (node as Text).value
+				: node.type === 'image'
+					? ((node as Image).alt ?? '')
+					: node.type === 'html'
+						? htmlProse((node as Html).value)
+						: null;
+		if (!text) return;
+		for (const [pattern, message] of PROSE_RULES) {
+			if (pattern.test(text)) {
+				const line = node.position?.start.line ?? 0;
+				problems.push(`${from}:${line}: ${message}: ${clip(text.replace(/\s+/g, ' ').trim(), 60)}`);
+			}
+		}
+	});
+	return problems;
+}
+
 export function clip(s: string, n: number): string {
 	const chars = Array.from(s);
 	return chars.length > n ? chars.slice(0, n).join('') + '…' : s;
 }
 
-export async function render(md: string, from: string, table: LinkTable, errors: string[]): Promise<Rendered> {
+export async function render(md: string, from: string, table: LinkTable, errors: string[], opts: { prose?: boolean } = {}): Promise<Rendered> {
 	const tree = parse(md);
+	if (opts.prose ?? true) errors.push(...proseProblems(tree, from));
 	let title = '';
 	let description = '';
 	const h1 = tree.children.find((n): n is MdHeading => n.type === 'heading' && n.depth === 1);
@@ -219,7 +271,7 @@ export async function render(md: string, from: string, table: LinkTable, errors:
 		.use(rehypeAutolinkHeadings, {
 			behavior: 'append',
 			test: ['h2', 'h3', 'h4'],
-			properties: { className: ['heading-anchor'], ariaLabel: 'この見出しへのリンク' },
+			properties: { className: ['heading-anchor'], ariaLabel: 'Link to this heading' },
 			content: { type: 'text', value: '#' }
 		})
 		.use(rehypeShiki, {
@@ -229,6 +281,7 @@ export async function render(md: string, from: string, table: LinkTable, errors:
 			fallbackLanguage: 'text',
 			defaultLanguage: 'text'
 		})
+		.use(rehypeNoTranslate)
 		.use(rehypeStringify);
 	const hast = (await processor.run(tree as never)) as HRoot;
 	const html = processor.stringify(hast as never);

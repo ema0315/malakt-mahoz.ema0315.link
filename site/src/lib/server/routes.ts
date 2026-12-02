@@ -26,7 +26,7 @@ export async function tabIndex(tab: TabId) {
 export async function docPage(tab: TabId, slug: string) {
 	const site = await getSite();
 	const i = site.pages.findIndex((p) => p.tab === tab && p.slug === slug);
-	if (i < 0) error(404, 'ページが見つかりません');
+	if (i < 0) error(404, 'Page not found');
 	const { markdown: _md, sections: _s, ...page } = site.pages[i];
 	const near = (j: number) => {
 		const p = site.pages[j];
@@ -40,6 +40,6 @@ export async function docPage(tab: TabId, slug: string) {
 export async function markdownOf(tab: TabId, slug: string) {
 	const site = await getSite();
 	const p = site.pages.find((x) => x.tab === tab && x.slug === slug);
-	if (!p) error(404, 'ページが見つかりません');
+	if (!p) error(404, 'Page not found');
 	return new Response(p.markdown, { headers: { 'content-type': 'text/markdown; charset=utf-8' } });
 }

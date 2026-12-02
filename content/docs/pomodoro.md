@@ -1,72 +1,76 @@
-# ポモドーロタイマー
+# Pomodoro
 
-作業と休憩を交互に測るタイマーです。最初の画面には出ません。上のバーを右クリックして「新しいウィンドウ」→「ポモドーロ」（macOS はアプリのメニューの「ポモドーロ」、または「設定」の「一般」の「ウィンドウ」）で、別のウィンドウに開きます。
+A timer that alternates work and breaks. Right-click the top bar and pick “新しいウィンドウ” › “ポモドーロ” to open it in its own window. On macOS, use “ポモドーロ” in the app menu or “設定” › “一般” › “ウィンドウ”.
 
-![上のバーの右クリックのメニューからポモドーロを開く](images/pomodoro-open.webp)
+![](images/pomodoro-open.webp)
 
-![ポモドーロのウィンドウ](images/pomodoro-window.webp)
+![](images/pomodoro-window.webp)
 
-- タスクを選んで始めると、作業の段が終わったときに、測った時間がそのタスクの「作業時間」に残ります。タスクの詳細には、測ったことがあるタスクだけ「作業時間」（合計と回数）が出ます
-- タスクを選ばずに測ることもできます。途中でタスクを変えると、それまでの分は前のタスクに残ります
-- 一時停止していた間は数えません。1 分に満たない作業は残しません
-- 段が終わると、アプリの通知（ベル）と OS の通知が出て（期限の通知と同じ仕組み。[docs/notices.md](notices.md)）、ウィンドウの輪が光ります。通知を押すと、ポモドーロのウィンドウが手前に出ます。次の段は止まったまま待ちます。「休憩を自動で始める」をオンにすると、作業のあとの休憩だけはそのまま始まります
-- 決めた回数の作業が済むと、休憩が長い休憩になります
-- ウィンドウを閉じても、タイマーは止まりません。アプリを閉じたときに開いていれば、次の起動で開き直します
-- キー: `Space` で開始・一時停止、`Esc` でタスクの一覧や設定を閉じる
+| Topic | Behavior |
+| --- | --- |
+| Task | With a task chosen, each finished work step adds to its “作業時間”. The task detail shows the total and count for measured tasks. |
+| No task | Measuring without a task works. Switching tasks keeps time on the previous one. |
+| Counting | Paused time is skipped. Work under 1 minute is not recorded. |
+| Step end | A bell and OS notice like [due notices](notices.md), and the ring glows. Clicking the notice brings the window forward. The next step waits. “休憩を自動で始める” starts only the break after work. |
+| Long break | After the set number of work steps |
+| Closing | The timer keeps running. A window open at quit reopens at launch. |
+| Keys | `Space` starts and pauses. `Esc` closes the task list and settings. |
 
-## 表示テーマ
+## Faces
 
-上のバーの右のパレットを押すと、時間の見せ方を 10 個から選べます。選んだ表示テーマは覚えています（設定の `pomodoro.face`）。
+The palette on the right of the top bar picks one of 10 faces, stored in `pomodoro.face`.
 
-![ポモドーロの表示テーマのメニュー](images/pomodoro-faces.webp)
+![](images/pomodoro-faces.webp)
 
-輪（標準）、ジャケット（OS で再生中の曲のジャケットを全面に敷き、ガラスの丸に時間を出す）、アナログ時計、ドット、セグメント、フリップ（札がめくれる）、ローマ数字（ローマ数字の文字盤と針）、漢数字、ミニマル、トマト（残りの分だけ実に色が入る。休憩の間は緑）。タイマー（[docs/timer.md](timer.md)）と同じ見え方で、タイマーの砂時計の代わりにトマトがあります。AI と MCP からは、`pomodoro` の `set_settings` に `face`（`ring` / `jacket` / `analog` / `dots` / `segments` / `flip` / `roman` / `kanji` / `minimal` / `tomato`）を渡します。
+Ring, jacket, analog, dots, segments, flip, roman, kanji, minimal and tomato. The tomato fills with color for the minutes left and turns green during breaks. The rest match the [timer](timer.md), with the tomato in place of the hourglass. AI and MCP pass `ring`, `jacket`, `analog`, `dots`, `segments`, `flip`, `roman`, `kanji`, `minimal` or `tomato` to `face` of `set_settings` in `pomodoro`.
 
-## 設定（ウィンドウの歯車）
+## Settings
 
-| 項目 | 標準 | 範囲 |
+Open with the gear in the window.
+
+| Setting | Default | Range |
 | --- | --- | --- |
-| 作業 | 25 分 | 1〜180 分 |
-| 休憩 | 5 分 | 1〜180 分 |
-| 長い休憩 | 15 分 | 1〜180 分 |
-| 長い休憩までの回数 | 4 回 | 1〜12 回 |
-| 休憩を自動で始める | オフ | |
-| 作業を始めたときの音楽 | なし | なし / 再生 / 一時停止 |
-| 休憩を始めたときの音楽 | なし | なし / 再生 / 一時停止 |
+| 作業 | 25 minutes | 1 to 180 minutes |
+| 休憩 | 5 minutes | 1 to 180 minutes |
+| 長い休憩 | 15 minutes | 1 to 180 minutes |
+| 長い休憩までの回数 | 4 | 1 to 12 |
+| 休憩を自動で始める | Off | |
+| 作業を始めたときの音楽 | None | None, play, pause |
+| 休憩を始めたときの音楽 | None | None, play, pause |
 
-![ポモドーロの設定の画面](images/pomodoro-settings.webp)
+![](images/pomodoro-settings.webp)
 
-## 音楽
+## Music
 
-アプリの中に音楽を流す機能はありません。OS で再生中のメディア（Spotify、ブラウザの YouTube、offline-playlist など、どのアプリでも）を、OS の仕組みで操作します。
+The app plays no music itself. It controls whatever media is playing through the OS.
 
-| OS | 使う仕組み |
+| OS | API |
 | --- | --- |
-| Windows | システムのメディア操作（SMTC）の、今のセッション |
-| macOS | 「再生中」（Now Playing）のアプリ |
-| Linux | MPRIS（D-Bus）。鳴っているプレイヤー、なければ最後に止めたもの |
+| Windows | Current SMTC session |
+| macOS | Now Playing app |
+| Linux | D-Bus MPRIS. The playing player, else the last paused one. |
 
-- 標準では何もしません。設定で選んだときだけ、作業を始めた（一時停止から戻した）ときと、作業が終わった・休憩を始めたときに送ります
-- 作業で「再生」を選んでいるときは、作業を一時停止・停止すると、音楽も一時停止します
-- ウィンドウの下に、再生中の曲のジャケット・曲名・アーティスト・アルバムが出ます。ウィンドウを開いている間、2 秒ごとに読み直します。何も開いていなければ出ません
-- 曲の横の ⏮ ▶ ⏭ で、前の曲・再生 / 一時停止・次の曲を手で送れます
-- ジャケットは、Windows と macOS は OS から受け取った画像、Linux はプレイヤーが手元のファイル（`file://`）で渡したものだけ出します。ネットにある画像は取りに行きません
-- macOS 15.4 からは、Apple 以外のアプリが再生中の曲を読めなくなっています。そのときは曲が出ません
-- 操作できるメディアがないときや、OS が断ったとき、再生中の曲を読めなかったときは、ウィンドウにエラーが出ます
-
-## データ
-
-- タイマーの状態と設定は、データベースの設定（`pomodoro.timer`、`pomodoro.settings`）にあります。アプリの画面・AI bot・MCP のどこから動かしても、同じタイマーです
-- 作業の記録は `work_logs` の表に 1 回ずつ入ります。エクスポートの `data/work_logs.json` に入り、インポートで戻ります
-- 作業の記録は「元に戻す」の段になりません。タスクを消して元に戻すと、記録も一緒に戻ります
-
-## AI と MCP から
-
-| ツール | すること |
+| Topic | Behavior |
 | --- | --- |
-| `get_pomodoro` | 今の段・残り時間・作業しているタスク・設定・今日の合計 |
-| `pomodoro` | `start`（`task_id` でタスクを選んで始める）、`pause`、`stop`、`skip`、`set_task`、`set_settings` |
-| `list_work_logs` | 作業の記録（タスクごと、日付から） |
-| `open_window`（アプリの AI だけ） | `{"kind": "pomodoro"}` でウィンドウを開く |
+| Default | Nothing is sent. Only chosen settings send play or pause when work starts or resumes and when a break starts. |
+| Pausing work | With play on work, pausing or stopping work pauses the music too. |
+| Now playing | Artwork, title, artist and album at the bottom, read every 2 seconds while the window is open. |
+| Buttons | ⏮ ▶ ⏭ for previous, play or pause, next. |
+| Artwork | Windows and macOS show the OS image. Linux shows only local `file://` images. Nothing is fetched from the network. |
+| macOS 15.4 | Apps outside Apple cannot read the playing song, so none shows. |
+| Errors | No controllable media, an OS refusal or an unreadable song shows an error in the window. |
 
-`get_task` の `work` に、そのタスクの作業の回数と合計の秒数が入ります。
+## Data
+
+Timer state and settings live in `pomodoro.timer` and `pomodoro.settings`. The screen, bots and MCP drive the same timer. Each work step goes into the `work_logs` table, exported as `data/work_logs.json`. Work logs are not undo steps. Undoing a task deletion brings its logs back.
+
+## AI and MCP
+
+| Tool | Action |
+| --- | --- |
+| `get_pomodoro` | Reads step, time left, task, settings and today's total. |
+| `pomodoro` | `start` with `task_id`, `pause`, `stop`, `skip`, `set_task`, `set_settings` |
+| `list_work_logs` | Reads logs per task or from a date. |
+| `open_window` | App AI only. `{"kind": "pomodoro"}` opens the window. |
+
+`work` of `get_task` has the count and total seconds of work on the task.

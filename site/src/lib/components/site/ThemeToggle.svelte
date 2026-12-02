@@ -6,16 +6,16 @@
 	import MoonIcon from '@lucide/svelte/icons/moon';
 
 	const choices = [
-		{ value: 'light', label: 'ライト' },
-		{ value: 'dark', label: 'ダーク' },
-		{ value: 'system', label: 'OS に合わせる' }
+		{ value: 'light', label: 'Light' },
+		{ value: 'dark', label: 'Dark' },
+		{ value: 'system', label: 'OS' }
 	] as const;
 </script>
 
 <DropdownMenu.Root>
 	<DropdownMenu.Trigger>
 		{#snippet child({ props })}
-			<Button {...props} variant="ghost" size="icon" aria-label="テーマ">
+			<Button {...props} variant="ghost" size="icon" aria-label="Theme">
 				<SunIcon class="dark:hidden" />
 				<MoonIcon class="hidden dark:block" />
 			</Button>

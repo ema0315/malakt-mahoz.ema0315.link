@@ -1,19 +1,22 @@
-# 完了チケット
+# Done Tickets
 
-タスクの詳細の「完了チケット」で発行し、コマンドで引き換えます。自動の処理や、アプリを開いていないときの報告に使えます。
+Issue a ticket from “完了チケット” in the task detail, then redeem it from the command line. Use it for scripts and for reporting while the app is closed.
 
-![詳細の右上の完了チケットのボタン](images/tickets-open.webp)
+![](images/tickets-open.webp)
 
-![完了チケットの発行ダイアログ](images/tickets-dialog.webp)
+![](images/tickets-dialog.webp)
 
 ```sh
-malakt-mahoz redeem <チケット> --message "公開しました"      # 完了報告を書いて完了にする
-malakt-mahoz redeem <チケット> --message-file report.md
-malakt-mahoz ticket <チケット>                             # タスクを読むだけ（引き換えない）
+malakt-mahoz redeem <ticket> --message "Released"   # write a done report and mark the task done
+malakt-mahoz redeem <ticket> --message-file report.md
+malakt-mahoz ticket <ticket>                         # read the task without redeeming
 ```
 
-- 自分の分として発行したチケットは、タスク全体を完了にします。ほかの担当者の分として発行したチケットは、その人の分だけを完了にします
-- チケットの文字列は発行したときにしか表示されません。データベースには SHA-256 のハッシュだけを置きます
-- 有効期間は発行から 400 日です。1 回引き換えると、もう一度引き換えても最初の完了報告が返るだけです
-- チケットは、引数の代わりに環境変数 `MALAKT_MAHOZ_TICKET` でも渡せます。結果は JSON を 1 行で出し、終了コードは成功が 0、失敗が 1、使い方の誤りが 2 です
-- アプリを開いたままでも引き換えられます。数秒で画面に反映され、ほかの人の報告は通知に出ます
+| Topic | Behavior |
+| --- | --- |
+| Scope | A ticket issued for yourself marks the whole task done. A ticket issued for another assignee marks only that person's share done. |
+| Secret | The ticket string is shown once at issue time. The database keeps only its SHA-256 hash. |
+| Expiry | 400 days from issue. Redeeming twice returns the first done report. |
+| Input | The environment variable `MALAKT_MAHOZ_TICKET` works in place of the argument. |
+| Output | One line of JSON. Exit code 0 on success, 1 on failure, 2 on a usage error. |
+| Open app | The screen updates within seconds. Reports from other people appear as notices. |

@@ -1,54 +1,58 @@
-# 定時タスク
+# Scheduled Tasks
 
-週次定例の報告や日報のように、決まった時刻が来るたびに新しいタスクを作ります。ワークスペースの設定で、そのワークスペースに作るタスクの雛形を決めます。前に作ったタスクは書き換えず、毎回 1 件ずつ新しく作ります（1 つのタスクを次の回へ写していくときは、[繰り返し](repeat.md)を使います）。
+Makes a new task each time a set time comes, like a weekly report. A template in the workspace settings decides the task. Earlier tasks stay untouched. To carry one task forward instead, use [repeats](repeat.md).
 
-## 置き場所
+## Location
 
-- ワークスペースごと: ワークスペースの右クリックの「定時タスク」か、ワークスペースの設定の「定時タスク」。そのワークスペースにタスクを作ります
-![ワークスペースの右クリックの「定時タスク」](images/schedule-menu.webp)
+A workspace schedule lives in “定時タスク” of the workspace right-click menu or the workspace settings, and makes tasks in that workspace.
 
-- 未所属: 「設定」の「AI」→「定時タスク」で、上の場所を「未所属」にします。どのワークスペースにも入れないタスクを作ります
+![](images/schedule-menu.webp)
 
-「＋」で「新規定時タスク」が開き、そのままタイトルを書けます。行を押すと開いて、その場で変えられます。Esc で書きかけを捨てて閉じます。行の右上の「有効」を「停止」にすると止まります。
+Schedules for tasks outside any workspace live in “設定” › “AI” › “定時タスク” with the place set to “未所属”.
 
-![定時タスクの場所と「＋」](images/schedule-place.webp)
+“＋” opens “新規定時タスク” with the title ready to type. Click a row to edit in place. Esc discards a draft. Switch “有効” to “停止” to pause.
 
-## 雛形
+![](images/schedule-place.webp)
 
-雛形には、タスクに入れられる項目をすべて入れられます。入れた値が、作ったタスクにそのまま入ります。
+## Template
 
-![定時タスクの雛形（いつ・予想工数）](images/schedule-form.webp)
+A template holds every task field, copied as is into each new task.
 
-- タイトル: 作るタスクのタイトル（200 文字まで）
-- いつ: 毎日 / 平日 / 毎週◯ / 毎月◯日 / 毎年◯/◯と、間隔・曜日・時刻（標準は足した日の曜日の毎週 9:00）
-- URL: タスクの URL 欄に入るリンク（いくつでも。Enter か欄を離れると足します）
-- 状態・優先度・進捗（0 / 25 / 50 / 75 / 100%）
-- 予想工数（「1日3時間」のように書いて Enter か欄を離れると保存）・所要時間の基準（[docs/timing.md](timing.md)）。基準を選ばなければ、ワークスペースの基準
-- 担当: 人ごとに役（R / A / C / I）も選べます。選ばなければ、ワークスペースの「タスク追加時の既定値」の担当
-- 開始日・期限: 作った日の当日・翌日・2 日後・3 日後・1 週間後・2 週間後と時刻。期限を選ばなければ、ワークスペースの既定値の期限
-- 通知: 期限があるときに、何分前・何日前に知らせるか
-- ラベル・同期先（ほかのワークスペースと同期）・説明: 選ばなければ、ワークスペースの既定値。「ワークスペースの設定に戻す」で既定値に戻ります
-- 親タスク: そのワークスペースの未完了のタスクから選びます。親タスクを削除したあとは、親なしで作ります
-- サブタスク: タイトルを並べておくと、作ったタスクのサブタスクとして作ります
-- 添付: ファイルを添付しておくと、作ったタスクに同じファイルが添付されます（1 件 10MB まで、50 件まで）
-- AI への指示: 作ったタスクで AI に頼むこと（4000 文字まで、Shift+Enter で改行、Enter で保存）
+![](images/schedule-form.webp)
 
-作った人は「定時タスク」として変更履歴に残ります。
+| Field | Detail |
+| --- | --- |
+| Title | Up to 200 characters |
+| When | Daily, weekdays, weekly, monthly or yearly, with interval, weekdays and time. Default: weekly on the day added, 9:00. |
+| URL | Any number of links. Enter or leaving the field adds one. |
+| Status, priority, progress | Progress is 0, 25, 50, 75 or 100%. |
+| Estimate, time basis | Type an estimate like “1日3時間” and press Enter. Without a [time basis](timing.md), the workspace basis applies. |
+| Assignees | With R, A, C or I roles. Empty means the workspace default. |
+| Start, due | Same day, next day, 2 days, 3 days, 1 week or 2 weeks after, with a time. Empty due means the workspace default. |
+| Notices | How early to notify when there is a due date |
+| Labels, sync targets, description | Empty means the workspace default. “ワークスペースの設定に戻す” resets them. |
+| Parent | An open task of the workspace. A deleted parent means no parent. |
+| Subtasks | Listed titles become subtasks. |
+| Attachments | Up to 50 files of 10MB each, attached to each new task. |
+| AI instruction | Up to 4000 characters. Shift+Enter for a new line, Enter to save. |
 
-## 作るとき
+The creator is recorded as “定時タスク” in the history.
 
-- 足したとき・変えたときにはタスクを作りません。次に作るのは、時刻がまだ来ていない最初の回です。次に作る日時は、開いた行の「いつ」の横に出ます
-- アプリが動いている間だけ作ります（ロック中も作ります）。アプリを閉じていた間に時刻が過ぎた回は、起動したときにいちばん新しい 1 回だけを作ります
-- スリープやアプリの終了で、回の時刻から 5 分より後に作ったときは、通知に「定時タスク「日報」: 12/1 0:00 の回を 8:00 に作りました」と出ます。作っていない回があれば、その日時も並びます（先頭の 5 回と残りの数）。通知を押すと、作ったタスクが開きます
-- 止めていた定時タスクを動かすと、次の回はそのときから数えます
-- AI への指示があれば、作ったタスクでアプリの AI がその指示を実行して、結果をコメントします（繰り返しの[定期実行](repeat.md#ai-への指示定期実行)と同じ）。作ったタスクは「新しいタスクを整える」には回しません
-- 1 つの場所に置けるのは 50 件までです。ワークスペースを削除すると、その定時タスクも消えます
+## Runs
 
-## 元に戻す・エクスポート
+| Topic | Behavior |
+| --- | --- |
+| Adding or editing | Makes no task. The next run is the first one still ahead, shown next to “いつ”. |
+| App closed | Runs only while the app runs, also while locked. Launch makes only the newest missed run. |
+| Late runs | A run more than 5 minutes late notifies with the name, the run time and the actual time. Missed runs list the first 5 and a count. Click opens the task. |
+| Resuming | The next run counts from the moment of resuming. |
+| AI instruction | The app AI runs it on the new task and comments the result, like the [repeat instruction](repeat.md#ai-instruction). New tasks skip AI task setup. |
+| Limits | 50 schedules per place. Deleting a workspace removes its schedules. |
 
-- 定時タスクの変更は `Ctrl/⌘ + Z` で戻せます。アプリが自動で作ったタスクは、元に戻す相手になりません（戻しても、同じ回をもう一度は作りません）
-- エクスポートの zip に入ります（`data/schedules.json`、添付は `data/schedule_files.json` と `files/`）
+## Undo and Export
 
-## AI と MCP
+Schedule changes undo with `Ctrl/⌘ + Z`. Tasks made by the app are not undone, and undo never makes the same run twice. Schedules go to `data/schedules.json` in the export zip, attachments to `data/schedule_files.json` and `files/`.
 
-チャットで「定例のワークスペースに、毎週月曜 9 時に週次報告のタスクを作って、前の週のまとめを下書きして」のように頼めます。「来月からこの URL も入れて」のように、雛形の項目も頼めます。AI と MCP のツールは `list_schedules` / `create_schedule` / `update_schedule` / `delete_schedule`、添付は `add_schedule_attachment` / `delete_schedule_attachment` です。
+## AI and MCP
+
+Tell a bot the workspace, the time, the fields and the instruction, and it makes or edits the schedule. Tools: `list_schedules`, `create_schedule`, `update_schedule`, `delete_schedule`, `add_schedule_attachment`, `delete_schedule_attachment`.

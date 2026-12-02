@@ -113,7 +113,7 @@ test('render lists the h2 and h3 headings and the text under each as sections', 
 		{ id: 'k3vb', heading: 'k3vb', text: 'x8hc m2pd' },
 		{ id: 't4wz', heading: 't4wz', text: 'v6qr b5nj g7ls' }
 	]);
-	assert.match(r.html, /<h2 id="k3vb">k3vb<a class="heading-anchor" aria-label="この見出しへのリンク" href="#k3vb">#<\/a><\/h2>/);
+	assert.match(r.html, /<h2 id="k3vb">k3vb<a class="heading-anchor" aria-label="Link to this heading" href="#k3vb">#<\/a><\/h2>/);
 	assert.match(r.html, /<h4 id="b5nj">b5nj<a class="heading-anchor"/);
 });
 
@@ -158,4 +158,11 @@ test('render highlights code in both themes', async () => {
 	assert.match(r.html, /<pre class="shiki shiki-themes github-light github-dark"/);
 	assert.match(r.html, /--shiki-light:/);
 	assert.match(r.html, /k3vb/);
+});
+
+test('render keeps code out of Google Translate', async () => {
+	const r = await md.render('# q7xk\n\nr9tn `k3vb` x8hc\n\n```sh\nm2pd\n```\n', 'docs/q7xk.md', { pages: new Map(), anchors: new Map() }, []);
+	assert.match(r.html, /<code translate="no">k3vb<\/code>/);
+	assert.match(r.html, /<pre[^>]* translate="no"/);
+	assert.match(r.html, /<p>r9tn <code/);
 });

@@ -1,43 +1,47 @@
-# bot のルーティン
+# Bot Routines
 
-毎週月曜 15:00 に今週のタスクのまとめを書く、毎朝 9:00 に期限の近いタスクを確かめる、のように、決まった時刻が来るたびに bot がワークスペースで指示を実行します。タスクは作りません（時刻ごとに新しいタスクを作るときは[定時タスク](schedule.md)、1 つのタスクを次の回へ写していくときは[繰り返し](repeat.md)を使います）。
+A bot runs an instruction in a workspace each time a set time comes, like a weekly summary on Monday at 15:00 or a due check every morning at 9:00. Routines make no tasks. To make a task each time, use [scheduled tasks](schedule.md). To carry one task forward, use [repeats](repeat.md).
 
-## 置き場所
+## Location
 
-- ワークスペースごと: ワークスペースの右クリックの「ルーティン」か、ワークスペースの設定の「ルーティン」。bot はそのワークスペースのタスクを読んで実行します
-- 未所属: 「設定」の「AI」→「ルーティン」で、上の場所を「未所属」にします。ワークスペースを決めずに実行します
+A workspace routine lives in “ルーティン” of the workspace right-click menu or the workspace settings. The bot reads tasks of that workspace.
 
-![ワークスペースの右クリックの「ルーティン」](images/routine-workspace.webp)
+Routines outside any workspace live in “設定” › “AI” › “ルーティン” with the place set to “未所属”.
 
-「＋」で「新規ルーティン」が開き、そのまま名前を書けます。行を押すと開いて、その場で変えられます。Esc で書きかけを捨てて閉じます。「有効 / 停止」で止められます。
+![](images/routine-workspace.webp)
 
-![ルーティンの行（名前・bot・いつ・指示）](images/routine-editor.webp)
+“＋” opens “新規ルーティン” with the name ready to type. Click a row to edit in place. Esc discards a draft. “有効 / 停止” pauses it.
 
-## 決めること
+![](images/routine-editor.webp)
 
-- 名前（100 文字まで）
-- bot: 実行する bot。足したときは、今話している bot。その bot のインストラクションと覚えたことを使います
-- いつ: 毎日 / 平日 / 毎週◯ / 毎月◯日 / 毎年◯/◯と、間隔・曜日・時刻（標準は足した日の曜日の毎週 9:00）
-- 指示: bot に頼むこと（4000 文字まで、Shift+Enter で改行、Enter で保存）。書く先も指示に書きます。例: 「今週のタスクの状況をまとめて、『週次のまとめ』のタスクにコメントする」
+## Fields
 
-## 実行するとき
+| Field | Detail |
+| --- | --- |
+| Name | Up to 100 characters |
+| Bot | The bot that runs it, the current bot when added. Its instructions and memories apply. |
+| When | Daily, weekdays, weekly, monthly or yearly, with interval, weekdays and time. Default: weekly on the day added, 9:00. |
+| Instruction | Up to 4000 characters. Shift+Enter for a new line, Enter to save. Include where to write results. |
 
-- 今日の回の時刻がまだなら、最初の回は今日です。次に実行する日時は、開いた行の「いつ」の横に出ます
-- ▶（今すぐ実行）は、時刻を待たずに 1 回実行します。次の時刻は変わりません。止めているルーティンでも実行します
-- bot の会話を裏で始め、終わると結果を通知に出します。通知を押すと、その会話が AI bot に開き、続きを話せます
-- ワークスペースのタスクの一覧と、そのワークスペースの AI のルールを bot に渡します。ルールは、使う場面が「いつも」と「自動の処理」のものです
-- コマンドの実行（git や gh など）とエージェントへの依頼は、確認を出さずに実行します。削除と取り込みは行いません
-- 失敗したとき（API キーがない、通信できないなど）は、失敗したことと理由を通知に出します。▶ でやり直せます
-- アプリが動いている間だけ実行します（ロック中も実行します）。アプリを閉じていた間に時刻が過ぎた回は、起動したときにいちばん新しい 1 回だけを実行します
-- スリープやアプリの終了で、回の時刻から 5 分より後に始めたときは、通知に「ルーティン「週次まとめ」: 12/2 15:00 の回を 12/3 9:10 に始めました」と出ます。実行していない回があれば、その日時も並びます（先頭の 5 回と残りの数）
-- 指示が空のルーティンは実行しません
-- 1 つの場所に置けるのは 50 件までです。ワークスペースか bot を削除すると、そのルーティンも消えます
+## Runs
 
-## 元に戻す・エクスポート
+| Topic | Behavior |
+| --- | --- |
+| First run | Today if today's time is ahead. The next run shows next to “いつ”. |
+| Run now | ▶ runs once without moving the next run, even when paused. |
+| Result | A background chat, then a notice. Clicking it opens the chat to continue. |
+| Context | The workspace task list and its AI rules for “いつも” and “自動の処理”. |
+| Commands | git, gh and agent requests run without confirmation. Delete and import never run. |
+| Failure | A missing key or network error notifies with the reason. ▶ retries. |
+| App closed | Runs only while the app runs, also while locked. Launch runs only the newest missed run. |
+| Late runs | A run more than 5 minutes late notifies with the name, run time and start time. Missed runs list the first 5 and a count. |
+| Empty | Routines without an instruction do not run. |
+| Limits | 50 per place. Deleting a workspace or bot removes its routines. |
 
-- ルーティンの変更は `Ctrl/⌘ + Z` で戻せます。戻しても、同じ回をもう一度は実行しません
-- エクスポートの zip に入ります（`data/routines.json`）
+## Undo and Export
 
-## AI と MCP
+Routine changes undo with `Ctrl/⌘ + Z`, and undo never runs the same run twice. Routines go to `data/routines.json` in the export zip.
 
-チャットで「定例のワークスペースで、毎週月曜 15 時に今週のまとめを『週次のまとめ』にコメントして」のように頼めます。AI と MCP のツールは `list_routines` / `create_routine` / `update_routine` / `run_routine`（今すぐ実行）/ `delete_routine` です。
+## AI and MCP
+
+Tell a bot the workspace, the time and the task, and it makes the routine. Tools: `list_routines`, `create_routine`, `update_routine`, `run_routine` to run now, and `delete_routine`.

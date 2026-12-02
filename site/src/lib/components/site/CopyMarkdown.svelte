@@ -26,12 +26,12 @@
 
 <div class="flex flex-wrap items-center gap-2">
 	<Button variant="outline" size="sm" onclick={copy}>
-		{#if status === 'done'}<CheckIcon />コピーしました{:else}<CopyIcon />Markdown をコピー{/if}
+		{#if status === 'done'}<CheckIcon />Copied{:else}<CopyIcon />Copy Markdown{/if}
 	</Button>
 	<Button variant="outline" size="sm" href={`${url}.md`} target="_blank" rel="noopener">
-		<FileTextIcon />Markdown で見る
+		<FileTextIcon />View Markdown
 	</Button>
 	{#if status === 'failed'}
-		<span class="text-xs text-destructive" role="alert">Markdown をコピーできませんでした（{reason}）</span>
+		<span class="text-xs text-destructive" role="alert">Could not copy Markdown: {reason}</span>
 	{/if}
 </div>

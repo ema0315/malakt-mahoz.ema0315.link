@@ -1,223 +1,217 @@
-# Claude Code などからタスクを読み書きする（MCP）
+# MCP Server
 
-ターミナルで動く Claude Code などのエージェントから、タスク、ワークスペース、担当者、コメントを読み書きできます。アプリの実行ファイルが MCP サーバーになります。標準入出力でやり取りするだけで、ネットワークもポートも使いません。設定の「起動する」で、アプリが動いている間、この PC の HTTP のポートでも同じものを開けます（[HTTP 接続](#http-接続)）。
+Agents like Claude Code in a terminal can read and write tasks, workspaces, people and comments. The app executable is the MCP server. It talks over standard input and output, with no network or port. “起動する” in the settings also opens it on a local [HTTP port](#http) while the app runs.
 
 ```sh
 malakt-mahoz mcp
 ```
 
-## 登録する
+## Register
 
-Claude Code には、1 回だけ次のコマンドで登録します。どのフォルダーで開いた claude からも使えます。
+Register Claude Code once with this command. Claude in any folder can then use it.
 
 ```sh
 claude mcp add --scope user malakt-mahoz -- /path/to/malakt-mahoz mcp
 ```
 
-| エージェント | 登録のしかた |
+| Agent | Register |
 | --- | --- |
-| Claude Code | 上のコマンド。フォルダーごとにするなら、`malakt-mahoz mcp config` の出力を `.mcp.json` に置くか、`claude --mcp-config <ファイル>` で渡す |
+| Claude Code | The command above. Per folder, put the output of `malakt-mahoz mcp config` in `.mcp.json` or pass it with `claude --mcp-config <file>`. |
 | Codex CLI | `codex mcp add malakt-mahoz -- /path/to/malakt-mahoz mcp` |
-| Cursor | `malakt-mahoz mcp config` の出力を `~/.cursor/mcp.json` に置く |
-| そのほか | `mcpServers` の形の設定を読むものには、`malakt-mahoz mcp config` の出力を渡す。MCP を持たないものは、下のコマンドを使う |
+| Cursor | Put the output of `malakt-mahoz mcp config` in `~/.cursor/mcp.json`. |
+| Others | Pass the output of `malakt-mahoz mcp config` to tools that read `mcpServers`. Without MCP, use the [commands](#commands). |
 
-### WSL から Windows のアプリを使う
+### Windows App from WSL
 
-WSL の中のエージェントには、Windows の実行ファイルをそのまま登録します。サーバーは Windows の側で動き、Windows のアプリと同じデータを読み書きします。
-
-```sh
-claude mcp add --scope user malakt-mahoz -- "/mnt/c/<malakt-mahoz.exe を置いたフォルダー>/malakt-mahoz.exe" mcp
-```
-
-WSL の中から SQLite のファイル（`/mnt/c/...`）を直接開く方法は使いません。
-
-### アプリのターミナルから
-
-アプリの中でターミナルを開くと、そのシェル（WSL の中を含む）の Claude Code と Cursor に、上の登録が自動で入ります。手で登録する必要はありません（[docs/terminal.md](terminal.md)）。
-
-ターミナルのタブの右のプラグのボタンからも登録できます。Claude Code と Codex は、見ているシェルで有効なコマンドが入力の行に入ります。Cursor はその場で `~/.cursor/mcp.json` に書き足します。
-
-### アプリを閉じると、サーバーも終わる
-
-`malakt-mahoz mcp` のサーバーは、Claude Code や Cursor が起動します。アプリが裏で起動しておくものではありません。
-
-サーバーは、アプリが動いている間だけ動きます。アプリを閉じると、動いているサーバーは 1 秒以内に終わります。アプリが動いていないときに起動したサーバーは、すぐに終わります。サーバーが残って実行ファイルをつかんだままになると、新しい版に入れ替えられないためです。
-
-アプリを起動し直したあとは、エージェントの側でつなぎ直します（Claude Code は `/mcp`、Cursor は設定の MCP の一覧）。`malakt-mahoz tasks` などのコマンドは、アプリが動いていなくても使えます。
-
-### Windows のコマンドの出力
-
-Windows のアプリは、起動のときに黒い窓を出さないように作ってあります。PowerShell やコマンドプロンプトから `malakt-mahoz.exe mcp config` のように呼ぶと、出力はそのターミナルに出ます。シェルはアプリの終わりを待たないので、出力は次のプロンプトのあとに出ます。ファイルに書くときは `malakt-mahoz.exe mcp config > mcp.json` のようにリダイレクトします。
-
-### アプリのシェルから
-
-アプリのシェルで起動したコマンドには、次の環境変数が渡ります。
-
-| 環境変数 | 中身 |
-| --- | --- |
-| `MALAKT_MAHOZ_BIN` | アプリの実行ファイルの場所 |
-| `MALAKT_MAHOZ_DB` | データベースの場所 |
-| `MALAKT_MAHOZ_BOT` | AI bot が動かしたコマンドとエージェントの CLI だけ。その bot の ID |
-
-`MALAKT_MAHOZ_BOT` がある環境から MCP サーバーやコマンドでタスクやコメントを書くと、書き手はその bot になります（コメント欄に bot の名前と顔、どこから書いたかの印が出ます）。
-
-## ツール
-
-ツールの定義は `api/*.tsp`（TypeSpec）にあり、`malakt-mahoz api` で JSON の一覧を出せます（[docs/api.md](api.md)）。
-
-| ツール | すること |
-| --- | --- |
-| `list_workspaces` / `list_people` | ワークスペース、担当者の一覧 |
-| `list_tasks` | タスクの一覧（ワークスペース、文字で絞り込み。文字はタイトル・説明・ラベル・担当者・URL・コメント・添付のファイル名・アーティファクトの題から探す。完了・中止は `include_done`） |
-| `get_task` | タスク 1 件と、コメント、サブタスク、添付、変更履歴 |
-| `create_task` / `update_task` / `move_task` / `delete_task` | タスクを作る、書き換える、移す、削除する。`assignees` で担当者と役（RACI）をまとめて決められる。URL は `urls`（全部を置き換える）、`add_urls`、`remove_urls` |
-| `set_assignee` | タスクの担当者 1 人の役（R 実行責任者・A 説明責任者・C 相談先・I 報告先）を決める。担当でない人は担当に加え、役を空にすると担当から外す |
-| `set_assignee_done` | 担当者 1 人の「自分の分」の完了を付ける・外す（ほかの人の分も）。全員そろうとタスクが完了になり、完了したタスクで外すと進行中に戻る |
-| `link_task` / `reorder_tasks` | タスクをほかのワークスペースにも出す・外す、手動の順に並べる |
-| `add_comment` | コメントを書く（書き手は自分。返信とレビューコメントも）。書くのは、あとでタスクを読む人に要る事実だけ。作業をしたことだけを伝える文と、していないことは書かない |
-| `update_comment` / `delete_comment` | コメントを書き直す・ピン留めする・解決済みにする、削除する |
-| `add_attachment` / `delete_attachment` | ファイルを添付する、添付を削除する |
-| `issue_ticket` / `revoke_tickets` | 完了チケットを発行する、取り消す |
-| `create_workspace` / `update_workspace` / `delete_workspace` | ワークスペースを作る、名前を変える・移す・並べ替える、削除する |
-| `get_workspace_settings` / `update_workspace_settings` | ワークスペースの基準日、タスクを追加したときに入る値、ターミナルのフォルダー |
-| `list_ai_rules` / `create_ai_rule` / `update_ai_rule` / `delete_ai_rule` | AI のルール（グローバルと、ワークスペースごと）を読む、足す、変える、削除する。サーバーの説明で、有効なルールに従うよう伝えている |
-| `list_artifacts` / `get_artifact` / `create_artifact` / `update_artifact` / `delete_artifact` | アーティファクト（アプリ内ブラウザで開く 1 枚のページ。HTML か Markdown）を読む、作る、変える、削除する。結果の `link` を説明やコメントに書くと、押すとページを開くチップになる |
-| `create_person` / `update_person` / `delete_person` | 担当者を作る、名前・メモ・使うワークスペースを変える、削除する。`create_person` に `workspace_id` を渡すと、そのワークスペースの担当者になる |
-| `list_categories` / `list_notices` / `mark_notices_read` | ラベルの一覧（ラベルはワークスペースごと。`workspace_id` を省くと、いちばん上のワークスペースごとに分けて返す）、通知の一覧、通知を既読にする |
-| `get_due_alerts` / `set_due_alerts` | 期限をいつ知らせるか（全体の標準と、タスクごとの上書き） |
-| `get_done_notices` / `set_done_notices` | ほかの人が完了を報告したときに知らせるか（オン・オフ、知らせるとき、役、知らせない担当者・ワークスペース） |
-| `set_repeat` | タスクに繰り返し（毎日・毎週◯曜・毎月◯日・毎年、何日・何週間ごと、次の回を作る時刻）を付ける・変える・外す。`ai_instruction` で、回を作ったときにアプリの AI に頼むことを書く（[docs/repeat.md](repeat.md)）。今の繰り返しは `get_task` の `repeat` |
-| `list_schedules` / `create_schedule` / `update_schedule` / `delete_schedule` | 定時タスク（決まった時刻に雛形から新しいタスクを作る。ワークスペースごとと未所属）を読む、足す、変える、削除する。雛形にはタスクと同じ項目（URL・状態・優先度・開始日・期限・通知・進捗・予想工数・所要時間の基準・担当と役・ラベル・同期先・親タスク・説明・サブタスク）を入れられる。`ai_instruction` で、作ったタスクでアプリの AI に頼むことを書く（[docs/schedule.md](schedule.md)） |
-| `list_routines` / `create_routine` / `update_routine` / `run_routine` / `delete_routine` | bot のルーティン（決まった時刻に、bot がワークスペースで指示を実行して結果を通知に出す。タスクは作らない。ワークスペースごとと未所属）を読む、足す、変える、今すぐ 1 回実行する、削除する（[docs/routine.md](routine.md)） |
-| `add_schedule_attachment` / `delete_schedule_attachment` | 定時タスクの雛形にファイルを添付する、外す。作ったタスクに同じファイルが添付される |
-| `get_time_stats` / `set_time_basis` | 所要時間の統計（全体かワークスペース、期間、担当者ごと・ワークスペースごと）を読む、所要時間の基準（開始と完了）を全体の標準かワークスペースに決める。タスクの予想工数と基準は `create_task` / `update_task` の `estimate` / `time_basis`、所要時間は `get_task` の `time`（[docs/timing.md](timing.md)） |
-| `get_task_preferences` / `set_task_preferences` | 設定の「タスク」「ワークスペース」のページの標準（新しいタスクの状態・優先度・担当・期限・ワークスペース、追加行の記憶、担当者全員の完了、統計の期間と週の区切り、新しいワークスペースの追加位置と AI のアイコンの自動選択）を読む・変える |
-| `import_tasks` | ほかのツール（Notion・Redmine・Backlog・ClickUp の書き出したファイル、Slack のリマインダー・Slack リスト）のタスクを取り込む。同じものは二度作らない（[docs/import.md](import.md)） |
-| `get_pomodoro` / `pomodoro` / `list_work_logs` | ポモドーロタイマーの状態を読む、始める・止める・設定を変える、作業の記録を読む（[docs/pomodoro.md](pomodoro.md)） |
-| `get_timer` / `timer` | タイマー（カウントダウンとストップウォッチ）の状態を読む、始める・一時停止・リセット・長さを決める・時間を足す（[docs/timer.md](timer.md)） |
-| `get_autostart` / `set_autostart` | PC にログインしたときにアプリを起動するか（スタートアップ）を読む、変える。OS の登録を書き換えるので `undo` では戻らない（[docs/startup.md](startup.md)） |
-| `get_on_top` / `set_on_top` | アプリのウィンドウ（`task` はいちばん最近使ったタスクの画面のウィンドウ、`pomodoro`、`timer`、`chat`、`shell`）を常に最前面に表示しているかを読む、切り替える（`{"on": true, "window": "pomodoro"}`）。切り替えはデータベースに書き、開いているアプリが 2 秒以内に当てる。`undo` では戻らない |
-| `undo` / `redo` | このサーバーからの変更を 1 つ元に戻す、やり直す |
-
-- 有効なプラグインが足したツールも、`<プラグインの id>__<name>` の名前で一覧に出ます。読み取りのみの接続では、`write` の権限がないプラグインのツールだけを使えます（[docs/plugins.md](plugins.md#プラグインのツール)）
-- 担当者は ID でも名前でも指定できます。登録されていない名前は、タスクのワークスペースの担当者としてその場で登録します（どこにも入っていないタスクでは、すべてのワークスペースの担当者）
-- 変更は、開いているアプリの画面に数秒で出ます
-- 1 回の呼び出しが、元に戻す 1 段になります。記録はサーバーのメモリの中だけにあり、サーバーが終わると消えます（アプリの「元に戻す」と同じ仕組みで、段の数と大きさの上限も同じです）
-- アプリの `Ctrl/⌘ + Z` が戻すのは、アプリの中での操作です。サーバーからの変更は、サーバーの `undo` で戻します
-
-## アクセスキー
-
-エージェントごとにアクセスキーを渡して、できることを分けられます。キーはアプリの設定の「セキュリティ」の「アクセスキー」の「アクセスキーを発行」で発行し、環境変数 `MALAKT_MAHOZ_KEY` で渡します。
-
-![設定のアクセスキーの一覧と「アクセスキーを発行」](images/mcp-access-key.webp)
-
-一覧には、キーごとに名前、権限、ロック中の扱い、利用時間、最終使用日時、状態（「有効」「期限切れ」「時間外」など）が並びます。詳細の項目名と値も「状態: 有効」のように名詞で出します。行を押すと詳細が開き、そこで変えます。Esc か「← アクセスキー」で一覧に戻ります。
-
-| キーごとに選べること | 標準 |
-| --- | --- |
-| 読み書き / 読み取りのみ（`list_` と `get_` で始まるツールだけ） | 読み書き |
-| ロック中: アクセスを許可する / アクセスを不可能にする | アクセスを不可能にする |
-
-- キーの文字列は、発行したときにだけ表示されます。データベースにはハッシュと最後の 4 文字だけを置きます
-- 発行したキーの詳細から、キーそのもの、Claude Code に登録するコマンド、MCP の設定（JSON）をコピーできます
-- 失効させたキーや、できることを変えたキーは、動いているサーバーにもすぐ効きます（呼び出しのたびに確かめます）
-- 「ロック中」を「アクセスを許可する」にするときは、ロックが有効ならパスキーの確認が出ます（ロックを解除したまま離れた間に、ほかの人が許可にできないように）
-- 詳細の下の「ローテート」で、名前・権限・期間・利用時間はそのままに、キーの文字列だけを新しくできます。前の文字列はすぐ使えなくなり、新しい文字列はそのときにだけ表示されます。元には戻せません。ロック中のアクセスを許可したキーをローテートするときは、ロックが有効ならパスキーの確認が出ます
-- 失効は詳細の下の「失効させる」から。元には戻せません
-- アプリのターミナルの MCP に登録するボタン（プラグ）のメニューの「設定」の「アクセスキー」からも開けます
-
-### 期限と時間帯
-
-キーの詳細で、そのキーを使える期間と時間を決められます。どれもその PC の時刻で見ます。
-
-| 項目 | 決め方 |
-| --- | --- |
-| 開始 | タスクの期限と同じカレンダーで選ぶ（`12/1`、`12/1 9:00`、`明日` とも書ける）。日付だけならその日の始まりから。「外す」で「発行時」に戻る |
-| 期限 | 開始と同じカレンダー。日付だけならその日の終わりまで。「期間」で「1 時間」「今日中」「7 日」「30 日」「90 日」も選べる |
-| 利用時間 | 「常時」「毎日」「平日」「曜日ごと」から選び、時刻（30 分ごと）をメニューで選ぶ。「曜日ごと」では曜日ごとのスイッチで使う日を選び（オフの曜日は「なし」）、曜日ごとに時刻を変えられる。終わりが始まりより前なら日をまたぐ（`22:00〜6:00` は、その曜日の夜から翌朝まで。「翌日」と出る） |
-
-期間か時間帯の外では、MCP は理由を添えたエラー（「アクセスキー「Claude Code」を使える時間帯は 平日 9:00〜18:00 です。」など）を返し、コマンドは同じ文を出して終了コード 3 で終わります。呼び出しのたびに確かめるので、動いているサーバーも期限や時間帯の外になった次の呼び出しから使えなくなります。今使えないキーは、一覧と詳細に理由が出ます。
+Agents in WSL register the Windows executable directly. The server runs on the Windows side with the same data as the Windows app. Opening the SQLite file under `/mnt/c/...` from WSL is not supported.
 
 ```sh
-claude mcp add --scope user malakt-mahoz -e MALAKT_MAHOZ_KEY=<キー> -- /path/to/malakt-mahoz mcp
-codex mcp add malakt-mahoz --env MALAKT_MAHOZ_KEY=<キー> -- /path/to/malakt-mahoz mcp
-MALAKT_MAHOZ_KEY=<キー> malakt-mahoz tasks
+claude mcp add --scope user malakt-mahoz -- "/mnt/c/<folder of malakt-mahoz.exe>/malakt-mahoz.exe" mcp
 ```
 
-Cursor などの `mcpServers` の形の設定では、`env` に `MALAKT_MAHOZ_KEY` を書きます。`MALAKT_MAHOZ_KEY` を入れた環境で `malakt-mahoz mcp config` を呼ぶと、キーの入った設定が出ます。
+### From the App Terminal
 
-## キーなしの接続
+Opening a [terminal](terminal.md) in the app registers Claude Code and Cursor in that shell, WSL included. The plug button right of the terminal tabs registers by hand. Claude Code and Codex get the command in the input line. Cursor is appended to `~/.cursor/mcp.json` at once.
 
-キーを渡さずにつないできたもの（`MALAKT_MAHOZ_KEY` も `Authorization` もないもの）は、設定の「セキュリティ」の「MCP の接続」の「キーなしの接続」の決まりで扱います。決まりは「キーなしで使える時間を追加」でいくつでも足せて、キーと同じ詳細で、決まりごとに次のことを選びます。
+### Server Lifetime
 
-![キーなしの接続の決まり](images/mcp-keyless.webp)
+Agents start `malakt-mahoz mcp`. The server runs only while the app runs. Quitting the app ends running servers within a second, and a server started without the app ends at once, so no leftover server blocks updates. After restarting the app, reconnect from the agent: `/mcp` in Claude Code, the MCP list in Cursor settings. Commands like `malakt-mahoz tasks` work without the app.
 
-| 決まりごとに選べること | 足したとき |
+### Windows Command Output
+
+The Windows app opens no console window. Called from PowerShell or Command Prompt, as in `malakt-mahoz.exe mcp config`, output goes to that terminal after the next prompt, since the shell does not wait. Redirect to write a file: `malakt-mahoz.exe mcp config > mcp.json`.
+
+### Variables from App Shells
+
+| Variable | Content |
 | --- | --- |
-| 読み書き / 読み取りのみ | 読み書き |
-| ロック中: アクセスを許可する / アクセスを不可能にする | アクセスを不可能にする |
-| 開始・期限・利用時間（[期限と時間帯](#期限と時間帯) と同じ決め方） | 常時 |
+| `MALAKT_MAHOZ_BIN` | App executable path |
+| `MALAKT_MAHOZ_DB` | Database path |
+| `MALAKT_MAHOZ_BOT` | Bot ID, only for commands and agent CLIs a bot runs |
 
-- どれか 1 つの決まりに当てはまれば、キーなしで使えます。当てはまる決まりに読み書きのものがあれば読み書き、読み取りのみだけなら読み取りのみです
-- 決まりがなければ、キーなしでは何もできません（一覧に「なし（アクセスキー必須）」と出ます）
-- 標準は「読み書き・常時」の 1 つで、アクセスキーを入れる前と同じです。前の版で「読み取りのみ」「使えない」を選んでいたときは、それに合わせた決まりに移ります
-- 時間帯の外では、MCP は「malakt-mahoz をアクセスキーなしで使えるのは 平日 9:00〜18:00 です。ほかのときはアクセスキーが必要です。」のように返し、コマンドは終了コード 3 で終わります
+Tasks and comments written through MCP or commands with `MALAKT_MAHOZ_BOT` set are credited to that bot, with its name, face and source in the comments.
 
-| こうしたいとき | 決まり |
+## Tools
+
+Tools are defined in TypeSpec under `api/*.tsp`. `malakt-mahoz api` prints them as JSON. See [the API definition](https://github.com/ema0315/malakt-mahoz/blob/main/docs/api.md).
+
+| Tool | Action |
 | --- | --- |
-| ふだんはキーが要るが、平日の昼はキーなしでよい | 利用時間を「平日 9:00〜18:00」にした決まりを 1 つ |
-| ロックしていても、キーなしで読むだけはできる | 読み取りのみ・ロック中はアクセスを許可する決まり |
-| 夜だけ、ロック中もキーなしで読み書きできる | 利用時間を「毎日 22:00〜6:00」にした、ロック中はアクセスを許可する決まり |
-| いつもキーが要る | 決まりを全部外す（詳細の「この決まりを外す」） |
+| `list_workspaces`, `list_people` | Workspaces and people |
+| `list_tasks` | Tasks filtered by workspace and text. Text searches title, description, labels, people, URLs, comments, attachment names and artifact titles. `include_done` adds done and canceled. |
+| `get_task` | One task with comments, subtasks, attachments and history |
+| `create_task`, `update_task`, `move_task`, `delete_task` | Create, edit, move, delete. `assignees` sets people and RACI roles at once. URLs via `urls` to replace, `add_urls`, `remove_urls`. |
+| `set_assignee` | Sets one person's role: R responsible, A accountable, C consulted, I informed. Adds a new person. An empty role removes them. |
+| `set_assignee_done` | Sets or clears one person's share. All shares done marks the task done. Clearing on a done task returns it to in progress. |
+| `link_task`, `reorder_tasks` | Show a task in another workspace or not, set the manual order |
+| `add_comment` | Comments as yourself, with replies and review comments. Write only facts later readers need. |
+| `update_comment`, `delete_comment` | Edit, pin, resolve, delete |
+| `add_attachment`, `delete_attachment` | Attach, remove |
+| `issue_ticket`, `revoke_tickets` | Issue and revoke done tickets |
+| `create_workspace`, `update_workspace`, `delete_workspace` | Create, rename, move, reorder, delete |
+| `get_workspace_settings`, `update_workspace_settings` | Base date, new task defaults, terminal folder |
+| `list_ai_rules`, `create_ai_rule`, `update_ai_rule`, `delete_ai_rule` | Global and workspace AI rules. The server tells agents to follow active rules. |
+| `list_artifacts`, `get_artifact`, `create_artifact`, `update_artifact`, `delete_artifact` | Artifact pages. `link` in a description or comment becomes a chip that opens the page. |
+| `create_person`, `update_person`, `delete_person` | Create, edit name, note and workspaces, delete. `workspace_id` on create adds the person there. |
+| `list_categories`, `list_notices`, `mark_notices_read` | Labels, notices, mark read. Labels are per workspace, grouped by top workspace without `workspace_id`. |
+| `get_due_alerts`, `set_due_alerts` | Due notice timing, global and per task |
+| `get_done_notices`, `set_done_notices` | Notices for done reports by others |
+| `set_repeat` | Set, change or clear a [repeat](repeat.md) with its `ai_instruction`. `repeat` of `get_task` has the current one. |
+| `list_schedules`, `create_schedule`, `update_schedule`, `delete_schedule` | [Scheduled tasks](schedule.md) per workspace and unassigned. Templates hold every task field and an `ai_instruction`. |
+| `list_routines`, `create_routine`, `update_routine`, `run_routine`, `delete_routine` | Bot [routines](routine.md). A bot runs an instruction at set times and notifies. No tasks are made. |
+| `add_schedule_attachment`, `delete_schedule_attachment` | Template attachments, copied to each new task |
+| `get_time_stats`, `set_time_basis` | Elapsed time stats and the time basis. See [estimates](timing.md). |
+| `get_task_preferences`, `set_task_preferences` | Defaults of the task and workspace settings pages |
+| `import_tasks` | [Import](import.md) from Notion, Redmine, Backlog, ClickUp and Slack, without duplicates |
+| `get_pomodoro`, `pomodoro`, `list_work_logs` | [Pomodoro](pomodoro.md) state, control and work logs |
+| `get_timer`, `timer` | [Timer](timer.md) state and control |
+| `get_autostart`, `set_autostart` | [Startup](startup.md). Changes the OS entry, so `undo` does not revert it. |
+| `get_on_top`, `set_on_top` | Always on top, as in `{"on": true, "window": "pomodoro"}`. Windows: `task`, `pomodoro`, `timer`, `chat`, `shell`. Applied within 2 seconds. Not undone by `undo`. |
+| `undo`, `redo` | Undo or redo one change from this server |
 
-アプリのターミナルが自動で入れる登録（[アプリのターミナルから](#アプリのターミナルから)）は、キーなしの接続です。決まりを外したときは、そのエージェントにもキーを付けて登録し直します。Cursor の `~/.cursor/mcp.json` に書いたキーは、アプリのターミナルが登録を書き直すときもそのまま残ります。
+| Topic | Behavior |
+| --- | --- |
+| Plugin tools | Tools of enabled [plugins](plugins.md#plugin-tools) appear as `<plugin id>__<name>`. Read only connections get only plugins without `write`. |
+| People | By ID or name. Unknown names are added to the task's workspace, or to all workspaces for a task outside any. |
+| Screen | Changes show in the open app within seconds. |
+| Undo | Each call is one step, kept in server memory until it ends, with the same limits as the app. App `Ctrl/⌘ + Z` undoes app actions. Server changes undo with `undo`. |
 
-## HTTP 接続
+## Access Keys
 
-設定の「セキュリティ」の「MCP の接続」の「HTTP 接続」の「起動する」を押すと、MCP を HTTP（MCP の Streamable HTTP）でも開きます。「停止する」で閉じます。「起動時に自動起動」のスイッチをオンにすると、アプリを起動したときに開きます（標準はオフ）。
+Give each agent its own key to limit what it can do. Issue keys in “設定” › “セキュリティ” › “アクセスキー” › “アクセスキーを発行” and pass them in `MALAKT_MAHOZ_KEY`.
 
-![HTTP 接続の「起動する」と状態](images/mcp-http.webp)
+![](images/mcp-access-key.webp)
 
-開く・閉じるはポートの確保や前のサーバーの終わりを待つので、裏で動かします。その間も画面は止まらず、ボタンだけが押せなくなります。
+The list shows name, rights, lock access, hours, last use and state per key. Click a row to edit. Esc or “← アクセスキー” returns.
+
+| Per key | Default |
+| --- | --- |
+| Read and write, or read only with `list_` and `get_` tools | Read and write |
+| Access while locked: allowed or blocked | Blocked |
+
+| Topic | Behavior |
+| --- | --- |
+| Secret | Shown once. The database keeps a hash and the last 4 characters. |
+| Copy | The detail copies the key, a Claude Code command and a JSON MCP config. |
+| Changes | Checked on every call, so revoked or changed keys apply to running servers at once. |
+| Locked access | Allowing it asks for the passkey when the lock is on, so nobody can allow it while you are away. |
+| Rotate | “ローテート” replaces only the secret and keeps the rest. The old one stops at once. Cannot be undone. Asks for the passkey for keys with locked access. |
+| Revoke | “失効させる”. Cannot be undone. |
+| Shortcut | Also from “設定” › “アクセスキー” in the plug button menu of the app terminal. |
+
+### Period and Hours
+
+The key detail sets when the key works, in local time.
+
+| Field | Values |
+| --- | --- |
+| Start | Same calendar as task due dates. `12/1`, `12/1 9:00` and `明日` work. A date starts at the beginning of the day. “外す” returns to issue time. |
+| Expiry | Same calendar. A date lasts to the end of the day. “期間” offers 1 hour, today, 7, 30 and 90 days. |
+| Hours | Always, daily, weekdays or per weekday, in 30 minute steps. Per weekday has a switch and hours per day, “なし” when off. An end before the start crosses midnight, shown as “翌日”. |
+
+Outside them, MCP returns an error with the key name and hours, and commands print the same and exit with code 3. Running servers stop at the next call. Keys unusable now show why in the list and detail.
+
+```sh
+claude mcp add --scope user malakt-mahoz -e MALAKT_MAHOZ_KEY=<key> -- /path/to/malakt-mahoz mcp
+codex mcp add malakt-mahoz --env MALAKT_MAHOZ_KEY=<key> -- /path/to/malakt-mahoz mcp
+MALAKT_MAHOZ_KEY=<key> malakt-mahoz tasks
+```
+
+For `mcpServers` configs like Cursor, put `MALAKT_MAHOZ_KEY` in `env`. `malakt-mahoz mcp config` with `MALAKT_MAHOZ_KEY` set prints a config with the key.
+
+## Keyless Connections
+
+Connections without `MALAKT_MAHOZ_KEY` or `Authorization` follow the rules in “設定” › “セキュリティ” › “MCP の接続” › “キーなしの接続”. Add any number with “キーなしで使える時間を追加”.
+
+![](images/mcp-keyless.webp)
+
+| Per rule | When added |
+| --- | --- |
+| Read and write, or read only | Read and write |
+| Access while locked: allowed or blocked | Blocked |
+| Start, expiry and hours as in [period and hours](#period-and-hours) | Always |
+
+| Topic | Behavior |
+| --- | --- |
+| Matching | Any matching rule allows access. Read and write if any match allows it, else read only. |
+| No rules | Keyless connections can do nothing. The list shows “なし” and that a key is required. |
+| Default | One rule, read and write at all times, as before keys existed. Older “読み取りのみ” or “使えない” settings move to matching rules. |
+| Outside hours | MCP returns the keyless hours and that a key is needed otherwise. Commands exit with code 3. |
+
+| Goal | Rule |
+| --- | --- |
+| Keyless on weekday daytime only | One rule with hours weekdays 9:00〜18:00 |
+| Keyless reading while locked | Read only, locked access allowed |
+| Keyless read and write at night, even locked | Hours daily 22:00〜6:00, locked access allowed |
+| Always require a key | Remove every rule with “この決まりを外す” |
+
+[Registrations made by the app terminal](#from-the-app-terminal) are keyless. After removing the rules, register those agents again with a key. A key written in `~/.cursor/mcp.json` stays when the app terminal rewrites the entry.
+
+## HTTP
+
+“起動する” in “設定” › “セキュリティ” › “MCP の接続” › “HTTP 接続” also serves MCP Streamable HTTP. “停止する” closes it. “起動時に自動起動” opens it at launch. Off by default.
+
+![](images/mcp-http.webp)
+
+Opening and closing wait for the port in the background. The screen stays responsive with only the button disabled.
 
 ```text
 http://127.0.0.1:39217/mcp
 ```
 
-- この PC（`127.0.0.1`）からの接続だけを受けます。ほかのサイトのページから送られたもの（`Origin` が違う）と、`Host` が違うものは断ります
-- ポートは「自動」か「固定」を選べます（標準は自動）
-  - 自動: 前に使ったポート（はじめは 39217）が空いていればそれ、ほかのアプリが使っていれば 39217 から順に空いているポートを選び、そのポートを覚えて次も使います。選んだポートは「受付中」の横の URL に出ます
-  - 固定: 決めたポートだけで開きます。ポートは数字を押して書き直せます。ほかのアプリが使っていれば開かず、停止中のまま、その理由（「ポート 39217 はほかのアプリが使っています」など）を「HTTP 接続」の欄に出します。ほかに起動している Malakt Mahoz が使っているときは、そう出ます。アプリを起動したときに開けなければ、画面の上のエラーに出ます
-- 状態は「受付中」（URL と「URL をコピー」）か「停止中」です
-- アクセスキーは `Authorization: Bearer <キー>` で渡します。キーなしの接続、ロック、読み取りのみ、期限と時間帯の扱いは、標準入出力のサーバーと同じです
-- アプリを閉じると、ポートも閉じます
-- `initialize` に答えるときに `Mcp-Session-Id` を返します。サーバーからの通知はないので、`GET` には 405 を返します
+| Topic | Behavior |
+| --- | --- |
+| Access | Only `127.0.0.1`. Requests with another `Origin` or `Host` are refused. |
+| Auto port | Reuses the last port if free, starting at 39217. Otherwise the next free port from 39217, remembered for next time. The URL shows next to “受付中”. |
+| Fixed port | Opens only on the chosen port, editable by clicking the number. If it is taken, it stays stopped and says why, including another running Malakt Mahoz. A failure at launch shows at the top. |
+| State | “受付中” with the URL and “URL をコピー”, or “停止中”. |
+| Keys | `Authorization: Bearer <key>`. Keyless rules, lock, read only and hours work as with stdio. |
+| Quit | The port closes with the app. |
+| Protocol | `Mcp-Session-Id` is returned on `initialize`. No server notices, so `GET` returns 405. |
 
 ```sh
-claude mcp add --scope user --transport http malakt-mahoz http://127.0.0.1:39217/mcp --header "Authorization: Bearer <キー>"
+claude mcp add --scope user --transport http malakt-mahoz http://127.0.0.1:39217/mcp --header "Authorization: Bearer <key>"
 ```
 
-HTTP で開いている間は、発行したばかりのキーの詳細から、このコマンドもコピーできます。ポートを自動にしているときは、登録した URL のポートが使われて別のポートに変わることがあるので、そのときは登録し直してください。
+While HTTP is open, a new key's detail copies this command too. With an auto port the port may change, so register again if it does.
 
-## ロック
+## Lock
 
-ロックを有効にしているときは、アプリでロックを解除している間だけ読み書きできます（ロック中のアクセスを許可したアクセスキーを除く）。アプリをロックする、または閉じると、動いているサーバーもすぐ読めなくなり、「ロックされています」と返します。解除すると、サーバーを起動し直さずに続けられます。
+With the lock on, access works only while the app is unlocked, except keys with locked access. Locking or quitting the app makes running servers answer “ロックされています” at once. Unlocking resumes without restarting servers.
 
-アプリは解除している間、その時刻を 1 分ごとにデータベースに書き、サーバーは 150 秒以内の時刻があるときだけ動きます。アプリが異常終了したときは、150 秒たつと読めなくなります。
+While unlocked, the app writes the time to the database every minute, and servers work only with a time within 150 seconds. After a crash, access stops after 150 seconds. Since servers need the running app, only commands like `malakt-mahoz tasks` with a key allowed while locked work while the app is closed.
 
-MCP のサーバーはアプリが動いている間だけ動くので、アプリを閉じている間に使えるのは、ロック中のアクセスを許可したアクセスキーを渡したコマンド（`malakt-mahoz tasks` など）だけです。
+## Commands
 
-## コマンド
-
-MCP を持たないエージェントやスクリプトからは、同じツールをコマンドで 1 回ずつ呼べます。結果は JSON を 1 行で出し、終了コードは成功が 0、失敗が 1、使い方の誤りが 2、ロックやアクセスキー（期限・時間帯・読み取りのみを含む）で使えないときが 3 です。アクセスキーとロックの扱いは MCP と同じです。
+Agents and scripts without MCP call the same tools once per command. Output is one line of JSON. Exit code 0 on success, 1 on failure, 2 on a usage error, 3 when the lock or the key blocks access, including period, hours and read only. Keys and lock work as with MCP.
 
 ```sh
 malakt-mahoz workspaces
 malakt-mahoz people
-malakt-mahoz tasks --workspace <ID> --query 告知 --all
+malakt-mahoz tasks --workspace <ID> --query q7xk2mvp --all
 malakt-mahoz task <ID>
-malakt-mahoz call create_task '{"title":"告知を出す","due":"2026-12-01"}'
-malakt-mahoz call add_comment '{"task_id":"<ID>","body":"下書きができた"}'
+malakt-mahoz call create_task '{"title":"r9tn4hce","due":"2026-12-01"}'
+malakt-mahoz call add_comment '{"task_id":"<ID>","body":"k3vb8wza"}'
 ```
 
-コマンドは 1 回ごとに終わるので、`undo` は使えません。
+Each command ends after one call, so `undo` does not apply.

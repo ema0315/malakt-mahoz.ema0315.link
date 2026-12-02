@@ -22,7 +22,7 @@
 			if (!res.ok) throw new Error(`HTTP ${res.status}`);
 			index = await res.json();
 		} catch (e) {
-			failed = `検索の索引を読めませんでした: ${(e as Error).message}`;
+			failed = `Could not load the search index: ${(e as Error).message}`;
 		}
 	}
 
@@ -66,14 +66,14 @@
 		<Dialog.Content
 			class="fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-[640px] -translate-x-1/2 overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-2xl ring-1 ring-black/5 outline-none duration-150 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=open]:slide-in-from-top-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97]"
 		>
-			<Dialog.Title class="sr-only">検索</Dialog.Title>
-			<Dialog.Description class="sr-only">ページと見出しを検索します</Dialog.Description>
+			<Dialog.Title class="sr-only">Search</Dialog.Title>
+			<Dialog.Description class="sr-only">Search pages and headings</Dialog.Description>
 			<Command.Root shouldFilter={false} loop bind:value={selected} class="flex flex-col">
 				<div class="flex h-12 items-center gap-3 border-b px-4">
 					<SearchIcon class="size-4 shrink-0 text-muted-foreground" />
 					<Command.Input
 						bind:value={query}
-						placeholder="ページと見出しを検索"
+						placeholder="Search pages and headings"
 						class="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
 					/>
 					<kbd class="hidden h-5 items-center rounded border bg-muted px-1.5 font-sans text-[11px] text-muted-foreground sm:inline-flex">Esc</kbd>
@@ -83,9 +83,9 @@
 						{#if failed}
 							<div class="px-3 py-10 text-center text-sm text-destructive">{failed}</div>
 						{:else if !index}
-							<Command.Loading class="px-3 py-10 text-center text-sm text-muted-foreground">読み込み中…</Command.Loading>
+							<Command.Loading class="px-3 py-10 text-center text-sm text-muted-foreground">Loading…</Command.Loading>
 						{:else if hits.length === 0}
-							<div class="px-3 py-10 text-center text-sm text-muted-foreground">「{query.trim()}」に合うページはありません</div>
+							<div class="px-3 py-10 text-center text-sm text-muted-foreground">No pages match “{query.trim()}”</div>
 						{:else}
 							{#each groups as g (g.title)}
 								<Command.Group value={g.title}>
@@ -128,14 +128,14 @@
 					<span class="flex items-center gap-1.5">
 						<kbd class="inline-flex size-4 items-center justify-center rounded border bg-background"><ArrowUpIcon class="size-2.5" /></kbd>
 						<kbd class="inline-flex size-4 items-center justify-center rounded border bg-background"><ArrowDownIcon class="size-2.5" /></kbd>
-						選択
+						Select
 					</span>
 					<span class="flex items-center gap-1.5">
 						<kbd class="inline-flex size-4 items-center justify-center rounded border bg-background"><CornerDownLeftIcon class="size-2.5" /></kbd>
-						開く
+						Open
 					</span>
 					{#if index && hits.length > 0}
-						<span class="ml-auto tabular-nums">{hits.length} 件</span>
+						<span class="ml-auto tabular-nums">{hits.length} {hits.length === 1 ? 'result' : 'results'}</span>
 					{/if}
 				</div>
 			</Command.Root>
