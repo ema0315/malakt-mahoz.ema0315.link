@@ -112,6 +112,21 @@ jobs:
           echo "::error::https://$SITE_DOMAIN/ did not return 200 (last: $code)"
           exit 1
 
+      - name: Check the install scripts
+        if: steps.last.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          for script in install.sh install.ps1; do
+            url="https://$SITE_DOMAIN/$script"
+            type=$(curl -fsS -o /dev/null -w '%{content_type}' "$url")
+            if [ "$type" != "text/plain; charset=utf-8" ]; then
+              echo "::error::$url returned Content-Type: $type"
+              exit 1
+            fi
+            curl -fsS "$url" | cmp -s - "site/static/$script" || { echo "::error::$url differs from site/static/$script"; exit 1; }
+            echo "$url is served as $type"
+          done
+
       - name: Remember this deploy
         if: steps.last.outputs.cache-hit != 'true'
         run: mkdir -p .deployed && echo "${{ steps.state.outputs.key }}" > .deployed/key

@@ -1,0 +1,28 @@
+name: Install scripts
+
+on:
+  push:
+    branches: [main]
+    paths: [site/static/install.sh, site/static/install.ps1, _headers, tests/install_test.py, .github/workflows/install.yml]
+  pull_request:
+    paths: [site/static/install.sh, site/static/install.ps1, _headers, tests/install_test.py, .github/workflows/install.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: One-liner on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I tests/install_test.py -v
+        if: runner.os != 'Windows'
+      - run: python -I tests/install_test.py -v
+        if: runner.os == 'Windows'
