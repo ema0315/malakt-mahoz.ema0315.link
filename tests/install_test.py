@@ -151,6 +151,7 @@ class Machine:
         env["NO_PROXY"] = env["no_proxy"] = "127.0.0.1"
         env["MALAKT_MAHOZ_RELEASE_API"] = f"{self.base}/latest"
         if sys.platform == "win32":
+            env = {k: v for k, v in env.items() if k.upper() != "PSMODULEPATH"}
             env["LOCALAPPDATA"] = str(self.root / "local")
             env["APPDATA"] = str(self.root / "roaming")
             command = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", f"irm {self.base}/install.ps1 | iex"]

@@ -48,10 +48,20 @@
             if ($parts.Count -eq 2 -and $parts[1].TrimStart('*') -eq $archive) { $parts[0].ToLowerInvariant() }
         } | Select-Object -First 1
         if (-not $expected) { Fail "SHA256SUMS に $archive のハッシュがありません。" }
-        $actual = (Get-FileHash -Algorithm SHA256 -Path $zip).Hash.ToLowerInvariant()
+        $stream = [IO.File]::OpenRead($zip)
+        try {
+            $actual = -join ([Security.Cryptography.SHA256]::Create().ComputeHash($stream) | ForEach-Object { $_.ToString('x2') })
+        } finally {
+            $stream.Dispose()
+        }
         if ($actual -ne $expected) { Fail "$archive のハッシュが SHA256SUMS と合いません。" }
 
-        Expand-Archive -Path $zip -DestinationPath $tmp -Force
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        try {
+            [IO.Compression.ZipFile]::ExtractToDirectory($zip, $tmp)
+        } catch {
+            Fail "$archive を展開できませんでした。$($_.Exception.Message)"
+        }
         $exe = Join-Path (Join-Path $tmp $name) 'malakt-mahoz.exe'
         if (-not (Test-Path -LiteralPath $exe)) { Fail "$archive に malakt-mahoz.exe がありません。" }
 
