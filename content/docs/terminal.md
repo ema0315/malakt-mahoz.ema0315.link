@@ -74,7 +74,7 @@ Switching tabs moves key focus into the page. `Ctrl + ?` opens the key list in a
 
 ## Downloads and PDF
 
-Downloads go to the OS download folder. A download icon right of the URL field shows the unseen count and progress. Click it or press `Ctrl + J`, `⌥⌘L` on macOS, for a list under the icon, as in Chrome. An item or its folder button reveals the file in Explorer or Finder. Right-click offers “開く”, “リンクをコピー” and “一覧から削除”.
+Downloads go to the OS download folder. A download icon right of the URL field shows the unseen count and progress. Click it or press `Ctrl + J`, `⌥⌘L` on macOS, for a list under the icon, as in Chrome. An item or its folder button reveals the file in Explorer or Finder. Dragging an item onto another app or a folder copies the file there on Windows and macOS. Right-click offers “開く”, “リンクをコピー” and “一覧から削除”.
 
 `Ctrl + P`, print buttons in the page and “印刷” in the Windows page menu all open the same print dialog. “PDF に保存” saves a PDF named after the page title to the download folder, numbered on name clashes, and lists it under downloads. The preview shows pages built with the current settings, rebuilt on change, above in narrow panes and left in wide ones. It uses the same build as saving, so pages whose fonts cannot be embedded show up there. “プリンター” opens the OS print dialog.
 
