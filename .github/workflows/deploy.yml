@@ -100,9 +100,20 @@ jobs:
       - name: Check the deployed page
         if: steps.last.outputs.cache-hit != 'true'
         shell: bash
+        env:
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
+          missing=()
+          [ -n "$CF_ACCESS_CLIENT_ID" ] || missing+=(CF_ACCESS_CLIENT_ID)
+          [ -n "$CF_ACCESS_CLIENT_SECRET" ] || missing+=(CF_ACCESS_CLIENT_SECRET)
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::Missing repository secrets for post-deploy checks: ${missing[*]}"
+            exit 1
+          fi
+          access=(-H "CF-Access-Client-Id: $CF_ACCESS_CLIENT_ID" -H "CF-Access-Client-Secret: $CF_ACCESS_CLIENT_SECRET")
           for i in $(seq 1 30); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "https://$SITE_DOMAIN/" || true)
+            code=$(curl -s -o /dev/null -w '%{http_code}' "${access[@]}" "https://$SITE_DOMAIN/" || true)
             if [ "$code" = "200" ]; then
               echo "https://$SITE_DOMAIN/ returned 200"
               exit 0
@@ -115,15 +126,26 @@ jobs:
       - name: Check the install scripts
         if: steps.last.outputs.cache-hit != 'true'
         shell: bash
+        env:
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
+          missing=()
+          [ -n "$CF_ACCESS_CLIENT_ID" ] || missing+=(CF_ACCESS_CLIENT_ID)
+          [ -n "$CF_ACCESS_CLIENT_SECRET" ] || missing+=(CF_ACCESS_CLIENT_SECRET)
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::Missing repository secrets for post-deploy checks: ${missing[*]}"
+            exit 1
+          fi
+          access=(-H "CF-Access-Client-Id: $CF_ACCESS_CLIENT_ID" -H "CF-Access-Client-Secret: $CF_ACCESS_CLIENT_SECRET")
           for script in install.sh install.ps1; do
             url="https://$SITE_DOMAIN/$script"
-            type=$(curl -fsS -o /dev/null -w '%{content_type}' "$url")
+            type=$(curl -fsS "${access[@]}" -o /dev/null -w '%{content_type}' "$url")
             if [ "$type" != "text/plain; charset=utf-8" ]; then
               echo "::error::$url returned Content-Type: $type"
               exit 1
             fi
-            curl -fsS "$url" | cmp -s - "site/static/$script" || { echo "::error::$url differs from site/static/$script"; exit 1; }
+            curl -fsS "${access[@]}" "$url" | cmp -s - "site/static/$script" || { echo "::error::$url differs from site/static/$script"; exit 1; }
             echo "$url is served as $type"
           done
 
