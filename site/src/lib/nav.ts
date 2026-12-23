@@ -62,6 +62,7 @@ export const TABS: Tab[] = [
 					{ slug: 'routine' },
 					{ slug: 'artifacts' },
 					{ slug: 'terminal' },
+					{ slug: 'tui' },
 					{ slug: 'mcp', label: 'MCP' }
 				]
 			},

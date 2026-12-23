@@ -72,6 +72,10 @@ case "$platform" in
     fi
     mv "$incoming" "$app" || fail "$app を置けませんでした。"
     rm -rf "$outgoing" || fail "$outgoing を消せませんでした。"
+    if [ -e "$app/Contents/MacOS/malakt" ]; then
+      mkdir -p "$HOME/.local/bin" || fail "$HOME/.local/bin を作れませんでした。"
+      ln -sf "$app/Contents/MacOS/malakt" "$HOME/.local/bin/malakt" || fail "$HOME/.local/bin/malakt を置けませんでした。"
+    fi
     echo "$app に $tag を入れました。"
     ;;
   linux-*)
@@ -79,3 +83,11 @@ case "$platform" in
     echo "$tag を入れました。"
     ;;
 esac
+
+if [ -e "$HOME/.local/bin/malakt" ]; then
+  echo "ターミナル版は malakt で起動できます。"
+  case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) echo "シェルの設定に次の行を足してください: export PATH=\"\$HOME/.local/bin:\$PATH\"" ;;
+  esac
+fi
