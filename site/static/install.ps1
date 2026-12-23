@@ -69,19 +69,38 @@
         if (-not $dir) { $dir = Join-Path $env:LOCALAPPDATA 'Programs\Malakt Mahoz' }
         New-Item -ItemType Directory -Path $dir -Force | Out-Null
         $target = Join-Path $dir 'malakt-mahoz.exe'
-        $incoming = Join-Path $dir '.malakt-mahoz.exe.new'
-        $outgoing = Join-Path $dir '.malakt-mahoz.exe.old'
-        foreach ($leftover in @($incoming, $outgoing)) {
-            if (Test-Path -LiteralPath $leftover) {
-                try { Remove-Item -LiteralPath $leftover -Force } catch { Fail "$leftover を消せませんでした。Malakt Mahoz を閉じてからもう一度実行してください。" }
+        foreach ($file in @('malakt', 'malakt.exe', 'malakt-mahoz.exe')) {
+            $source = Join-Path (Join-Path $tmp $name) $file
+            if (-not (Test-Path -LiteralPath $source)) { continue }
+            $place = Join-Path $dir $file
+            $incoming = Join-Path $dir ".$file.new"
+            $outgoing = $null
+            foreach ($suffix in @('old', 'old2', 'old3')) {
+                $old = Join-Path $dir ".$file.$suffix"
+                Remove-Item -LiteralPath $old -Force -ErrorAction SilentlyContinue
+                if (-not $outgoing -and -not (Test-Path -LiteralPath $old)) { $outgoing = $old }
+            }
+            if (-not $outgoing) { Fail "$place の前の版を消せませんでした。Malakt Mahoz を閉じ、malakt stop を実行してからもう一度実行してください。" }
+            Copy-Item -LiteralPath $source -Destination $incoming -Force
+            if (Test-Path -LiteralPath $place) { Move-Item -LiteralPath $place -Destination $outgoing }
+            Move-Item -LiteralPath $incoming -Destination $place
+            if (Test-Path -LiteralPath $outgoing) {
+                try { Remove-Item -LiteralPath $outgoing -Force } catch { Write-Host "動いている前の版の $outgoing は、次に Malakt Mahoz を起動したときに消えます。" }
             }
         }
-        Copy-Item -LiteralPath $exe -Destination $incoming
-        if (Test-Path -LiteralPath $target) { Move-Item -LiteralPath $target -Destination $outgoing }
-        Move-Item -LiteralPath $incoming -Destination $target
-        if (Test-Path -LiteralPath $outgoing) {
-            try { Remove-Item -LiteralPath $outgoing -Force } catch { Write-Host "動いている前の版の $outgoing は、次に Malakt Mahoz を起動したときに消えます。" }
+
+        $key = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey('Environment')
+        try {
+            $paths = [string]$key.GetValue('Path', '', [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+            if (($paths -split ';') -notcontains $dir) {
+                $joined = (@($paths.TrimEnd(';'), $dir) | Where-Object { $_ }) -join ';'
+                $key.SetValue('Path', $joined, [Microsoft.Win32.RegistryValueKind]::ExpandString)
+                [Environment]::SetEnvironmentVariable('MALAKT_MAHOZ_PATH_ADDED', $null, 'User')
+            }
+        } finally {
+            $key.Dispose()
         }
+        if (($env:Path -split ';') -notcontains $dir) { $env:Path = "$env:Path;$dir" }
 
         $programs = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'
         New-Item -ItemType Directory -Path $programs -Force | Out-Null
@@ -91,6 +110,7 @@
         $shortcut.Save()
 
         Write-Host "$target に $tag を入れました。スタートメニューの Malakt Mahoz から起動できます。"
+        if (Test-Path -LiteralPath (Join-Path $dir 'malakt.exe')) { Write-Host 'ターミナル版は malakt で起動できます。' }
     } finally {
         Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
     }

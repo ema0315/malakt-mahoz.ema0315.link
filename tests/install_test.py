@@ -43,6 +43,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 data=${XDG_DATA_HOME:-$HOME/.local/share}
 bin=$HOME/.local/bin
 install -Dm755 "$here/malakt-mahoz" "$bin/malakt-mahoz"
+install -Dm755 "$here/malakt" "$bin/malakt"
 install -Dm644 "$here/malakt-mahoz.desktop" "$data/applications/io.github.ema0315.malakt-mahoz.desktop"
 echo "$bin/malakt-mahoz に入れました。"
 """
@@ -50,6 +51,10 @@ echo "$bin/malakt-mahoz に入れました。"
 
 def binary_of(version):
     return f"malakt-mahoz {version}".encode()
+
+
+def terminal_of(version):
+    return f"malakt {version}".encode()
 
 
 def tar_gz(files):
@@ -77,6 +82,7 @@ def archive_of(target, version):
         return f"{top}.tar.gz", tar_gz([
             (f"{top}/LICENSE", b"license", 0o644),
             (f"{top}/malakt-mahoz", binary_of(version), 0o755),
+            (f"{top}/malakt", terminal_of(version), 0o755),
             (f"{top}/malakt-mahoz.desktop", b"[Desktop Entry]\nExec=malakt-mahoz\n", 0o644),
             (f"{top}/install.sh", LINUX_INSTALL.encode(), 0o755),
         ])
@@ -84,11 +90,14 @@ def archive_of(target, version):
         return f"{top}.tar.gz", tar_gz([
             (f"{top}/LICENSE", b"license", 0o644),
             (f"{top}/Malakt Mahoz.app/Contents/MacOS/malakt-mahoz", binary_of(version), 0o755),
+            (f"{top}/Malakt Mahoz.app/Contents/MacOS/malakt", terminal_of(version), 0o755),
             (f"{top}/Malakt Mahoz.app/Contents/Info.plist", b"<plist/>", 0o644),
         ])
     return f"{top}.zip", zipped([
         (f"{top}/LICENSE", b"license"),
         (f"{top}/malakt-mahoz.exe", binary_of(version)),
+        (f"{top}/malakt.exe", terminal_of(version)),
+        (f"{top}/malakt", b"#!/bin/sh\n"),
     ])
 
 
@@ -178,6 +187,11 @@ class Machine:
             "macos-aarch64": self.installed_dir(target) / "Malakt Mahoz.app/Contents/MacOS/malakt-mahoz",
         }.get(target, self.installed_dir(target) / "malakt-mahoz.exe")
 
+    def terminal(self, target):
+        if target == "windows-x86_64":
+            return self.installed_dir(target) / "malakt.exe"
+        return self.root / "home/.local/bin/malakt"
+
     def launcher(self, target):
         return {
             "linux-x86_64": self.root / "home/.local/share/applications/io.github.ema0315.malakt-mahoz.desktop",
@@ -188,11 +202,31 @@ class Machine:
         return sorted(p.name for p in self.installed_dir(target).iterdir())
 
 
-INSTALLED_NAME = {
-    "linux-x86_64": "malakt-mahoz",
-    "macos-aarch64": "Malakt Mahoz.app",
-    "windows-x86_64": "malakt-mahoz.exe",
+INSTALLED_NAMES = {
+    "linux-x86_64": ["malakt", "malakt-mahoz"],
+    "macos-aarch64": ["Malakt Mahoz.app"],
+    "windows-x86_64": ["malakt", "malakt-mahoz.exe", "malakt.exe"],
 }
+
+
+def user_paths():
+    import winreg
+
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as key:
+        try:
+            return winreg.QueryValueEx(key, "Path")[0]
+        except FileNotFoundError:
+            return None
+
+
+def put_user_paths(paths):
+    import winreg
+
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment", 0, winreg.KEY_SET_VALUE) as key:
+        if paths is None:
+            winreg.DeleteValue(key, "Path")
+        else:
+            winreg.SetValueEx(key, "Path", 0, winreg.REG_EXPAND_SZ, paths)
 
 
 @unittest.skipUnless(this_platform(), "このマシン用のアプリはない")
@@ -204,6 +238,8 @@ class OneLinerTest(unittest.TestCase):
         root = tempfile.TemporaryDirectory()
         self.addCleanup(root.cleanup)
         self.machine = Machine(self.releases.base, root.name)
+        if sys.platform == "win32":
+            self.addCleanup(put_user_paths, user_paths())
 
     def test_the_one_liner_installs_the_latest_release_with_a_launcher(self):
         self.releases.publish(self.target, "0.2.0")
@@ -212,8 +248,10 @@ class OneLinerTest(unittest.TestCase):
 
         self.assertEqual(self.machine.installed_binary(self.target).read_bytes(), binary_of("0.2.0"))
         self.assertTrue(self.machine.launcher(self.target).is_file())
-        self.assertEqual(self.machine.names(self.target), [INSTALLED_NAME[self.target]])
+        self.assertEqual(self.machine.names(self.target), INSTALLED_NAMES[self.target])
+        self.assertEqual(self.machine.terminal(self.target).read_bytes(), terminal_of("0.2.0"))
         self.assertIn("v0.2.0", out)
+        self.assertIn("malakt で起動", out)
         if sys.platform != "win32":
             self.assertTrue(os.access(self.machine.installed_binary(self.target), os.X_OK))
 
@@ -225,8 +263,18 @@ class OneLinerTest(unittest.TestCase):
         out = self.machine.install()
 
         self.assertEqual(self.machine.installed_binary(self.target).read_bytes(), binary_of("0.3.0"))
-        self.assertEqual(self.machine.names(self.target), [INSTALLED_NAME[self.target]])
+        self.assertEqual(self.machine.names(self.target), INSTALLED_NAMES[self.target])
+        self.assertEqual(self.machine.terminal(self.target).read_bytes(), terminal_of("0.3.0"))
         self.assertIn("v0.3.0", out)
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows の PATH")
+    def test_the_folder_is_added_to_the_user_path_once(self):
+        self.releases.publish(self.target, "0.2.0")
+        put_user_paths("%USERPROFILE%\\q7xk2mvp")
+        self.machine.install()
+        self.machine.install()
+
+        self.assertEqual(user_paths(), f"%USERPROFILE%\\q7xk2mvp;{self.machine.installed_dir(self.target)}")
 
 
 if __name__ == "__main__":

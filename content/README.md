@@ -56,6 +56,7 @@ Task management tools for the AI generation
 | [Bots](docs/ai.md) | `Ctrl/⌘ + J`. |
 | [Artifacts](docs/artifacts.md) | Single HTML or Markdown pages made by bots. |
 | [Terminal](docs/terminal.md) | WSL or zsh in the app for agent CLIs. |
+| [Terminal edition](docs/tui.md) | Tasks, bots and shells inside any terminal. |
 | [MCP server](docs/mcp.md) | Agents read and write tasks with per agent keys. |
 | [Plugins](docs/plugins.md) | WASM plugins with approved rights. |
 
@@ -78,7 +79,7 @@ The script downloads the latest version from GitHub Releases, checks it against 
 | OS | Location |
 | --- | --- |
 | macOS | `/Applications/Malakt Mahoz.app`, or `~/Applications/Malakt Mahoz.app` when that folder is read-only |
-| Windows | `%LOCALAPPDATA%\Programs\Malakt Mahoz\malakt-mahoz.exe` and a Start menu shortcut |
+| Windows | `%LOCALAPPDATA%\Programs\Malakt Mahoz\malakt-mahoz.exe` and a Start menu shortcut. The folder is added to the user PATH. |
 | Linux | `~/.local/bin/malakt-mahoz` and an app menu entry |
 
 ## Build
@@ -89,6 +90,7 @@ Uses [mise](https://mise.jdx.dev/).
 mise install        # install Rust
 mise run dev        # run for development
 mise run start      # run a release build
+mise run tui        # run the terminal edition
 mise run build      # build target/release/malakt-mahoz
 mise run dist       # build target/dist/malakt-mahoz for distribution
 ```
