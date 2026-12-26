@@ -1,18 +1,21 @@
+import type { Lang } from './i18n.js';
+
 export const REPO = 'ema0315/malakt-mahoz';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const SITE_REPO_URL = 'https://github.com/ema0315/malakt-mahoz.ema0315.link';
 export const APP_NAME = 'Malakt Mahoz';
 
 export type Kind = 'doc' | 'install';
+export type Text = Record<Lang, string>;
 
 export interface Entry {
 	slug: string;
-	label?: string;
+	label?: Text;
 	kind?: Kind;
 }
 
 export interface Group {
-	title: string;
+	title: Text;
 	pages: Entry[];
 }
 
@@ -20,23 +23,23 @@ export type TabId = 'docs' | 'dev';
 
 export interface Tab {
 	id: TabId;
-	label: string;
+	label: Text;
 	base: string;
-	title: string;
+	title: Text;
 	groups: Group[];
 }
 
 export const TABS: Tab[] = [
 	{
 		id: 'docs',
-		label: 'Docs',
+		label: { en: 'Docs', ja: 'ドキュメント' },
 		base: '/docs',
-		title: 'Docs',
+		title: { en: 'Docs', ja: 'ドキュメント' },
 		groups: [
 			{
-				title: 'Getting Started',
+				title: { en: 'Getting Started', ja: 'はじめに' },
 				pages: [
-					{ slug: 'install', label: 'Install', kind: 'install' },
+					{ slug: 'install', label: { en: 'Install', ja: 'インストール' }, kind: 'install' },
 					{ slug: 'update' },
 					{ slug: 'startup' },
 					{ slug: 'profiles' },
@@ -44,7 +47,7 @@ export const TABS: Tab[] = [
 				]
 			},
 			{
-				title: 'Tasks',
+				title: { en: 'Tasks', ja: 'タスク' },
 				pages: [
 					{ slug: 'timing' },
 					{ slug: 'repeat' },
@@ -56,18 +59,18 @@ export const TABS: Tab[] = [
 				]
 			},
 			{
-				title: 'AI',
+				title: { en: 'AI', ja: 'AI' },
 				pages: [
 					{ slug: 'ai' },
 					{ slug: 'routine' },
 					{ slug: 'artifacts' },
 					{ slug: 'terminal' },
 					{ slug: 'tui' },
-					{ slug: 'mcp', label: 'MCP' }
+					{ slug: 'mcp', label: { en: 'MCP', ja: 'MCP' } }
 				]
 			},
 			{
-				title: 'Sync and Import',
+				title: { en: 'Sync and Import', ja: '同期と取り込み' },
 				pages: [
 					{ slug: 'caldav' },
 					{ slug: 'notion' },
@@ -84,12 +87,12 @@ export const TABS: Tab[] = [
 	},
 	{
 		id: 'dev',
-		label: 'Developers',
+		label: { en: 'Developers', ja: '開発者' },
 		base: '/dev',
-		title: 'Developers',
+		title: { en: 'Developers', ja: '開発者' },
 		groups: [
 			{
-				title: 'Extend',
+				title: { en: 'Extend', ja: '拡張' },
 				pages: [{ slug: 'plugins' }]
 			}
 		]

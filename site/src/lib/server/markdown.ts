@@ -13,6 +13,7 @@ import { visit, SKIP } from 'unist-util-visit';
 import { toString as mdToString } from 'mdast-util-to-string';
 import { toString as hastToString } from 'hast-util-to-string';
 import { imageSize } from 'image-size';
+import { MESSAGES } from '#lib/i18n.js';
 import type { Root as MdRoot, Heading as MdHeading, Paragraph, Text, Image, Html } from 'mdast';
 import type { Root as HRoot, Element, ElementContent } from 'hast';
 
@@ -87,23 +88,36 @@ export function resolveHref(
 			const ids = table.anchors.get(repoPath);
 			if (ids && !ids.has(hash)) return { error: `見出しがありません: ${href}` };
 		}
-		const url = target === 'markdown' && page !== '/' ? `${page}.md` : page;
+		const url = target === 'markdown' && !repoPath.endsWith('README.md') ? `${page}.md` : page;
 		return { url: pathPart ? url + (hash ? `#${hash}` : '') : `#${hash}`, external: false };
 	}
+	const image = imageFile(repoPath);
+	if (image) return { url: image.url, external: false };
 	const abs = path.join(ROOT, repoPath);
 	if (!fs.existsSync(abs)) return { error: `ファイルがありません: ${href}` };
-	if (/^docs\/[^/]+\.md$/.test(repoPath)) return { error: `サイトの並び（nav.ts）にない文書です: ${href}` };
-	if (repoPath.startsWith('docs/images/')) {
-		return { url: `/images/${repoPath.slice('docs/images/'.length)}`, external: false };
-	}
+	if (/^(ja\/)?docs\/[^/]+\.md$/.test(repoPath)) return { error: `サイトの並び（nav.ts）にない文書です: ${href}` };
 	return { error: `content/ の文書と画像のほかを指しています。https:// の URL で書いてください: ${href}` };
 }
 
+export function imageFile(repoPath: string): { url: string; abs: string } | null {
+	const m = repoPath.match(/^(ja\/)?docs\/images\/(.+)$/);
+	if (!m) return null;
+	for (const lang of m[1] ? [m[1], ''] : ['']) {
+		const abs = path.join(ROOT, `${lang}docs/images/${m[2]}`);
+		if (fs.existsSync(abs)) return { url: `/images/${lang}${m[2]}`, abs };
+	}
+	return null;
+}
+
+export function darkImage(repoPath: string): ReturnType<typeof imageInfo> {
+	const dark = repoPath.replace(/-light(\.\w+)$/, '-dark$1');
+	const info = dark === repoPath ? null : imageInfo(dark);
+	return info && path.posix.dirname(info.url) === path.posix.dirname(imageInfo(repoPath)?.url ?? '') ? info : null;
+}
+
 export function imageInfo(repoPath: string): { url: string; width: number; height: number } | null {
-	if (!repoPath.startsWith('docs/images/')) return null;
-	const abs = path.join(ROOT, repoPath);
-	if (!fs.existsSync(abs)) return null;
-	return { url: `/images/${repoPath.slice('docs/images/'.length)}`, ...imageDims(abs) };
+	const image = imageFile(repoPath);
+	return image && { url: image.url, ...imageDims(image.abs) };
 }
 
 export function imageDims(abs: string): { width: number; height: number } {
@@ -137,9 +151,7 @@ export function rehypeNoTranslate() {
 	};
 }
 
-export const COPY_LABEL = 'Copy';
-
-export function rehypeCopy() {
+export function rehypeCopy(label: string) {
 	return (tree: HRoot) => {
 		visit(tree, 'element', (node: Element, index, parent) => {
 			if (node.tagName !== 'pre' || !parent || index === undefined) return;
@@ -149,7 +161,7 @@ export function rehypeCopy() {
 				properties: { className: ['code'] },
 				children: [
 					node,
-					{ type: 'element', tagName: 'button', properties: { type: 'button', className: ['copy'], ariaLabel: COPY_LABEL, title: COPY_LABEL }, children: [] }
+					{ type: 'element', tagName: 'button', properties: { type: 'button', className: ['copy'], ariaLabel: label, title: label }, children: [] }
 				]
 			};
 			return SKIP;
@@ -182,8 +194,7 @@ function rehypeSite(opts: { from: string; table: LinkTable; errors: string[]; ou
 					opts.errors.push(`${opts.from}: 画像がありません: ${src}`);
 					return;
 				}
-				const dark = repoPath.replace(/-light(\.\w+)$/, '-dark$1');
-				const darkInfo = dark !== repoPath ? imageInfo(dark) : null;
+				const darkInfo = darkImage(repoPath);
 				const replacement: Element = darkInfo
 					? {
 							type: 'element',
@@ -279,6 +290,7 @@ export function clip(s: string, n: number): string {
 }
 
 export async function render(md: string, from: string, table: LinkTable, errors: string[], opts: { prose?: boolean } = {}): Promise<Rendered> {
+	const t = MESSAGES[from.startsWith('ja/') ? 'ja' : 'en'];
 	const tree = parse(md);
 	if (opts.prose ?? true) errors.push(...proseProblems(tree, from));
 	let title = '';
@@ -296,7 +308,7 @@ export async function render(md: string, from: string, table: LinkTable, errors:
 		.use(rehypeAutolinkHeadings, {
 			behavior: 'append',
 			test: ['h2', 'h3', 'h4'],
-			properties: { className: ['heading-anchor'], ariaLabel: 'Link to this heading' },
+			properties: { className: ['heading-anchor'], ariaLabel: t.headingLink },
 			content: { type: 'text', value: '#' }
 		})
 		.use(rehypeShiki, {
@@ -307,7 +319,7 @@ export async function render(md: string, from: string, table: LinkTable, errors:
 			defaultLanguage: 'text'
 		})
 		.use(rehypeNoTranslate)
-		.use(rehypeCopy)
+		.use(rehypeCopy, t.copy)
 		.use(rehypeStringify);
 	const hast = (await processor.run(tree as never)) as HRoot;
 	const html = processor.stringify(hast as never);

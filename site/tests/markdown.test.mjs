@@ -179,3 +179,9 @@ test('render keeps code out of Google Translate', async () => {
 	assert.match(r.html, /<pre[^>]* translate="no"/);
 	assert.match(r.html, /<p>r9tn <code/);
 });
+
+test('a japanese image falls back to the english one of the same name', () => {
+	const own = fs.existsSync(path.join(root, 'ja/docs/images', single));
+	assert.equal(md.imageInfo(`ja/docs/images/${single}`).url, own ? `/images/ja/${single}` : `/images/${single}`);
+	assert.equal(md.imageInfo('ja/docs/images/q7xk2mvp.webp'), null);
+});

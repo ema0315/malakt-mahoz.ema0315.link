@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { locale } from '#lib/locale.svelte.js';
 	import { REPO_URL } from '#lib/nav.js';
 
 	interface Asset { name: string; url: string; size: number; os: 'macos' | 'windows' | 'linux' | null }
@@ -12,7 +13,7 @@
 	const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)} MB`;
 </script>
 
-<h2 id="download">Download</h2>
+<h2 id="download">{locale.t.download}</h2>
 {#if latest}
 	<p>
 		<a href={latest.url} target="_blank" rel="noopener">{latest.tag}</a> {latest.date}
@@ -35,6 +36,6 @@
 	</div>
 {:else}
 	<p>
-		No release on <a href={`${REPO_URL}/releases`} target="_blank" rel="noopener">GitHub Releases</a> yet.
+		{locale.t.noRelease[0]}<a href={`${REPO_URL}/releases`} target="_blank" rel="noopener">GitHub Releases</a>{locale.t.noRelease[1]}
 	</p>
 {/if}

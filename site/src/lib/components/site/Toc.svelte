@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { locale } from '#lib/locale.svelte.js';
 	import { cn } from '#lib/utils.js';
 
 	let { headings }: { headings: { depth: number; id: string; text: string }[] } = $props();
@@ -26,8 +27,8 @@
 </script>
 
 {#if headings.length}
-	<nav aria-label="On this page" class="text-sm">
-		<div class="mb-3 text-xs text-muted-foreground">On this page</div>
+	<nav aria-label={locale.t.onThisPage} class="text-sm">
+		<div class="mb-3 text-xs text-muted-foreground">{locale.t.onThisPage}</div>
 		<ul class="flex flex-col gap-1.5">
 			{#each headings as h (h.id)}
 				<li>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { locale } from '#lib/locale.svelte.js';
 	import { cn } from '#lib/utils.js';
 	import type { Readme } from '#lib/server/site.js';
 
@@ -8,7 +9,7 @@
 	const image = 'absolute inset-0 m-auto max-h-full max-w-full cursor-zoom-in rounded-lg border shadow-low';
 </script>
 
-<div class="flex flex-wrap gap-1 text-sm" role="group" aria-label="Screens">
+<div class="flex flex-wrap gap-1 text-sm" role="group" aria-label={locale.t.screens}>
 	{#each shots as s, i (s.light)}
 		<button
 			type="button"
