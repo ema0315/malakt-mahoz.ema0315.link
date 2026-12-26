@@ -2,11 +2,13 @@ name: Install scripts
 
 on:
   push:
-    branches: [main]
-    paths: [site/static/install.sh, site/static/install.ps1, _headers, tests/install_test.py, .github/workflows/install.yml]
-  pull_request:
+    branches: ["stack-*"]
     paths: [site/static/install.sh, site/static/install.ps1, _headers, tests/install_test.py, .github/workflows/install.yml]
   workflow_dispatch:
+
+concurrency:
+  group: install
+  cancel-in-progress: true
 
 permissions:
   contents: read
