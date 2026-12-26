@@ -234,13 +234,64 @@
 .doc pre {
 	font-size: 0.82rem;
 	line-height: 1.7;
-	background: var(--code-bg) !important;
-	border-radius: var(--radius);
-	padding: 0.9rem 1.1rem;
+	background: transparent !important;
+	margin-right: 3rem;
+	padding: 0.9rem 0 0.9rem 1.1rem;
 	overflow-x: auto;
 }
 .doc pre code {
 	overflow-wrap: normal;
+}
+.code {
+	position: relative;
+}
+.copy {
+	position: absolute;
+	top: 0.25rem;
+	right: 0.25rem;
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	border-radius: calc(var(--radius) * 0.8);
+	background: var(--code-bg);
+	color: var(--muted-foreground);
+	cursor: pointer;
+	transition: color 0.15s, background-color 0.15s;
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='14' x='8' y='8' rx='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E");
+}
+.doc .code {
+	background: var(--code-bg);
+	border-radius: var(--radius);
+}
+.doc .copy {
+	top: 0.55rem;
+	right: 0.55rem;
+}
+.copy::before {
+	content: '';
+	width: 1rem;
+	height: 1rem;
+	background: currentColor;
+	mask: var(--icon) center / contain no-repeat;
+}
+.copy:hover {
+	background: var(--border);
+	color: var(--foreground);
+}
+.copy:active {
+	background: var(--input);
+}
+.copy:focus-visible {
+	outline: 2px solid var(--ring);
+}
+.copy[data-state='done'] {
+	color: var(--foreground);
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+.copy[data-state='failed'] {
+	color: var(--destructive);
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
 }
 .doc .shiki span {
 	color: var(--shiki-light);

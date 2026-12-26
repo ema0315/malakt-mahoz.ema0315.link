@@ -28,7 +28,10 @@
 			{#each data.readme.install as i (i.os)}
 				<div>
 					<div class="text-muted-foreground">{i.os}</div>
-					<code class="mt-1 block rounded-md bg-[var(--code-bg)] px-3 py-2 text-[13px] break-words" translate="no">{i.command}</code>
+					<div class="code mt-1">
+						<code class="block rounded-md bg-[var(--code-bg)] py-2.5 pr-12 pl-3 text-[13px] break-words" translate="no">{i.command}</code>
+						<button type="button" class="copy" aria-label="Copy" title="Copy"></button>
+					</div>
 				</div>
 			{/each}
 			<a href="/docs/install#download" class="self-start underline decoration-brand sm:hidden decoration-1 underline-offset-4 hover:text-brand-ink"
