@@ -54,8 +54,7 @@ export const TABS: Tab[] = [
 					{ slug: 'schedule' },
 					{ slug: 'notices' },
 					{ slug: 'tickets' },
-					{ slug: 'pomodoro' },
-					{ slug: 'timer' }
+					{ slug: 'pomodoro' }
 				]
 			},
 			{

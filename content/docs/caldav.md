@@ -1,31 +1,26 @@
 # CalDAV Sync
 
-Runs only after you add an account in “Settings” › “Integrations and sync” › “Integration” and link a server calendar to a workspace. Nothing connects by default. [Reminders](reminders.md), [imports](import.md) and sync with [Notion](notion.md), [Redmine](redmine.md), [Backlog](backlog.md), [ClickUp](clickup.md) and [Slack lists](slack.md) start from the same “Add integration”.
+Connect servers in “Settings” › “Integrations and sync”.
 
 Any server with CalDAV VTODO tasks works, including Nextcloud, Radicale, Baïkal, Synology Calendar and Fastmail. Google Tasks, Microsoft To Do and the new iCloud reminders expose no CalDAV tasks, so they are not offered.
 
 ## Connect
 
-Press “Add integration” and pick a provider. Fastmail has a fixed server, so enter only your email and an app password made in Fastmail. Nextcloud and other CalDAV accounts also take a server. `https://` is optional. The server top like `ij8nrifm.example` or the CalDAV path like `https://ij8nrifm.example/remote.php/dav/` both work. Calendars are found from `/.well-known/caldav`.
+Enter a server top like `ij8nrifm.example` or a CalDAV path like `https://ij8nrifm.example/remote.php/dav/`. Calendars are found through `/.well-known/caldav`. Fastmail needs only the email address and an app password. Services with two-step verification need an app password.
 
 ![](images/caldav-add-2x.webp)
 
-Enter the user name and password, then press “Next” or Enter. “Description” is the name in the list, `user@server` when empty. Services with two-step sign-in need an app password. The password goes to the OS keychain: Keychain on macOS, Credential Manager on Windows, Secret Service on Linux. It never goes to the database or exports. “Cancel” or Esc adds nothing, even mid-check.
+The password stays in the OS keychain: Keychain on macOS, Credential Manager on Windows, Secret Service on Linux.
 
 ![](images/caldav-form-2x.webp)
 
-Calendars that hold tasks appear, all checked. Uncheck the ones to skip and press “Add”. Each checked calendar becomes a subworkspace named after it under a workspace named after the account.
-
-The checkboxes in “Integrations and sync” link and unlink later.
-
 | Topic | Behavior |
 | --- | --- |
-| Checking | Links to an unlinked subworkspace of the same name under the account workspace, made if missing. Rechecking returns to the earlier workspace. |
-| Menu | The menu right of a linked calendar picks another workspace. “New workspace” makes one under the account workspace. “Don't connect” stops syncing. |
+| Reconnecting | Checking a calendar again returns it to its previous workspace. |
 | One to one | One workspace per calendar and one calendar per workspace. |
 | Read only | Calendars with a lock icon bring tasks in. Local changes are not sent and revert to the server. |
 
-Linking syncs at once. After that, local changes are sent after a short wait and the server is checked every minute. ↻ “Sync now” also reloads the calendar list.
+App changes are sent after a short wait. The server is checked every minute.
 
 ## Fields
 
@@ -59,9 +54,9 @@ Some services append a link to their own task page at the end of the description
 
 Editing the text keeps them. Removing one from the task URLs removes it from the server too. The server URL field gets the first task URL that did not come from the description. Others stay in the app.
 
-## Synced Workspaces and Tasks
+## Synced Tasks
 
-Linked workspaces show ↻ after their name in the side menu, with the service, account and calendar on hover. Linked tasks show the same under the status in the detail. Notion, Redmine, Backlog, ClickUp and Slack lists work the same. Synced tasks skip AI task setup. [AI skills](ai.md) apply only when you name the task or workspace.
+Synced tasks are not tidied up by the AI. [AI skills](ai.md) apply only when they name the task or workspace.
 
 ## Conflicts
 
@@ -79,11 +74,11 @@ Assignees are compared one by one. People you added or removed stay so. People a
 
 ## Offline
 
-Tasks work as usual while the server is unreachable. Waiting changes are sent on reconnect. Failures show an error at the top and ☁ on the account row, with the reason on hover.
+Tasks work as usual without a connection. Waiting changes are sent after reconnecting.
 
 ## Removing
 
-Unchecking a calendar or picking “Don't connect” stops syncing and keeps tasks and workspaces on both sides. The account trash button with “Yes” removes the account and its keychain password and keeps tasks on both sides. Deleting a linked workspace removes only the link.
+Disconnecting keeps the tasks and workspaces on both sides. Deleting an account also deletes its password from the keychain. Deleting a connected workspace only removes the connection.
 
 ## Export
 

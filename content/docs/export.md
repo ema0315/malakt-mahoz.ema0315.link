@@ -15,6 +15,7 @@ data/task_defaults.json     defaults for new tasks per workspace
 data/attachments.json       attachment names and sizes
 data/repeats.json           repeats and AI instructions of tasks
 data/schedules.json         scheduled task templates and next run
+data/catch_rules.json       rules of external notifications
 data/schedule_files.json    attachment names of templates, content in files/
 data/routines.json          bot routines: bot, time, instruction and next run
 data/work_logs.json         work measured by the pomodoro
@@ -29,5 +30,4 @@ files/<SHA-256>             attachment content, one copy per content
 | Text | UTF-8 JSON without BOM, strings in NFC, line ends LF. |
 | Reading | BOM, CRLF and NFD are accepted and normalized. NFD is the split form from macOS file names. |
 | Import | One transaction. A failure changes nothing. Attachments are imported only when hash and size match. |
-| Old exports | Exports from before attachments and defaults existed still import. |
-| Not exported | Notices, done tickets, the AI queue of repeats, [CalDAV](caldav.md) accounts and sync records stay on the device. |
+| Not exported | Notifications, completion tickets, waiting AI instructions of repeats, waiting external notifications, [CalDAV](caldav.md) accounts and sync records |

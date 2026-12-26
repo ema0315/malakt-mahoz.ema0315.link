@@ -1,6 +1,6 @@
 # Redmine Sync
 
-In “Settings” › “Integrations and sync”, press “Add integration”, pick “Redmine” and set “Method” to “Sync” to sync Redmine projects with workspaces both ways. “Import from file” is a one-time [import](import.md).
+Syncs Redmine projects with workspaces both ways. Connect in “Settings” › “Integrations and sync” › “Add integration”. For a one-time copy, use [import](import.md).
 
 ![](images/redmine-form-2x.webp)
 
@@ -8,12 +8,13 @@ In “Settings” › “Integrations and sync”, press “Add integration”, 
 
 | Step | Action |
 | --- | --- |
-| 1 | A Redmine admin turns on the REST web service in “管理” › “設定” › “API”. |
-| 2 | In “個人設定”, show and copy the API access key. |
-| 3 | Enter the Redmine URL in “Server” and the key in “API key”, then press “Next” or Enter. The URL looks like `redmine.ij8nrifm.example` or `https://ij8nrifm.example/redmine`. The key goes to the OS keychain, never to the database or exports. |
-| 4 | Visible projects appear, subprojects as parent » child. Check the ones to sync and press “Add”. Each becomes a subworkspace named after the project under the account workspace. Closed projects are read only. |
+| 1 | A Redmine admin turns on the REST web service in “Administration” › “Settings” › “API”. |
+| 2 | Show and copy the API access key in “My account”. |
+| 3 | Enter a URL like `redmine.ij8nrifm.example` or `https://ij8nrifm.example/redmine` in “Server” and the key in “API key”. It is stored in the OS keychain. |
 
-As with CalDAV, local changes are sent after a short wait and Redmine is checked every minute. Reconnecting, pausing and removing work like [CalDAV accounts](caldav.md).
+Closed projects are read only.
+
+App changes are sent after a short wait. Redmine is checked every minute. Disconnecting works like [CalDAV](caldav.md).
 
 ## Fields
 

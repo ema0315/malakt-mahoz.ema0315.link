@@ -1,19 +1,19 @@
 # Reminders
 
-Off until you turn it on. No server is involved.
+Sends tasks to the OS without a server.
 
 | OS | Setup |
 | --- | --- |
-| macOS | In “Settings” › “Integrations and sync”, press “Add integration” and pick “Reminders”. To stop, press the trash button on its row and confirm with “Yes”. |
+| macOS | Add “Reminders” in “Settings” › “Integrations and sync” › “Add integration”. |
 | Windows | Turn on “Scheduled due date notifications” in “Settings” › “Notifications”. |
 
 ## macOS
 
-Open tasks go to the Reminders app with one list per workspace. A nested workspace list is named parent / child. Tasks outside any workspace go to the “Malakt Mahoz” list. Due date, priority and description come along, and alerts follow the time chosen in [“Notifications”](notices.md). macOS asks for access on first use.
+Open tasks go to the Reminders app with one list per workspace. A nested workspace list is named parent / child. Tasks outside any workspace go to the “Malakt Mahoz” list. Alerts follow the times chosen in [“Notifications”](notices.md). macOS asks for access on first use.
 
 ## Windows
 
-Windows has no built-in reminders app, so the app schedules Windows notifications at the time chosen in “Notifications”. They appear even while the app is closed. The notification title is the workspace name.
+The app schedules Windows notifications at the times chosen in “Notifications”. They appear even while the app is closed.
 
 ## Sync Rules
 
