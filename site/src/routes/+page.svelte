@@ -19,7 +19,7 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-	<section class="grid gap-x-12 gap-y-8 pt-10 pb-10 lg:grid-cols-[1fr_auto] lg:items-end lg:pt-14">
+	<section class="grid gap-x-12 gap-y-8 pt-10 pb-10 xl:grid-cols-[1fr_auto] xl:items-end lg:pt-14">
 		<div>
 			<h1 class="text-[2.6rem] leading-none font-bold sm:text-6xl" translate="no">{APP_NAME}</h1>
 			<p class="mt-4 text-lg text-muted-foreground">{data.readme.tagline}</p>
