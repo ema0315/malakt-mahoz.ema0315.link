@@ -2,8 +2,6 @@
 
 ![](images/export-button-2x.webp)
 
-The zip has the same content on every OS.
-
 ```
 manifest.json               format name, version and counts
 data/workspaces.json
@@ -26,8 +24,8 @@ files/<SHA-256>             attachment content, one copy per content
 
 | Rule | Detail |
 | --- | --- |
-| File names | ASCII only. Titles and names never become file names, which avoids encoding, reserved name and separator issues. |
+| File names | ASCII |
 | Text | UTF-8 JSON without BOM, strings in NFC, line ends LF. |
 | Reading | BOM, CRLF and NFD are accepted and normalized. NFD is the split form from macOS file names. |
-| Import | One transaction. A failure changes nothing. Attachments are imported only when hash and size match. |
+| Import | One transaction. A failure keeps the data from before the import. Attachments are imported only when hash and size match. |
 | Not exported | Notifications, completion tickets, waiting AI instructions of repeats, waiting external notifications, [CalDAV](caldav.md) accounts and sync records |

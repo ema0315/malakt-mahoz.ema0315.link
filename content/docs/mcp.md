@@ -19,7 +19,7 @@ claude mcp add --scope user malakt-mahoz -- /path/to/malakt-mahoz mcp
 
 ### Windows App from WSL
 
-Agents in WSL register the Windows executable directly. The server runs on the Windows side with the same data as the Windows app. Opening the SQLite file under `/mnt/c/...` from WSL is not supported.
+Agents in WSL register the Windows executable directly. The server runs on the Windows side with the same data as the Windows app.
 
 ```sh
 claude mcp add --scope user malakt-mahoz -- "/mnt/c/<folder of malakt-mahoz.exe>/malakt-mahoz.exe" mcp
@@ -31,11 +31,11 @@ Opening a [terminal](terminal.md) in the app registers Claude Code and Cursor in
 
 ### Server Lifetime
 
-The server runs only while the app runs. After restarting the app, reconnect from the agent: `/mcp` in Claude Code, the MCP list of the settings in Cursor. Commands like `malakt-mahoz tasks` work without the app.
+The server runs while the app runs. After restarting the app, reconnect from the agent: `/mcp` in Claude Code, the MCP list of the settings in Cursor. Commands like `malakt-mahoz tasks` also work while the app is closed.
 
 ### Windows Command Output
 
-PowerShell and Command Prompt show the output after the next prompt, because they do not wait for the app to end. Redirect to save it: `malakt-mahoz.exe mcp config > mcp.json`.
+PowerShell and Command Prompt show the output after the next prompt. Redirect to save it: `malakt-mahoz.exe mcp config > mcp.json`.
 
 ### Variables from App Shells
 
@@ -74,15 +74,15 @@ Tools are defined in TypeSpec under `api/*.tsp`. `malakt-mahoz api` prints them 
 | `get_done_notices`, `set_done_notices` | Notices for done reports by others |
 | `set_repeat` | Set, change or clear a [repeat](repeat.md) with its `ai_instruction`. `repeat` of `get_task` has the current one. |
 | `list_schedules`, `create_schedule`, `update_schedule`, `delete_schedule` | [Scheduled tasks](schedule.md) per workspace and unassigned. Templates hold every task field and an `ai_instruction`. |
-| `list_routines`, `create_routine`, `update_routine`, `run_routine`, `delete_routine` | Bot [routines](routine.md). A bot runs an instruction at set times and notifies. No tasks are made. |
+| `list_routines`, `create_routine`, `update_routine`, `run_routine`, `delete_routine` | Bot [routines](routine.md). A bot runs an instruction at set times and notifies. |
 | `add_schedule_attachment`, `delete_schedule_attachment` | Template attachments, copied to each new task |
 | `get_time_stats`, `set_time_basis` | Elapsed time stats and the time basis. See [estimates](timing.md). |
 | `get_task_preferences`, `set_task_preferences` | Defaults of the task and workspace settings pages |
 | `import_tasks` | [Import](import.md) from Notion, Redmine, Backlog, ClickUp and Slack, without duplicates |
 | `get_pomodoro`, `pomodoro`, `list_work_logs` | [Pomodoro](pomodoro.md) state, control and work logs |
 | `get_timer`, `timer` | [Timer](pomodoro.md) state and control |
-| `get_autostart`, `set_autostart` | [Startup](startup.md). Changes the OS entry, so `undo` does not revert it. |
-| `get_on_top`, `set_on_top` | Always on top, as in `{"on": true, "window": "pomodoro"}`. Windows: `task`, `pomodoro`, `timer`, `chat`, `shell`. Applied within 2 seconds. Not undone by `undo`. |
+| `get_autostart`, `set_autostart` | [Startup](startup.md) |
+| `get_on_top`, `set_on_top` | Always on top, as in `{"on": true, "window": "pomodoro"}`. Windows: `task`, `pomodoro`, `timer`, `chat`, `shell`. Applied within 2 seconds. |
 | `undo`, `redo` | Undo or redo one change from this server |
 
 | Topic | Behavior |
@@ -108,8 +108,8 @@ A key per agent limits what it can do. Issue keys in “Settings” › “Secur
 | Secret | Shown once. The database keeps a hash and the last 4 characters. |
 | Changes | Checked on every call, so revoked or changed keys apply to running servers at once. |
 | Locked access | Allowing it asks for the passkey when the lock is on. |
-| “Rotate” | Replaces only the secret. The old one stops at once. Cannot be undone. |
-| “Revoke” | Cannot be undone. |
+| “Rotate” | Replaces only the secret. The old one stops at once. |
+| “Revoke” | Disables the key. **This action cannot be undone.** |
 
 ### Period and Hours
 
@@ -133,14 +133,14 @@ For `mcpServers` configs like Cursor, put `MALAKT_MAHOZ_KEY` in `env`. `malakt-m
 
 ## Keyless Connections
 
-Connections without a key follow the rules in “Settings” › “Security” › “MCP connections” › “Keyless access”. Without any rule, they can do nothing.
+Connections without a key follow the rules in “Settings” › “Security” › “MCP connections” › “Keyless access”. At least one rule is required.
 
 ![](images/mcp-keyless-2x.webp)
 
 | Topic | Behavior |
 | --- | --- |
 | Default | One rule: read and edit at all times |
-| New rule | Read and edit at all times, blocked while locked |
+| New rule | Read and edit while unlocked |
 | Several rules | Any matching rule allows access. Editing works if one of them allows it. |
 
 [Registrations made by the app terminal](#from-the-app-terminal) are keyless. After removing the rules, register them again with a key.
@@ -157,11 +157,11 @@ http://127.0.0.1:39217/mcp
 
 | Topic | Behavior |
 | --- | --- |
-| Access | Only `127.0.0.1`. Requests with another `Origin` or `Host` are refused. |
+| Access | `127.0.0.1` |
 | Auto port | Reuses the last port, starting at 39217. If it is taken, the next free port is used and remembered. Register again when the port changes. |
 | Fixed port | Opens only on the chosen port. If it is taken, HTTP stays stopped. |
 | Key | `Authorization: Bearer <key>` |
-| Protocol | `Mcp-Session-Id` is returned on `initialize`. No server notices, so `GET` returns 405. |
+| Protocol | `Mcp-Session-Id` is returned on `initialize`. |
 
 ```sh
 claude mcp add --scope user --transport http malakt-mahoz http://127.0.0.1:39217/mcp --header "Authorization: Bearer <key>"
@@ -169,7 +169,7 @@ claude mcp add --scope user --transport http malakt-mahoz http://127.0.0.1:39217
 
 ## Lock
 
-With the lock on, access works only while the app is unlocked, except for keys allowed while locked. Unlocking resumes access without restarting servers.
+With the lock on, access works only while the app is unlocked, except for keys allowed while locked.
 
 After a crash of the app, access stops within 150 seconds. While the app is closed, only commands with a key allowed while locked work.
 
@@ -185,5 +185,3 @@ malakt-mahoz task <ID>
 malakt-mahoz call create_task '{"title":"r9tn4hce","due":"2026-12-01"}'
 malakt-mahoz call add_comment '{"task_id":"<ID>","body":"k3vb8wza"}'
 ```
-
-Each command ends after one call, so `undo` does not apply.

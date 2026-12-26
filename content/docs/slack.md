@@ -15,13 +15,13 @@ The token needs `lists:read`, `lists:write` and `users:read`, plus `users:read.e
 | 1 | Open the list in Slack and copy its `https://….slack.com/lists/…` URL with “Copy link”. |
 | 2 | Enter the URL in “List”. Separate several URLs with spaces. |
 
-Slack has no API that returns all lists, so later lists are also added by URL.
+Add later lists by URL too.
 
 App changes are sent after a short wait. Slack is checked every minute. Disconnecting works like [CalDAV](caldav.md).
 
 ## Fields
 
-One item is one task. Columns are matched by type and by words in the name, ignoring case.
+One item is one task. Columns are matched by type and by words in the name.
 
 | Kind | Words |
 | --- | --- |
@@ -50,5 +50,5 @@ One item is one task. Columns are matched by type and by words in the name, igno
 | Assignees | Slack users only. Others stay in the app only. |
 | Labels | Missing options stay as app labels. Add options in Slack. |
 | Not synced | Fields without a column, progress, estimate and parent |
-| Deleting | A task deleted in the app leaves the item and is not imported again. A task moved out of the synced workspace deletes the item. Items deleted in Slack disappear from the app. |
+| Deleting | A task deleted in the app leaves the item. Items deleted in Slack disappear from the app. A task moved out of the synced workspace deletes the item. **This action cannot be undone.** |
 | Conflicts | Slack wins and you are notified. The app value stays in the history. |
