@@ -84,6 +84,12 @@ Task management tools for the AI generation
 
 ## Install
 
+| OS | Version |
+| --- | --- |
+| macOS | 27.3.1 or later |
+| Windows | Windows 11 26H2 or later |
+| Linux | Ubuntu 26.04 LTS or later |
+
 On macOS and Linux, run this in a terminal.
 
 ```sh

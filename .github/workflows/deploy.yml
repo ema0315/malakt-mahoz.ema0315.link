@@ -53,42 +53,52 @@ jobs:
           site=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/$GITHUB_SHA" --jq '.tree[] | select(.path | IN("content", "site", "_headers", "mise.toml", "worker.ts", "wrangler.json")) | [.path, .sha] | @tsv' | sha256sum | cut -c1-16)
           echo "key=deployed-$site-$releases" >> "$GITHUB_OUTPUT"
 
-      - name: Look up last deploy
-        id: last
-        if: ${{ !inputs.force }}
+      - name: Read last deploy
         uses: actions/cache/restore@v4
         with:
           path: .deployed
-          key: ${{ steps.state.outputs.key }}
-          lookup-only: true
+          key: last-deploy-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: last-deploy-
 
-      - name: Nothing changed
-        if: steps.last.outputs.cache-hit == 'true'
-        run: echo "Already deployed ${{ steps.state.outputs.key }}"
+      - name: Compare with last deploy
+        id: last
+        shell: bash
+        env:
+          KEY: ${{ steps.state.outputs.key }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          last=$(cat .deployed/key 2>/dev/null || true)
+          if [ "$FORCE" != true ] && [ "$last" = "$KEY" ]; then
+            echo "Already deployed $KEY"
+            echo "same=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "same=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/checkout@v4
-        if: steps.last.outputs.cache-hit != 'true'
+        if: steps.last.outputs.same != 'true'
         with:
           fetch-depth: 0
 
       - uses: jdx/mise-action@v2
-        if: steps.last.outputs.cache-hit != 'true'
+        if: steps.last.outputs.same != 'true'
         with:
           install_args: node
 
       - name: Build site
-        if: steps.last.outputs.cache-hit != 'true'
+        if: steps.last.outputs.same != 'true'
         run: mise run site-build
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SITE_URL: https://${{ env.SITE_DOMAIN }}
 
       - name: Add response headers
-        if: steps.last.outputs.cache-hit != 'true'
+        if: steps.last.outputs.same != 'true'
         run: cp _headers site/build/_headers
 
       - name: Deploy to Cloudflare
-        if: steps.last.outputs.cache-hit != 'true'
+        id: deploy
+        if: steps.last.outputs.same != 'true'
         shell: bash
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ID }}
@@ -99,7 +109,7 @@ jobs:
             --message "${GITHUB_REPOSITORY}@${GITHUB_SHA}"
 
       - name: Check the deployed page
-        if: steps.last.outputs.cache-hit != 'true'
+        if: steps.last.outputs.same != 'true'
         shell: bash
         run: |
           for i in $(seq 1 30); do
@@ -114,7 +124,7 @@ jobs:
           exit 1
 
       - name: Check the install scripts
-        if: steps.last.outputs.cache-hit != 'true'
+        if: steps.last.outputs.same != 'true'
         shell: bash
         run: |
           for script in install.sh install.ps1; do
@@ -133,11 +143,14 @@ jobs:
           done
 
       - name: Remember this deploy
-        if: steps.last.outputs.cache-hit != 'true'
-        run: mkdir -p .deployed && echo "${{ steps.state.outputs.key }}" > .deployed/key
+        if: ${{ always() && contains(fromJSON('["success", "failure", "cancelled"]'), steps.deploy.outcome) }}
+        shell: bash
+        env:
+          KEY: ${{ job.status == 'success' && steps.state.outputs.key || 'unfinished' }}
+        run: mkdir -p .deployed && echo "$KEY" > .deployed/key
 
       - uses: actions/cache/save@v4
-        if: steps.last.outputs.cache-hit != 'true'
+        if: ${{ always() && contains(fromJSON('["success", "failure", "cancelled"]'), steps.deploy.outcome) }}
         with:
           path: .deployed
-          key: ${{ steps.state.outputs.key }}
+          key: last-deploy-${{ github.run_id }}-${{ github.run_attempt }}

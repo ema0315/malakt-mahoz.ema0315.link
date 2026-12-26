@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { TABS, type Kind, type NavPage, type NavTab, type TabId } from '#lib/nav.js';
 import { LANGS, MESSAGES, localize, type Lang } from '#lib/i18n.js';
 import { ROOT, darkImage, headingIds, imageInfo, parse, proseProblems, render, resolveHref, type Heading, type LinkTable, type Section } from './markdown';
+import { getReleases, versionAt, type Release } from './releases';
 
 export interface Page extends NavPage {
 	kind: Kind;
@@ -14,6 +15,7 @@ export interface Page extends NavPage {
 	headings: Heading[];
 	sections: Section[];
 	updated: string | null;
+	version: string | null;
 	markdown: string;
 }
 
@@ -46,7 +48,7 @@ function read(rel: string): string {
 }
 
 let shallowChecked = false;
-function lastUpdated(rel: string): string | null {
+function written(rel: string, releases: Release[]): Pick<Page, 'updated' | 'version'> {
 	if (!shallowChecked) {
 		const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT, encoding: 'utf8' }).trim();
 		if (shallow === 'true') {
@@ -54,8 +56,8 @@ function lastUpdated(rel: string): string | null {
 		}
 		shallowChecked = true;
 	}
-	const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', rel], { cwd: ROOT, encoding: 'utf8' }).trim();
-	return out || null;
+	const out = execFileSync('git', ['log', '-1', '--first-parent', '--format=%cI', '--', rel], { cwd: ROOT, encoding: 'utf8' }).trim();
+	return out ? { updated: out.slice(0, 10), version: versionAt(out, releases) } : { updated: null, version: null };
 }
 
 export function readmeSection(md: string, name: string): string | null {
@@ -210,6 +212,7 @@ async function build(lang: Lang): Promise<Site> {
 	}
 
 	const url = siteUrl();
+	const releases = await getReleases();
 	const pages: Page[] = [];
 	for (const e of entries) {
 		const pageUrl = `${e.base}/${e.slug}`;
@@ -222,7 +225,7 @@ async function build(lang: Lang): Promise<Site> {
 				tab: e.tab, group: e.group, slug: e.slug, url: pageUrl, kind: e.kind, source,
 				title: r.title, label: e.label ?? r.title, description: r.description,
 				html: r.html, headings: r.headings, sections: r.sections,
-				updated: lastUpdated(source), markdown: rewriteMarkdown(md, source, table, url)
+				...written(source, releases), markdown: rewriteMarkdown(md, source, table, url)
 			});
 		} else {
 			const section = readmeSection(readmeMd, t.sectionBuild);
@@ -247,7 +250,7 @@ async function build(lang: Lang): Promise<Site> {
 				intro: l.html,
 				html: r.html,
 				headings: [...l.headings, { depth: 2, id: 'download', text: t.download }, ...r.headings],
-				sections: [...l.sections, ...r.sections.filter((s) => s.id)], updated: lastUpdated(readmeSource),
+				sections: [...l.sections, ...r.sections.filter((s) => s.id)], ...written(readmeSource, releases),
 				markdown: rewriteMarkdown(md, readmeSource, table, url)
 			});
 		}

@@ -28,7 +28,7 @@ The app plays no music itself. It controls whatever media is playing through the
 | --- | --- |
 | Pausing work | With play on work, pausing or stopping work pauses the music too. |
 | Covers | On Linux, only local `file://` images are shown. Nothing is fetched from the network. |
-| macOS 15.4 | Apps outside Apple cannot read the playing song, so none shows. |
+| macOS | Apps outside Apple cannot read the playing song, so none shows. |
 
 ## Timer Input
 
