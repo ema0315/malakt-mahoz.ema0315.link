@@ -84,10 +84,22 @@ test('parseReadme reads the tagline, the screenshots and the features', () => {
 		'',
 		'## Features',
 		'',
+		'### w5hd',
+		'',
 		'| Feature | Summary |',
 		'| --- | --- |',
 		'| [t4wz](docs/q7xk2mvp.md) | 正当に選挙された |',
 		'| v6qr | `g7ls` と **国会** と [代表者](https://q7xk2mvp.example/) |',
+		'',
+		'## Install',
+		'',
+		'```sh',
+		'q7xk | sh',
+		'```',
+		'',
+		'```powershell',
+		'r9tn | iex',
+		'```',
 		'',
 		'## k3vb',
 		'',
@@ -107,8 +119,12 @@ test('parseReadme reads the tagline, the screenshots and the features', () => {
 		{ alt: 'm2pd', light: `/images/${single}`, dark: null, ...size(single) }
 	]);
 	assert.deepEqual(readme.features, [
-		{ name: 't4wz', text: '正当に選挙された', url: '/docs/q7xk2mvp' },
-		{ name: 'v6qr', text: 'g7ls と 国会 と 代表者', url: null }
+		{ group: 'w5hd', name: 't4wz', text: '正当に選挙された', url: '/docs/q7xk2mvp' },
+		{ group: 'w5hd', name: 'v6qr', text: 'g7ls と 国会 と 代表者', url: null }
+	]);
+	assert.deepEqual(readme.install, [
+		{ os: 'macOS, Linux', command: 'q7xk | sh' },
+		{ os: 'Windows', command: 'r9tn | iex' }
 	]);
 });
 

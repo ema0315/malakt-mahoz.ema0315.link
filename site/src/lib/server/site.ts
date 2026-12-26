@@ -25,7 +25,8 @@ export interface Site {
 export interface Readme {
 	tagline: string;
 	shots: { alt: string; light: string; dark: string | null; width: number; height: number }[];
-	features: { name: string; text: string; url: string | null }[];
+	features: { group: string; name: string; text: string; url: string | null }[];
+	install: { os: string; command: string }[];
 }
 
 export class SiteError extends Error {
@@ -94,8 +95,19 @@ export function parseReadme(md: string, table: LinkTable, problems: string[]): R
 	const features: Readme['features'] = [];
 	const section = readmeSection(md, 'Features');
 	if (!section) problems.push('README.md: 「## Features」の節がありません');
-	const rows = (section ?? '').split('\n').filter((l) => l.startsWith('|'));
-	for (const line of rows.slice(2)) {
+	let group = '';
+	let inBody = false;
+	for (const line of (section ?? '').split('\n')) {
+		if (line.startsWith('### ')) group = line.slice(4).trim();
+		if (!line.startsWith('|')) {
+			inBody = false;
+			continue;
+		}
+		if (/^\|\s*-{3}/.test(line)) {
+			inBody = true;
+			continue;
+		}
+		if (!inBody) continue;
 		const [nameCell, textCell] = line.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
 		if (!nameCell || !textCell) continue;
 		let url: string | null = null;
@@ -110,10 +122,18 @@ export function parseReadme(md: string, table: LinkTable, problems: string[]): R
 			.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
 			.replace(/`([^`]*)`/g, '$1')
 			.replace(/\*\*([^*]*)\*\*/g, '$1');
-		features.push({ name, text, url });
+		features.push({ group, name, text, url });
 	}
 	if (section && features.length === 0) problems.push('README.md: 「## Features」の一覧を読めませんでした');
-	return { tagline, shots, features };
+
+	const install: Readme['install'] = [];
+	const installSection = readmeSection(md, 'Install') ?? '';
+	for (const [lang, os] of [['sh', 'macOS, Linux'], ['powershell', 'Windows']]) {
+		const command = installSection.match(new RegExp('```' + lang + '\\n([^\\n]+)\\n```'))?.[1];
+		if (command) install.push({ os, command });
+		else problems.push(`README.md: 「## Install」に ${lang} のコマンドがありません`);
+	}
+	return { tagline, shots, features, install };
 }
 
 function signature(): string {

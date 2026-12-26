@@ -19,6 +19,8 @@ Task management tools for the AI generation
 
 ## Features
 
+### Tasks
+
 | Feature | Summary |
 | --- | --- |
 | Workspaces | Nested. Tasks can also live outside any workspace. |
@@ -28,37 +30,57 @@ Task management tools for the AI generation
 | Comments | Markdown, pins, mentions, done reports, review comments, comment and done, cancel and comment, reopen and comment, attachments. |
 | Attachments | 10 MiB per file, 500 per task. |
 | Task defaults | Assignees, due, priority, labels and a description template per workspace. |
-| List | Search into comments and attachments, filters, sorting, bulk edits. |
-| Home | Tasks due within 30 days and overdue. |
 | [Repeats](docs/repeat.md) | Daily to yearly cycles with an AI instruction per copy. |
 | [Scheduled tasks](docs/schedule.md) | A new task from a template at set times. |
-| [Routines](docs/routine.md) | A bot runs an instruction at set times. |
-| [Notices](docs/notices.md) | Due notices, done reports, timer and pomodoro ends. |
+| [Done tickets](docs/tickets.md) | Mark tasks done from the command line. |
+
+### Screen
+
+| Feature | Summary |
+| --- | --- |
+| List | Search into comments and attachments, filters, sorting, bulk edits. |
+| Home | Tasks due within 30 days and overdue. |
 | Panes | Split the screen and save layouts as presets. |
-| Customize | 13 themes, layout, density, backdrop, fonts and colors. |
 | Windows | `Ctrl/⌘ + N`. Any window can stay on top. |
+| Customize | 13 themes, layout, density, backdrop, fonts and colors. |
+| [Notices](docs/notices.md) | Due notices, done reports, timer and pomodoro ends. |
 | [Pomodoro](docs/pomodoro.md) | Work and break timer that logs work on tasks and controls OS media. |
 | [Timer](docs/timer.md) | Countdown and stopwatch. |
-| [Profiles](docs/profiles.md) | Fully separate data side by side, like Chrome profiles. |
-| [Lock](docs/lock.md) | OS passkey lock with idle lock. |
-| Export and import | All data in one zip. |
-| [Import](docs/import.md) | Notion, Redmine, Backlog, ClickUp and Slack. |
-| [Reminders](docs/reminders.md) | Off by default. macOS Reminders and Windows notices. |
-| [Startup](docs/startup.md) | Off by default. Launch at login. |
+
+### AI
+
+| Feature | Summary |
+| --- | --- |
+| [Bots](docs/ai.md) | `Ctrl/⌘ + J`. |
+| [Routines](docs/routine.md) | A bot runs an instruction at set times. |
+| [Artifacts](docs/artifacts.md) | Single HTML or Markdown pages made by bots. |
+| [Terminal](docs/terminal.md) | WSL or zsh in the app for agent CLIs. |
+| [Terminal edition](docs/tui.md) | Tasks, bots and shells inside any terminal. |
+| [MCP server](docs/mcp.md) | Agents read and write tasks with per agent keys. |
+| [Plugins](docs/plugins.md) | WASM plugins with approved rights. |
+
+### Sync
+
+| Feature | Summary |
+| --- | --- |
 | [CalDAV](docs/caldav.md) | Off by default. Two-way task sync. |
 | [Notion](docs/notion.md) | Off by default. Two-way database sync. |
 | [Redmine](docs/redmine.md) | Off by default. Two-way issue sync. |
 | [Backlog](docs/backlog.md) | Off by default. Two-way issue sync. |
 | [ClickUp](docs/clickup.md) | Off by default. Two-way list sync. |
 | [Slack lists](docs/slack.md) | Off by default. Two-way list sync via the Slack CLI. |
+| [Reminders](docs/reminders.md) | Off by default. macOS Reminders and Windows notices. |
+
+### Data
+
+| Feature | Summary |
+| --- | --- |
+| [Profiles](docs/profiles.md) | Fully separate data side by side, like Chrome profiles. |
+| [Lock](docs/lock.md) | OS passkey lock with idle lock. |
+| Export and import | All data in one zip. |
+| [Import](docs/import.md) | Notion, Redmine, Backlog, ClickUp and Slack. |
 | [Auto update](docs/update.md) | New GitHub releases replace the app. |
-| [Done tickets](docs/tickets.md) | Mark tasks done from the command line. |
-| [Bots](docs/ai.md) | `Ctrl/⌘ + J`. |
-| [Artifacts](docs/artifacts.md) | Single HTML or Markdown pages made by bots. |
-| [Terminal](docs/terminal.md) | WSL or zsh in the app for agent CLIs. |
-| [Terminal edition](docs/tui.md) | Tasks, bots and shells inside any terminal. |
-| [MCP server](docs/mcp.md) | Agents read and write tasks with per agent keys. |
-| [Plugins](docs/plugins.md) | WASM plugins with approved rights. |
+| [Startup](docs/startup.md) | Off by default. Launch at login. |
 
 ## Install
 

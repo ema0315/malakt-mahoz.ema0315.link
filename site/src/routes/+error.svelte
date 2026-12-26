@@ -8,7 +8,6 @@
 </svelte:head>
 
 <div class="mx-auto flex max-w-xl flex-col items-start gap-4 px-4 py-24">
-	<div class="text-sm text-brand-ink">{page.status}</div>
 	<h1 class="text-3xl font-bold">{page.status === 404 ? 'Page not found' : 'Could not show the page'}</h1>
 	<p class="text-muted-foreground">{page.url.pathname}: {page.error?.message}</p>
 	<div class="flex gap-2">

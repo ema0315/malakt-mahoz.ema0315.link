@@ -2,7 +2,6 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import CopyIcon from '@lucide/svelte/icons/copy';
 	import CheckIcon from '@lucide/svelte/icons/check';
-	import FileTextIcon from '@lucide/svelte/icons/file-text';
 
 	let { url }: { url: string } = $props();
 	let status = $state<'idle' | 'done' | 'failed'>('idle');
@@ -25,11 +24,8 @@
 </script>
 
 <div class="flex flex-wrap items-center gap-2">
-	<Button variant="outline" size="sm" onclick={copy}>
+	<Button variant="ghost" size="sm" class="-ml-2.5 text-muted-foreground sm:ml-0" onclick={copy}>
 		{#if status === 'done'}<CheckIcon />Copied{:else}<CopyIcon />Copy Markdown{/if}
-	</Button>
-	<Button variant="outline" size="sm" href={`${url}.md`} target="_blank" rel="noopener">
-		<FileTextIcon />View Markdown
 	</Button>
 	{#if status === 'failed'}
 		<span class="text-xs text-destructive" role="alert">Could not copy Markdown: {reason}</span>

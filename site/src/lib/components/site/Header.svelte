@@ -10,7 +10,6 @@
 	import { Kbd } from '#lib/components/ui/kbd/index.js';
 	import MenuIcon from '@lucide/svelte/icons/menu';
 	import SearchIcon from '@lucide/svelte/icons/search';
-	import DownloadIcon from '@lucide/svelte/icons/download';
 	import LanguagesIcon from '@lucide/svelte/icons/languages';
 	import { TRANSLATE_ELEMENT, startTranslator, targetLanguage, translateCookies, translatedTo } from '#lib/translate.js';
 	import Logo from './Logo.svelte';
@@ -51,7 +50,7 @@
 	const current = $derived(tabs.find((t) => here === t.base || here.startsWith(`${t.base}/`)));
 </script>
 
-<header class="sticky top-0 z-40 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+<header class="sticky top-0 z-40 border-b bg-background">
 	<div class="mx-auto flex h-14 max-w-[90rem] items-center gap-2 px-4 sm:px-6 lg:px-8">
 		<Sheet.Root bind:open={menu}>
 			<Sheet.Trigger>
@@ -68,7 +67,7 @@
 						<a
 							href={l.href}
 							onclick={() => (menu = false)}
-							class={cn('rounded-md px-2.5 py-1.5 text-sm hover:bg-accent', l.active && 'bg-accent font-bold')}>{l.label}</a
+							class={cn('rounded-md px-2.5 py-1.5 text-sm hover:bg-accent', l.active && 'bg-accent')}>{l.label}</a
 						>
 					{/each}
 				</div>
@@ -78,7 +77,7 @@
 			</Sheet.Content>
 		</Sheet.Root>
 
-		<a href="/" class="mr-4 flex shrink-0 items-center gap-2 font-bold">
+		<a href="/" class="mr-auto flex shrink-0 md:mr-4 items-center gap-2 font-bold">
 			<Logo />
 			<span translate="no">{APP_NAME}</span>
 		</a>
@@ -90,13 +89,13 @@
 					aria-current={l.active ? 'page' : undefined}
 					class={cn(
 						'rounded-md px-3 py-1.5 text-muted-foreground transition-colors hover:text-foreground',
-						l.active && 'bg-accent text-foreground'
+						l.active && 'text-foreground'
 					)}>{l.label}</a
 				>
 			{/each}
 		</nav>
 
-		<div class="ml-auto flex items-center gap-1">
+		<div class="flex items-center sm:gap-1 md:ml-auto">
 			<Button
 				variant="outline"
 				class="hidden w-56 justify-between text-muted-foreground sm:flex"
@@ -129,7 +128,7 @@
 			<div id={TRANSLATE_ELEMENT} class="hidden"></div>
 			<ThemeToggle />
 			<Button href="/docs/install" class="ml-1 hidden sm:inline-flex">
-				<DownloadIcon />Download
+				Download
 			</Button>
 		</div>
 	</div>
