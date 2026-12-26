@@ -5,18 +5,20 @@
 	let { shots }: { shots: Readme['shots'] } = $props();
 	let index = $state(0);
 	const shot = $derived(shots[index]);
-	const image = 'absolute inset-0 m-auto max-h-full max-w-full cursor-zoom-in rounded-lg';
+	const image = 'absolute inset-0 m-auto max-h-full max-w-full cursor-zoom-in rounded-lg border shadow-low';
 </script>
 
-<div class="flex flex-wrap gap-x-5 gap-y-1 text-sm" role="group" aria-label="Screens">
+<div class="flex flex-wrap gap-1 text-sm" role="group" aria-label="Screens">
 	{#each shots as s, i (s.light)}
 		<button
 			type="button"
 			aria-pressed={i === index}
 			onclick={() => (index = i)}
 			class={cn(
-				'cursor-pointer border-b-2 border-transparent py-1.5 text-muted-foreground transition-colors hover:text-foreground',
-				i === index && 'border-foreground text-foreground'
+				'relative cursor-pointer rounded-md px-3 py-2 transition-colors',
+				i === index
+					? 'bg-accent after:absolute after:inset-x-1.5 after:bottom-0 after:h-[2.5px] after:rounded-full after:bg-primary'
+					: 'text-muted-foreground hover:bg-secondary'
 			)}>{s.alt}</button
 		>
 	{/each}

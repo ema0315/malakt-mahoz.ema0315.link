@@ -7,21 +7,21 @@
 	const here = $derived(page.url.pathname);
 </script>
 
-<nav aria-label={tab.label} class="flex flex-col gap-6 text-sm">
+<nav aria-label={tab.label} class="flex flex-col gap-5 text-sm">
 	<div>
 		<a
 			href={tab.base}
 			onclick={onnavigate}
 			aria-current={here === tab.base ? 'page' : undefined}
 			class={cn(
-				'block rounded-md px-2.5 py-1.5 transition-colors hover:bg-accent',
-				here === tab.base && 'bg-accent'
+				'block rounded-md px-3 py-2 transition-colors',
+				here === tab.base ? 'bg-accent text-accent-foreground' : 'hover:bg-accent/60'
 			)}>Overview</a
 		>
 	</div>
 	{#each tab.groups as g (g.title)}
 		<div class="flex flex-col gap-1">
-			<div class="px-2.5 pb-1 text-xs text-muted-foreground">{g.title}</div>
+			<div class="px-3 pb-1 text-xs text-muted-foreground">{g.title}</div>
 			<ul class="flex flex-col gap-px">
 				{#each g.pages as p (p.url)}
 					{@const active = here === p.url}
@@ -31,8 +31,8 @@
 							onclick={onnavigate}
 							aria-current={active ? 'page' : undefined}
 							class={cn(
-								'block rounded-md px-2.5 py-1.5 leading-snug transition-colors hover:bg-accent',
-								active && 'bg-accent'
+								'block rounded-md px-3 py-2 leading-snug transition-colors',
+								active ? 'bg-accent text-accent-foreground' : 'hover:bg-accent/60'
 							)}>{p.label}</a
 						>
 					</li>
