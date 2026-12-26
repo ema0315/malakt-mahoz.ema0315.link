@@ -5,8 +5,8 @@ set -eu
 lang=$1
 repo=$(cd "$(dirname "$0")/.." && pwd)
 case $lang in
-  ja) dest=$repo/content/ja/docs/images ;;
-  en) dest=$repo/content/docs/images ;;
+  ja) dest=$repo/content/ja/docs/images stats=1724 ;;
+  en) dest=$repo/content/docs/images stats=1744 ;;
   *) echo "ja or en" >&2; exit 1 ;;
 esac
 tmp=$(mktemp -d)
@@ -22,7 +22,7 @@ dbus=$(dbus-daemon --session --fork --print-address=1 --print-pid=1)
 export DBUS_SESSION_BUS_ADDRESS=$(echo "$dbus" | head -1)
 dpid=$(echo "$dbus" | tail -1)
 apid=
-python3 "$repo/shots/serve.py" >"$tmp/serve.log" 2>&1 & spid=$!
+python3 "$repo/shots/serve.py" "$lang" >"$tmp/serve.log" 2>&1 & spid=$!
 trap 'kill $apid $spid $wpid $xpid $dpid 2>/dev/null || true' EXIT
 
 window() { xdotool search --onlyvisible --name . | tail -1; }
@@ -60,7 +60,7 @@ k 1428 556 1 2; snap date-light; esc
 dark; k 1428 556 1 2; snap date-dark; esc; light
 k 1878 88
 theme 731 315; k 105 232 1 2; both list
-theme 505 315; k 101 370; k 1724 101 1 3; snap stats-light; esc; dark; k 1724 101 1 3; snap stats-dark; esc; light
+theme 505 315; k 101 370; k $stats 101 1 3; snap stats-light; esc; dark; k $stats 101 1 3; snap stats-dark; esc; light
 k 101 92; k 1778 28 1 3; k 1454 166 1 2; both panes
 
 restart
