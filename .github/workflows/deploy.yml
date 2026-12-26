@@ -50,11 +50,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           releases=$(gh api "repos/$APP_REPO/releases?per_page=100" --jq '[.[] | [.id, .tag_name, .draft, .prerelease, .updated_at]]' | sha256sum | cut -c1-16)
-          echo "key=deployed-$GITHUB_SHA-$releases" >> "$GITHUB_OUTPUT"
+          site=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/$GITHUB_SHA" --jq '.tree[] | select(.path | IN("content", "site", "_headers", "mise.toml", "worker.ts", "wrangler.json")) | [.path, .sha] | @tsv' | sha256sum | cut -c1-16)
+          echo "key=deployed-$site-$releases" >> "$GITHUB_OUTPUT"
 
       - name: Look up last deploy
         id: last
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.force)
+        if: ${{ !inputs.force }}
         uses: actions/cache/restore@v4
         with:
           path: .deployed

@@ -1,8 +1,8 @@
 #!/bin/sh
 set -e
 cd "$(git rev-parse --show-toplevel)"
+.githooks/main-drops </dev/null
 while read -r _ sha _ _; do
   case "$sha" in *[!0]*) ;; *) continue ;; esac
   .githooks/one-line-commits "$sha" </dev/null
 done
-.githooks/site </dev/null
