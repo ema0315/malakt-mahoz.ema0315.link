@@ -128,6 +128,57 @@ Unknown keys stop the plugin from loading. “設定” › “プラグイン�
 
 Plugins cannot call `add_attachment` and `add_schedule_attachment`, which read local files, or the app AI only tools for shell, GitHub and Slack. Plugins have no file or network access. WASI is linked with no folders and no network, so only the clock and random numbers work. No HTTP functions are linked.
 
+## Display Languages
+
+A language plugin holds only a translation file. This command creates it.
+
+```sh
+malakt-mahoz language fr Français ~/.malakt-mahoz/plugins
+```
+
+The new folder `language-fr` holds `plugin.toml` and `words.tsv`. An existing folder is never overwritten. Fill in the third column of `words.tsv` in a text editor or a spreadsheet.
+
+| Column | Content |
+| --- | --- |
+| 1 | Source text, kept as it is |
+| 2 | English |
+| 3 | Your translation. Empty rows show English. |
+
+Keep names in braces like `{name}`. `{n|task|tasks}` picks the first word for 1 and the second for other numbers. Save the file as UTF-8 with tabs.
+
+```toml
+[[languages]]
+id = "fr"                     # lowercase language code such as fr or pt-br
+title = "Français"            # name in the language list
+file = "words.tsv"
+```
+
+To publish a single file, replace `file` with `table` and paste the rows of `words.tsv` between the triple quotes.
+
+```toml
+[[languages]]
+id = "fr"
+title = "Français"
+table = '''
+<rows of words.tsv>
+'''
+```
+
+Translations are shown as plain text. A file with any of these is rejected with the line number and the reason.
+
+- Control characters
+- Escape sequences
+- Hidden characters
+- Direction marks
+- Added links
+- Added HTML symbols
+- Changed brace names
+- Overlong text
+- Files over 4 MB
+- Symbolic links
+
+Confirmations, their buttons and texts about deletion, permissions, locks and sign-in stay in English. So does text sent to the AI and MCP.
+
 ## Settings
 
 Plugins with `[[settings]]` get a knob button on their row in “設定” › “プラグイン”. It opens a settings screen with switches, text fields and menus. Text saves on Enter or when focus leaves. Only changed items are saved, so changes the AI makes meanwhile are kept. Values live in `plugins.values.<id>`.
