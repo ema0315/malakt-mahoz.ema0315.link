@@ -101,10 +101,10 @@ class StackTest(unittest.TestCase):
             [f"api -X POST repos/{REPO}/actions/workflows/deploy.yml/dispatches -f ref=main"],
         )
 
-    def test_a_stack_whose_ci_failed_or_is_still_running_does_not_land(self):
+    def test_a_stack_whose_ci_failed_was_cancelled_or_is_still_running_does_not_land(self):
         self.stack("k3vd")
         before = self.branches()
-        for check in ("failure", "waiting"):
+        for check in ("failure", "cancelled", "waiting"):
             code, calls = self.run_script("stack-land.sh", CHECK=check)
             self.assertNotEqual(code, 0)
             self.assertFalse([call for call in calls if "dispatches" in call])
