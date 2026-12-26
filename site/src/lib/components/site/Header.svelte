@@ -77,12 +77,12 @@
 			</Sheet.Content>
 		</Sheet.Root>
 
-		<a href="/" class="mr-auto flex shrink-0 md:mr-4 items-center gap-2 font-bold">
+		<a href="/" class="mr-auto flex shrink-0 lg:mr-4 items-center gap-2 font-bold">
 			<Logo />
 			<span translate="no">{APP_NAME}</span>
 		</a>
 
-		<nav class="hidden items-center gap-1 text-sm md:flex" aria-label="Site">
+		<nav class="hidden shrink-0 items-center gap-1 text-sm lg:flex" aria-label="Site">
 			{#each links as l (l.href)}
 				<a
 					href={l.href}
@@ -95,16 +95,16 @@
 			{/each}
 		</nav>
 
-		<div class="flex items-center sm:gap-1 md:ml-auto">
+		<div class="flex items-center sm:gap-1 lg:ml-auto">
 			<Button
 				variant="outline"
-				class="hidden w-56 justify-between text-muted-foreground sm:flex"
+				class="hidden w-56 justify-between text-muted-foreground md:flex"
 				onclick={() => (search.open = true)}
 			>
 				<span class="flex items-center gap-2"><SearchIcon />Search</span>
 				<Kbd>{mac ? '⌘K' : 'Ctrl K'}</Kbd>
 			</Button>
-			<Button variant="ghost" size="icon" class="sm:hidden" aria-label="Search" onclick={() => (search.open = true)}>
+			<Button variant="ghost" size="icon" class="md:hidden" aria-label="Search" onclick={() => (search.open = true)}>
 				<SearchIcon />
 			</Button>
 			<Button variant="ghost" size="icon" href={REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
