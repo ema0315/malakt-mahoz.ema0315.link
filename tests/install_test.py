@@ -155,15 +155,16 @@ class Machine:
         self.base = base
         self.root = Path(root)
 
-    def install(self):
+    def install(self, language="en"):
         env = {k: v for k, v in os.environ.items() if k.lower() not in ("http_proxy", "https_proxy", "all_proxy", "xdg_data_home")}
         env["NO_PROXY"] = env["no_proxy"] = "127.0.0.1"
+        env["LC_ALL"] = {"en": "en_US.UTF-8", "ja": "ja_JP.UTF-8"}[language]
         env["MALAKT_MAHOZ_RELEASE_API"] = f"{self.base}/latest"
         if sys.platform == "win32":
             env = {k: v for k, v in env.items() if k.upper() != "PSMODULEPATH"}
             env["LOCALAPPDATA"] = str(self.root / "local")
             env["APPDATA"] = str(self.root / "roaming")
-            command = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", f"irm {self.base}/install.ps1 | iex"]
+            command = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", f"[Console]::OutputEncoding = [Text.Encoding]::UTF8; [Globalization.CultureInfo]::CurrentUICulture = '{language}'; irm {self.base}/install.ps1 | iex"]
         else:
             env["HOME"] = str(self.root / "home")
             env["MALAKT_MAHOZ_APPS"] = str(self.root / "apps")
@@ -251,9 +252,19 @@ class OneLinerTest(unittest.TestCase):
         self.assertEqual(self.machine.names(self.target), INSTALLED_NAMES[self.target])
         self.assertEqual(self.machine.terminal(self.target).read_bytes(), terminal_of("0.2.0"))
         self.assertIn("v0.2.0", out)
-        self.assertIn("malakt で起動", out)
+        self.assertIn("Installed v0.2.0", out)
+        self.assertIn("Run malakt to open the terminal edition.", out)
         if sys.platform != "win32":
             self.assertTrue(os.access(self.machine.installed_binary(self.target), os.X_OK))
+
+    def test_the_one_liner_speaks_japanese_when_the_os_language_is_japanese(self):
+        self.releases.publish(self.target, "0.2.0")
+
+        out = self.machine.install("ja")
+
+        self.assertIn("にインストールしました。" if self.target != "linux-x86_64" else "v0.2.0 をインストールしました。", out)
+        self.assertIn("ターミナル版は malakt で起動できます。", out)
+        self.assertNotIn("Installed", out)
 
     def test_running_the_one_liner_again_replaces_it_with_the_newer_release(self):
         self.releases.publish(self.target, "0.2.0")
