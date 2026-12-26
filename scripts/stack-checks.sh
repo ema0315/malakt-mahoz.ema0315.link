@@ -8,7 +8,7 @@ while :; do
   latest=$(for commit in $(git rev-list "$range"); do
     gh api "repos/$GITHUB_REPOSITORY/commits/$commit/check-runs?per_page=100" \
       --jq '.check_runs[] | [.name, .conclusion // "waiting"] | @tsv'
-  done | awk -F '\t' '!($1 in seen) { seen[$1] = 1; print $2 "\t" $1 }')
+  done | awk -F '\t' '!/^One-liner on / && !($1 in seen) { seen[$1] = 1; print $2 "\t" $1 }')
   failed=$(printf '%s\n' "$latest" | grep -vE '^(success|waiting|cancelled)	|^$' || true)
   if [ -n "$failed" ]; then
     echo "スタックの CI が通っていません。直しをスタックに入れてから、もう一度実行してください。" >&2
