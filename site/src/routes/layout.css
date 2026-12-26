@@ -1,8 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/700.css';
 @import '@fontsource/line-seed-jp/400.css';
 @import '@fontsource/line-seed-jp/700.css';
 @import '@fontsource/jetbrains-mono/400.css';
@@ -120,9 +118,6 @@
 		@apply font-sans;
 		scroll-padding-top: 5rem;
 		-webkit-text-size-adjust: 100%;
-	}
-	html:lang(en) {
-		font-family: 'Inter', 'LINE Seed JP', system-ui, sans-serif;
 	}
 	body {
 		@apply bg-background text-foreground antialiased;
