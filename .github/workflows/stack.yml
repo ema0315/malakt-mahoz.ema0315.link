@@ -1,0 +1,27 @@
+name: Land the stack
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  checks: read
+  pull-requests: write
+
+concurrency:
+  group: stack
+  cancel-in-progress: false
+
+jobs:
+  land:
+    name: Land on main
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh scripts/stack-land.sh
