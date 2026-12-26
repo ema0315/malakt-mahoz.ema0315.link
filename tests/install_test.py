@@ -127,7 +127,7 @@ class Releases:
         self.base = f"http://127.0.0.1:{self.server.server_address[1]}"
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
-    def publish(self, target, version):
+    def publish(self, target, version, minimum=None):
         name, data = archive_of(target, version)
         digest = hashlib.sha256(data).hexdigest()
         download = f"/download/v{version}"
@@ -140,6 +140,9 @@ class Releases:
                 {"name": "SHA256SUMS", "browser_download_url": f"{self.base}{download}/SHA256SUMS"},
             ],
         }
+        if minimum:
+            latest["assets"].append({"name": "minimum-os", "browser_download_url": f"{self.base}{download}/minimum-os"})
+            self.routes[f"{download}/minimum-os"] = ("application/octet-stream", f"{target} {minimum}\n".encode())
         self.routes["/latest"] = ("application/json", json.dumps(latest, indent=2).encode())
         self.routes[f"{download}/{name}"] = ("application/octet-stream", data)
         sums = f"{'0' * 64}  other.zip\n{digest}  {name}\n"
@@ -277,6 +280,18 @@ class OneLinerTest(unittest.TestCase):
         self.assertEqual(self.machine.names(self.target), INSTALLED_NAMES[self.target])
         self.assertEqual(self.machine.terminal(self.target).read_bytes(), terminal_of("0.3.0"))
         self.assertIn("v0.3.0", out)
+
+    @unittest.skipIf(sys.platform == "win32", "macOS と Linux の下限")
+    def test_a_release_for_a_newer_os_changes_nothing(self):
+        self.releases.publish(self.target, "0.2.0", minimum="1.0")
+        self.machine.install()
+
+        self.releases.publish(self.target, "0.3.0", minimum="999.1")
+        with self.assertRaisesRegex(AssertionError, "v0.3.0 needs .* 999.1 or later"):
+            self.machine.install()
+
+        self.assertEqual(self.machine.installed_binary(self.target).read_bytes(), binary_of("0.2.0"))
+        self.assertEqual(self.machine.names(self.target), INSTALLED_NAMES[self.target])
 
     @unittest.skipUnless(sys.platform == "win32", "Windows の PATH")
     def test_the_folder_is_added_to_the_user_path_once(self):

@@ -51,6 +51,25 @@ sums_url=$(printf '%s\n' "$urls" | grep '/SHA256SUMS$' | head -n 1 || true)
 [ -n "$archive_url" ] || fail "$tag does not contain $archive." "$tag に $archive がありません。"
 [ -n "$sums_url" ] || fail "$tag does not contain SHA256SUMS." "$tag に SHA256SUMS がありません。"
 
+minimum_url=$(printf '%s\n' "$urls" | grep '/minimum-os$' | head -n 1 || true)
+if [ -n "$minimum_url" ]; then
+  minimums=$(curl -fsSL "$minimum_url") || fail "$minimum_url could not be downloaded." "$minimum_url をダウンロードできませんでした。"
+  minimum=$(printf '%s\n' "$minimums" | awk -v platform="$platform" '$1 == platform { print $2; exit }')
+  if [ "$os" = Darwin ]; then
+    system=macOS
+    current=$(sw_vers -productVersion 2>/dev/null || true)
+  else
+    system=glibc
+    current=$(getconf GNU_LIBC_VERSION 2>/dev/null | sed 's/^glibc //' || true)
+  fi
+  if [ -n "$minimum" ] && ! awk -v current="$current" -v minimum="$minimum" 'BEGIN {
+    split(current, have, "."); count = split(minimum, need, ".")
+    for (i = 1; i <= count; i++) if (have[i] + 0 != need[i] + 0) exit (have[i] + 0 < need[i] + 0)
+  }'; then
+    fail "$tag needs $system $minimum or later. This one is ${current:-unknown}." "$tag には $system $minimum 以降が必要です。今のバージョンは ${current:-不明}です。"
+  fi
+fi
+
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT INT TERM
 
