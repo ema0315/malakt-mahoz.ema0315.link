@@ -50,8 +50,8 @@
 	const current = $derived(tabs.find((t) => here === t.base || here.startsWith(`${t.base}/`)));
 </script>
 
-<header class="sticky top-0 z-40 border-b bg-background">
-	<div class="mx-auto flex h-14 max-w-[90rem] items-center gap-2 px-4 sm:px-6 lg:px-8">
+<header class="sticky top-0 z-40 border-b bg-sidebar">
+	<div class="flex h-14 items-center gap-2 px-4">
 		<Sheet.Root bind:open={menu}>
 			<Sheet.Trigger>
 				{#snippet child({ props })}
@@ -67,7 +67,7 @@
 						<a
 							href={l.href}
 							onclick={() => (menu = false)}
-							class={cn('rounded-md px-2.5 py-1.5 text-sm hover:bg-accent', l.active && 'bg-accent')}>{l.label}</a
+							class={cn('rounded-md px-3 py-2 text-sm transition-colors', l.active ? 'bg-accent text-accent-foreground' : 'hover:bg-accent/60')}>{l.label}</a
 						>
 					{/each}
 				</div>
@@ -88,8 +88,8 @@
 					href={l.href}
 					aria-current={l.active ? 'page' : undefined}
 					class={cn(
-						'rounded-md px-3 py-1.5 text-muted-foreground transition-colors hover:text-foreground',
-						l.active && 'text-foreground'
+						'rounded-md px-3 py-1.5 transition-colors',
+						l.active ? 'bg-accent text-accent-foreground' : 'hover:bg-accent/60'
 					)}>{l.label}</a
 				>
 			{/each}

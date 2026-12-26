@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { APP_NAME } from '#lib/nav.js';
+	import { APP_NAME, REPO_URL } from '#lib/nav.js';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import type { PageProps } from './$types';
 
@@ -11,7 +12,10 @@
 </svelte:head>
 
 <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-	<h1 class="text-3xl font-bold sm:text-4xl">Changelog</h1>
+	<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+		<h1 class="text-3xl font-bold sm:text-4xl">Changelog</h1>
+		<Button href={`${REPO_URL}/releases`} variant="outline" size="sm" target="_blank" rel="noopener">GitHub Releases</Button>
+	</div>
 
 	{#if data.releases.length === 0}
 		<p class="mt-10 text-muted-foreground">No releases yet.</p>

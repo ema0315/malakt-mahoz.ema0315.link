@@ -53,16 +53,16 @@
 <svelte:window {onkeydown} />
 
 {#snippet lit(parts: Mark[])}
-	{#each parts as p, i (i)}{#if p.hit}<mark class="rounded-[3px] bg-brand/15 text-brand-ink">{p.text}</mark>{:else}{p.text}{/if}{/each}
+	{#each parts as p, i (i)}{#if p.hit}<mark class="rounded-[3px] bg-accent text-accent-foreground">{p.text}</mark>{:else}{p.text}{/if}{/each}
 {/snippet}
 
 <Dialog.Root bind:open={search.open}>
 	<Dialog.Portal>
 		<Dialog.Overlay
-			class="fixed inset-0 z-50 bg-black/40 duration-150 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
+			class="fixed inset-0 z-50 bg-overlay duration-150 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
 		/>
 		<Dialog.Content
-			class="fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-[640px] -translate-x-1/2 overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-lg outline-none duration-150 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=open]:slide-in-from-top-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97]"
+			class="fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-[640px] -translate-x-1/2 overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-high outline-none duration-150 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=open]:slide-in-from-top-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97]"
 		>
 			<Dialog.Title class="sr-only">Search</Dialog.Title>
 			<Dialog.Description class="sr-only">Search pages and headings</Dialog.Description>
@@ -95,7 +95,7 @@
 											<Command.Item
 												value={h.entry.url}
 												onSelect={() => open(h.entry.url)}
-												class="group/item relative flex min-h-9 cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors duration-75 select-none data-selected:bg-accent dark:data-selected:bg-foreground/[0.07]"
+												class="group/item relative flex min-h-9 cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors duration-75 select-none data-selected:bg-accent"
 											>
 												<span class="shrink-0 text-muted-foreground">
 													{#if h.entry.heading}<HashIcon class="size-4" />{:else}<FileTextIcon class="size-4" />{/if}
