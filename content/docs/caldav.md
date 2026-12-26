@@ -1,31 +1,26 @@
 # CalDAV Sync
 
-Runs only after you add an account in “設定” › “連携と同期” › “連携” and link a server calendar to a workspace. Nothing connects by default. [Reminders](reminders.md), [imports](import.md) and sync with [Notion](notion.md), [Redmine](redmine.md), [Backlog](backlog.md), [ClickUp](clickup.md) and [Slack lists](slack.md) start from the same “連携を追加”.
+Connect servers in “Settings” › “Integrations and sync”.
 
 Any server with CalDAV VTODO tasks works, including Nextcloud, Radicale, Baïkal, Synology Calendar and Fastmail. Google Tasks, Microsoft To Do and the new iCloud reminders expose no CalDAV tasks, so they are not offered.
 
 ## Connect
 
-Press “連携を追加” and pick a provider. Fastmail has a fixed server, so enter only your email and an app password made in Fastmail. Nextcloud and other CalDAV accounts also take a server. `https://` is optional. The server top like `ij8nrifm.example` or the CalDAV path like `https://ij8nrifm.example/remote.php/dav/` both work. Calendars are found from `/.well-known/caldav`.
+Enter a server top like `ij8nrifm.example` or a CalDAV path like `https://ij8nrifm.example/remote.php/dav/`. Calendars are found through `/.well-known/caldav`. Fastmail needs only the email address and an app password. Services with two-step verification need an app password.
 
 ![](images/caldav-add-2x.webp)
 
-Enter the user name and password, then press “次へ” or Enter. “説明” is the name in the list, `user@server` when empty. Services with two-step sign-in need an app password. The password goes to the OS keychain: Keychain on macOS, Credential Manager on Windows, Secret Service on Linux. It never goes to the database or exports. “キャンセル” or Esc adds nothing, even mid-check.
+The password stays in the OS keychain: Keychain on macOS, Credential Manager on Windows, Secret Service on Linux.
 
 ![](images/caldav-form-2x.webp)
 
-Calendars that hold tasks appear, all checked. Uncheck the ones to skip and press “追加”. Each checked calendar becomes a subworkspace named after it under a workspace named after the account.
-
-The checkboxes in “連携と同期” link and unlink later.
-
 | Topic | Behavior |
 | --- | --- |
-| Checking | Links to an unlinked subworkspace of the same name under the account workspace, made if missing. Rechecking returns to the earlier workspace. |
-| Menu | The menu right of a linked calendar picks another workspace. “新しいワークスペース” makes one under the account workspace. “接続しない” stops syncing. |
+| Reconnecting | Checking a calendar again returns it to its previous workspace. |
 | One to one | One workspace per calendar and one calendar per workspace. |
 | Read only | Calendars with a lock icon bring tasks in. Local changes are not sent and revert to the server. |
 
-Linking syncs at once. After that, local changes are sent after a short wait and the server is checked every minute. ↻ “今すぐ同期” also reloads the calendar list.
+App changes are sent after a short wait. The server is checked every minute.
 
 ## Fields
 
@@ -47,8 +42,8 @@ Linking syncs at once. After that, local changes are sent after a short wait and
 | --- | --- |
 | App only | Comments, attachments, history, repeats, AI logs and the time basis are not sent. |
 | Kept fields | Fields the app does not handle, VALARM, RRULE and `X-` fields included, go back as they came. |
-| People | Your own account URI is “自分”. Unknown people are added to the workspace. App people are sent as `urn:uuid:` URIs. |
-| Names | Unknown people take the server CN. Without one, the email local part, else “名前のない担当者”, replaced when the server sends a name. IDs inside URIs never become names. Renamed people keep your name. |
+| People | Your own account URI is “Me”. Unknown people are added to the workspace. App people are sent as `urn:uuid:` URIs. |
+| Names | Unknown people take the server CN. Without one, the email local part, else “Unnamed assignee”, replaced when the server sends a name. IDs inside URIs never become names. Renamed people keep your name. |
 | Server names | Names you change in the app are not sent. |
 | Roles | Synced tasks hide R, A, C, I roles in the detail and keep the server roles. |
 | Several roles | The first of R, A, C, I is sent. The app keeps its roles when the server returns the same one. |
@@ -59,9 +54,9 @@ Some services append a link to their own task page at the end of the description
 
 Editing the text keeps them. Removing one from the task URLs removes it from the server too. The server URL field gets the first task URL that did not come from the description. Others stay in the app.
 
-## Synced Workspaces and Tasks
+## Synced Tasks
 
-Linked workspaces show ↻ after their name in the side menu, with the service, account and calendar on hover. Linked tasks show the same under the status in the detail. Notion, Redmine, Backlog, ClickUp and Slack lists work the same. Synced tasks skip AI task setup. [AI rules](ai.md) apply only when you name the task or workspace.
+Synced tasks are not tidied up by the AI. [AI skills](ai.md) apply only when they name the task or workspace.
 
 ## Conflicts
 
@@ -79,11 +74,11 @@ Assignees are compared one by one. People you added or removed stay so. People a
 
 ## Offline
 
-Tasks work as usual while the server is unreachable. Waiting changes are sent on reconnect. Failures show an error at the top and ☁ on the account row, with the reason on hover.
+Tasks work as usual without a connection. Waiting changes are sent after reconnecting.
 
 ## Removing
 
-Unchecking a calendar or picking “接続しない” stops syncing and keeps tasks and workspaces on both sides. The account trash button with “はい” removes the account and its keychain password and keeps tasks on both sides. Deleting a linked workspace removes only the link.
+Disconnecting keeps the tasks and workspaces on both sides. Deleting an account also deletes its password from the keychain. Deleting a connected workspace only removes the connection.
 
 ## Export
 

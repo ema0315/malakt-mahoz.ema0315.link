@@ -1,32 +1,20 @@
 # Artifacts
 
-A single page made by a bot, for content that reads better as a page than as text: tables, charts, diagrams, dashboards and long documents. It opens in a tab of the in-app browser.
+Pages made by bots or by you.
 
-## Making and Editing
-
-Ask a bot to chart the progress of a workspace or turn a table into a page. Ask again to change it, and the bot rewrites the same artifact while an open tab updates in place.
-
-You can also make one by hand. Open “アーティファクト” in the side menu and pick HTML or Markdown with “＋”. It is made at once with a default title ready to edit. The pencil edits title, kind and content, with syntax colors and line numbers. If a bot or another window changes the same field while you edit, saving stops and tells you. “読み直す” loads the current content.
+`Ctrl/⌘ + E` edits an open page and `Ctrl/⌘ + S` saves.
 
 | Kind | Content |
 | --- | --- |
 | HTML | One self-contained page. CSS, JavaScript and localStorage work. |
-| Markdown | GFM with tables and checklists, shown in light or dark to match the OS. |
+| Markdown | GFM with tables and checklists, in the light or dark theme of the app |
+| Composed | A page that arranges other artifacts as parts |
 
-## Opening
-
-| Place | How |
-| --- | --- |
-| List | “アーティファクト” in the side menu. Click a row to open it. The trash deletes it and `Ctrl/⌘ + Z` brings it back. |
-| Bot reply | Click the chip in the reply. |
-| Task detail | Artifacts of a task appear as chips under the title next to URLs. × deletes, `Ctrl/⌘ + Z` brings back. |
-| Description, comment | `malakt-mahoz://artifact/<ID>` becomes a chip with the current title. |
-
-A chip opens a browser tab, or shows the tab already open for it. Open tabs come back after a restart.
+`malakt-mahoz://artifact/<ID>` in a description or comment links to an artifact.
 
 ## Storage
 
-The database keeps only the current version, up to 4 MB each. Earlier versions live only in the in-memory `Ctrl/⌘ + Z` record and vanish at quit. Deleting a task deletes its artifacts. Artifacts go to `data/artifacts.json` in the export zip.
+Each artifact holds up to 4 MB. Every save adds a version to the history. Deleting the artifact deletes its versions, and `Ctrl/⌘ + Z` restores them. Deleting a task also deletes its artifacts.
 
 ## Page Sandbox
 
@@ -37,8 +25,8 @@ Each page opens at its own origin, `artifact://a<ID>/`.
 | Storage | localStorage and other storage are per artifact, unreadable by other artifacts and web pages. |
 | Deleted artifact | Its storage stays. Undo reopens it with the same storage. |
 | Files | The page comes from the database, so local files cannot be read. |
-| Network | Only scripts, styles and fonts from cdnjs.cloudflare.com, cdn.jsdelivr.net and unpkg.com. No `fetch`, outside images or form posts. |
-| Links | Web links open in a new tab. The artifact tab stays. |
+| External files | Scripts, styles and fonts load only from cdnjs.cloudflare.com, cdn.jsdelivr.net and unpkg.com. External images and form posts do not work. |
+| `fetch` | Reaches external `http` and `https` APIs after you allow each destination per artifact. No CORS limits, no redirects, and nothing is sent while locked. |
 
 ## Reading Task Data
 
@@ -57,8 +45,3 @@ JavaScript in an HTML page can read app data. `window.malakt.call(name, args)` t
 | Read only | Write tools, local file tools and app AI only tools for shell, GitHub and Slack are refused with a reason. |
 | Lock | Nothing can be read while the app is locked. |
 | Scope | Artifact pages only. Web pages and an `iframe` inside a page cannot call it. |
-| Navigation | A page that moved away after asking gets no answer. |
-
-## AI Tools
-
-`list_artifacts`, `get_artifact`, `create_artifact`, `update_artifact` and `delete_artifact`, also over [MCP](mcp.md). `edits` of `update_artifact` changes part of the content.

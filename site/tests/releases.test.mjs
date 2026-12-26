@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { load } from './vite.mjs';
 
 const { REPO } = await load('/src/lib/nav.ts');
-const { getReleases } = await load('/src/lib/server/releases.ts');
+const { getReleases, versionAt } = await load('/src/lib/server/releases.ts');
 
 const api = [
 	{
@@ -81,6 +81,7 @@ test('getReleases reads the releases of the repository from github once', async 
 			tag: 'v9.1.0',
 			name: 'q7xk2mvp',
 			date: '2026-01-02',
+			published: '2026-01-02T03:04:05Z',
 			url: 'https://q7xk2mvp.example/v9.1.0',
 			prerelease: false,
 			html: undefined,
@@ -97,6 +98,7 @@ test('getReleases reads the releases of the repository from github once', async 
 			tag: 'v9.2.0-m2pd',
 			name: 'v9.2.0-m2pd',
 			date: '',
+			published: null,
 			url: 'https://q7xk2mvp.example/v9.2.0',
 			prerelease: true,
 			html: '',
@@ -108,4 +110,17 @@ test('getReleases reads the releases of the repository from github once', async 
 		globalThis.fetch = original;
 		delete process.env.GITHUB_TOKEN;
 	}
+});
+
+test('versionAt gives the stable release that was the newest when the document landed', () => {
+	const releases = [
+		{ tag: 'v9.2.0', published: '2026-01-03T00:00:00Z', prerelease: false },
+		{ tag: 'v9.2.0-m2pd', published: '2026-01-02T00:00:00Z', prerelease: true },
+		{ tag: 'v9.1.0', published: '2026-01-01T00:00:00Z', prerelease: false }
+	];
+	assert.equal(versionAt('2026-01-02T23:59:59Z', releases), 'v9.1.0');
+	assert.equal(versionAt('2026-01-03T09:00:00+09:00', releases), 'v9.2.0');
+	assert.equal(versionAt('2026-01-03T00:00:00Z', releases.slice(1)), 'v9.1.0');
+	assert.equal(versionAt('2025-12-31T00:00:00Z', releases), 'v9.1.0');
+	assert.equal(versionAt('2026-01-03T00:00:00Z', []), null);
 });

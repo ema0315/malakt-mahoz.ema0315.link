@@ -1,6 +1,6 @@
-# Done Tickets
+# Completion Tickets
 
-Issue a ticket from “完了チケット” in the task detail, then redeem it from the command line. Use it for scripts and for reporting while the app is closed.
+Issue one with “Completion ticket” in the task detail and use it on the command line, for scripts and for reports while the app is closed.
 
 ![](images/tickets-open-2x.webp)
 
@@ -19,4 +19,3 @@ malakt-mahoz ticket <ticket>                         # read the task without red
 | Expiry | 400 days from issue. Redeeming twice returns the first done report. |
 | Input | The environment variable `MALAKT_MAHOZ_TICKET` works in place of the argument. |
 | Output | One line of JSON. Exit code 0 on success, 1 on failure, 2 on a usage error. |
-| Open app | The screen updates within seconds. Reports from other people appear as notices. |

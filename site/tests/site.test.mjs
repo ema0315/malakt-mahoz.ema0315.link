@@ -141,7 +141,7 @@ test('parseReadme reads the tagline, the screenshots and the features', () => {
 	const size = (f) => {
 		const { width, height } = imageSize(fs.readFileSync(path.join(root, 'docs/images', f)));
 		const scale = /-2x\.\w+$/.test(f) ? 2 : 1;
-		return { width: width / scale, height: height / scale };
+		return { width: Math.round(width / scale), height: Math.round(height / scale) };
 	};
 	assert.deepEqual(readme.shots, [
 		{ alt: 'x8hc', light: `/images/${pair}`, dark: `/images/${pair.replace('-light', '-dark')}`, ...size(pair) },
@@ -205,7 +205,7 @@ test('a document page is rendered from its file in docs', () => {
 	assert.equal(page.source, `docs/${e.slug}.md`);
 	assert.equal(page.title, md.split('\n')[0].replace(/^# /, ''));
 	assert.equal(page.label, e.label ?? page.title);
-	assert.equal(page.updated, execFileSync('git', ['log', '-1', '--format=%cs', '--', page.source], { cwd: root, encoding: 'utf8' }).trim());
+	assert.equal(page.updated, execFileSync('git', ['log', '-1', '--first-parent', '--format=%cs', '--', page.source], { cwd: root, encoding: 'utf8' }).trim());
 	assert.equal(page.markdown, lib.rewriteMarkdown(md, page.source, fullTable(), ''));
 	assert.ok(page.html.length > 0);
 	assert.equal(page.sections[0].heading, page.title);

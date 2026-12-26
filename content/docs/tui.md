@@ -1,31 +1,33 @@
 # Terminal Edition
 
-`malakt` opens tasks, bots and shells in split panes inside any terminal. It uses the same data as the app.
+`malakt` opens tasks, bots and shells in panes inside any terminal, with the same data as the app.
 
 | Command | Action |
 | --- | --- |
 | `malakt` | Open the screen. |
 | `malakt add <title>` | Add a task. `--workspace` takes a name or an ID. |
-| `malakt stop` | End the background process. |
+| `malakt prefix <key>` | Changes the prefix key, as in `malakt prefix ctrl+g`. |
+| `malakt stop` | Ends the background process. |
 
 `--profile <ID>` picks a profile.
 
 ## Keys
 
-Press these after `Ctrl + B`. Pane keys match the app, and `?` lists them.
+Press these after the prefix key, `Ctrl + B` by default. `?` lists all keys. Pressing the prefix key twice sends it to the shell.
 
 | Key | Action |
 | --- | --- |
 | `v` | Split to the right. |
 | `Space` | Choose what the pane shows. |
 | `s` | Show or hide the menu. |
-| `q` | Close the screen. |
+| `Ctrl + L` | Locks. |
+| `q` | Closes the screen. `Ctrl + Q` works without the prefix key. |
 
 Bots and shells keep running after the screen closes. Running `malakt` again shows them where they were.
 
-## With the App Open
+## With the App
 
-Tasks can be edited from both. Messages to bots are sent from the app only. An answer still being written when the app opens joins its chat after the app closes. If the chat went on in the app, the answer becomes another chat.
+Tasks and messages to bots work from either side. While the app is closed, the terminal edition runs repeats, scheduled tasks, due notifications, daily check-ins and regular checks. [Routines](routine.md) start when the app opens.
 
 ## WSL
 

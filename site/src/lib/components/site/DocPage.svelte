@@ -50,6 +50,7 @@
 			</div>
 			<div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
 				<span>{locale.t.updated} {page.updated ?? locale.t.uncommitted}</span>
+				{#if page.version}<span>{locale.t.asOf(page.version)}</span>{/if}
 				<a class="underline underline-offset-2 hover:text-foreground" href={sourceUrl} target="_blank" rel="noopener">
 					{locale.t.edit}
 				</a>
