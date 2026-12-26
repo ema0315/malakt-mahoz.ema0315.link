@@ -2,6 +2,6 @@
 
 Malakt Mahoz のドキュメントサイトです。
 
-- `content/`: サイトの文書（`README.md` がトップ、`docs/*.md` が各ページ、`docs/images` が画像）
+- `content/`: サイトの文書（`README.md` がトップ、`docs/*.md` が各ページ、`docs/images` が画像）。`content/ja/` は日本語版
 - `site/`: SvelteKit + shadcn-svelte のサイト。`mise run site` で手元で開き、`mise run site-build` で `site/build` に書き出す
 - `.github/workflows/deploy.yml`: main への push と、アプリの GitHub Releases の変化（5 分ごとに見る）で、Cloudflare Workers に出す

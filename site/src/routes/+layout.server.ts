@@ -1,7 +1,8 @@
-import { getSite } from '#lib/server/site.js';
+import { getSite, siteUrl } from '#lib/server/site.js';
+import { langOf } from '#lib/i18n.js';
 import type { LayoutServerLoad } from './$types';
 
-export const load: LayoutServerLoad = async () => {
-	const site = await getSite();
-	return { tabs: site.tabs };
+export const load: LayoutServerLoad = async ({ url }) => {
+	const site = await getSite(langOf(url.pathname));
+	return { tabs: site.tabs, origin: siteUrl() };
 };

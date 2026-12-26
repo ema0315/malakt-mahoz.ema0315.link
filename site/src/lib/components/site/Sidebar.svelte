@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import type { NavTab } from '#lib/nav.js';
+	import { locale } from '#lib/locale.svelte.js';
 	import { cn } from '#lib/utils.js';
 
 	let { tab, onnavigate }: { tab: NavTab; onnavigate?: () => void } = $props();
@@ -16,7 +17,7 @@
 			class={cn(
 				'block rounded-md px-3 py-2 transition-colors',
 				here === tab.base ? 'bg-accent text-accent-foreground' : 'hover:bg-accent/60'
-			)}>Overview</a
+			)}>{locale.t.overview}</a
 		>
 	</div>
 	{#each tab.groups as g (g.title)}

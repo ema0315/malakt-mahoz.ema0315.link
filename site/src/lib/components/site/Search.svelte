@@ -1,31 +1,39 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { Command, Dialog } from 'bits-ui';
 	import FileTextIcon from '@lucide/svelte/icons/file-text';
 	import HashIcon from '@lucide/svelte/icons/hash';
 	import SearchIcon from '@lucide/svelte/icons/search';
 	import CornerDownLeftIcon from '@lucide/svelte/icons/corner-down-left';
+	import { locale } from '#lib/locale.svelte.js';
 	import { search } from '#lib/search.svelte.js';
 	import { clip, find, group, marks, terms, type Entry, type Mark } from '#lib/search.js';
 
 	let query = $state('');
 	let selected = $state('');
 	let index = $state<Entry[] | null>(null);
+	let loaded = '';
 	let failed = $state<string | null>(null);
 
-	async function load() {
-		if (index || failed) return;
+	async function load(url: string) {
+		if (loaded === url && (index || failed)) return;
+		loaded = url;
+		index = null;
+		failed = null;
 		try {
-			const res = await fetch('/search.json');
+			const res = await fetch(url);
 			if (!res.ok) throw new Error(`HTTP ${res.status}`);
-			index = await res.json();
+			const entries: Entry[] = await res.json();
+			if (loaded === url) index = entries;
 		} catch (e) {
-			failed = `Could not load the search index: ${(e as Error).message}`;
+			if (loaded === url) failed = `${locale.t.searchFailed}: ${(e as Error).message}`;
 		}
 	}
 
 	$effect(() => {
-		if (search.open) load();
+		const url = locale.href('/search.json');
+		if (search.open) untrack(() => load(url));
 	});
 
 	const words = $derived(terms(query));
@@ -64,14 +72,14 @@
 		<Dialog.Content
 			class="fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-[640px] -translate-x-1/2 overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-high outline-none duration-150 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=open]:slide-in-from-top-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97]"
 		>
-			<Dialog.Title class="sr-only">Search</Dialog.Title>
-			<Dialog.Description class="sr-only">Search pages and headings</Dialog.Description>
+			<Dialog.Title class="sr-only">{locale.t.search}</Dialog.Title>
+			<Dialog.Description class="sr-only">{locale.t.searchHint}</Dialog.Description>
 			<Command.Root shouldFilter={false} loop bind:value={selected} class="flex flex-col">
 				<div class="flex h-12 items-center gap-3 border-b px-4">
 					<SearchIcon class="size-4 shrink-0 text-muted-foreground" />
 					<Command.Input
 						bind:value={query}
-						placeholder="Search pages and headings"
+						placeholder={locale.t.searchHint}
 						class="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
 					/>
 					<kbd class="hidden h-5 items-center rounded border bg-muted px-1.5 font-sans text-[11px] text-muted-foreground sm:inline-flex">Esc</kbd>
@@ -81,9 +89,9 @@
 						{#if failed}
 							<div class="px-3 py-10 text-center text-sm text-destructive">{failed}</div>
 						{:else if !index}
-							<Command.Loading class="px-3 py-10 text-center text-sm text-muted-foreground">Loading…</Command.Loading>
+							<Command.Loading class="px-3 py-10 text-center text-sm text-muted-foreground">{locale.t.loading}</Command.Loading>
 						{:else if hits.length === 0}
-							<div class="px-3 py-10 text-center text-sm text-muted-foreground">No pages match “{query.trim()}”</div>
+							<div class="px-3 py-10 text-center text-sm text-muted-foreground">{locale.t.noHits(query.trim())}</div>
 						{:else}
 							{#each groups as g (g.title)}
 								<Command.Group value={g.title}>

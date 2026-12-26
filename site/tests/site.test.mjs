@@ -15,7 +15,9 @@ const lib = await load('/src/lib/server/site.ts');
 const routes = await load('/src/lib/server/routes.ts');
 const { TABS, REPO, REPO_URL, APP_NAME } = await load('/src/lib/nav.ts');
 const { headingIds } = await load('/src/lib/server/markdown.ts');
+const { LANGS, MESSAGES, localize } = await load('/src/lib/i18n.ts');
 const site = await lib.getSite();
+const sites = { en: site, ja: await lib.getSite('ja') };
 
 const images = fs.readdirSync(path.join(root, 'docs/images'));
 const pair = images.find((f) => /-light\.\w+$/.test(f) && images.includes(f.replace('-light', '-dark')));
@@ -29,17 +31,44 @@ const table = () => ({
 	anchors: new Map([['docs/q7xk2mvp.md', new Set(['k3vb8wza'])]])
 });
 
-const entries = TABS.flatMap((t) =>
-	t.groups.flatMap((g) => g.pages.map((e) => ({ tab: t.id, base: t.base, group: g.title, ...e, kind: e.kind ?? 'doc' })))
-);
-const fullTable = () => {
-	const t = { pages: new Map([['README.md', '/']]), anchors: new Map() };
-	for (const e of entries.filter((e) => e.kind === 'doc')) {
-		t.pages.set(`docs/${e.slug}.md`, `${e.base}/${e.slug}`);
-		t.anchors.set(`docs/${e.slug}.md`, headingIds(read(`docs/${e.slug}.md`)));
+const entriesOf = (lang) =>
+	TABS.flatMap((t) =>
+		t.groups.flatMap((g) =>
+			g.pages.map((e) => ({ tab: t.id, base: localize(t.base, lang), group: g.title[lang], slug: e.slug, label: e.label?.[lang], kind: e.kind ?? 'doc' }))
+		)
+	);
+const entries = entriesOf('en');
+const fullTable = (lang = 'en') => {
+	const t = { pages: new Map([[lib.sourceOf('README.md', lang), localize('/', lang)]]), anchors: new Map() };
+	for (const e of entriesOf(lang).filter((e) => e.kind === 'doc')) {
+		const source = lib.sourceOf(`docs/${e.slug}.md`, lang);
+		t.pages.set(source, `${e.base}/${e.slug}`);
+		t.anchors.set(source, headingIds(read(source)));
 	}
 	return t;
 };
+const outline = (source) => {
+	const md = read(source).replace(/```.*?```/gs, '\n```\n');
+	return {
+		headings: [...md.matchAll(/^(#+) /gm)].map((m) => m[1].length),
+		images: [...md.matchAll(/!\[\]\((\S+?)\)/g)].map((m) => m[1]),
+		rows: md.match(/^\|/gm)?.length ?? 0,
+		code: md.match(/^```$/gm)?.length ?? 0,
+		links: [...md.matchAll(/\]\((\w+\.md)/g)].map((m) => m[1]).sort()
+	};
+};
+
+test('every japanese document has the same headings, images, tables, code and links as the english one', () => {
+	for (const e of entries.filter((e) => e.kind === 'doc')) {
+		assert.deepEqual(outline(`ja/docs/${e.slug}.md`), outline(`docs/${e.slug}.md`), e.slug);
+	}
+	assert.deepEqual(
+		sites.ja.readme.features.map((f) => f.url),
+		sites.en.readme.features.map((f) => f.url && localize(f.url, 'ja'))
+	);
+	assert.deepEqual(sites.ja.readme.install, sites.en.readme.install);
+	assert.equal(sites.ja.readme.shots.length, sites.en.readme.shots.length);
+});
 
 test('the repository of the site is the one on github', () => {
 	assert.equal(REPO_URL, `https://github.com/${REPO}`);
@@ -143,17 +172,19 @@ test('getSite returns the same site while the documents are unchanged', async ()
 	assert.equal(lib.getSite(), lib.getSite());
 });
 
-test('the site has one page per entry of the navigation in its order', () => {
-	assert.deepEqual(
-		site.pages.map((p) => [p.tab, p.group, p.slug, p.url, p.kind]),
-		entries.map((e) => [e.tab, e.group, e.slug, `${e.base}/${e.slug}`, e.kind])
-	);
+test('the site has one page per entry of the navigation in its order in every language', () => {
+	for (const lang of LANGS) {
+		assert.deepEqual(
+			sites[lang].pages.map((p) => [p.tab, p.group, p.slug, p.url, p.kind]),
+			entriesOf(lang).map((e) => [e.tab, e.group, e.slug, `${e.base}/${e.slug}`, e.kind])
+		);
+	}
 });
 
 test('the tabs of the site follow the navigation and list their pages', () => {
 	assert.deepEqual(
 		site.tabs.map((t) => [t.id, t.label, t.base, t.title, t.groups.map((g) => g.title)]),
-		TABS.map((t) => [t.id, t.label, t.base, t.title, t.groups.map((g) => g.title)])
+		TABS.map((t) => [t.id, t.label.en, t.base, t.title.en, t.groups.map((g) => g.title.en)])
 	);
 	for (const tab of site.tabs) {
 		for (const g of tab.groups) {
@@ -181,10 +212,12 @@ test('a document page is rendered from its file in docs', () => {
 });
 
 test('every document page has its title as label unless the navigation names it', () => {
-	for (const e of entries.filter((e) => e.kind === 'doc')) {
-		const page = site.pages.find((p) => p.slug === e.slug);
-		assert.equal(page.label, e.label ?? page.title);
-		assert.match(page.updated, /^\d{4}-\d{2}-\d{2}$/);
+	for (const lang of LANGS) {
+		for (const e of entriesOf(lang).filter((e) => e.kind === 'doc')) {
+			const page = sites[lang].pages.find((p) => p.slug === e.slug);
+			assert.equal(page.label, e.label ?? page.title);
+			assert.match(page.updated, /^\d{4}-\d{2}-\d{2}$/);
+		}
 	}
 });
 
@@ -212,6 +245,17 @@ test('the install page is made from the install and build sections of the readme
 	);
 });
 
+test('the japanese install page is made from the japanese readme', () => {
+	const page = sites.ja.pages.find((p) => p.kind === 'install');
+	assert.equal(page.source, 'ja/README.md');
+	assert.equal(page.url, '/ja/docs/install');
+	assert.deepEqual(
+		page.headings.slice(0, 3).map((h) => h.text),
+		[MESSAGES.ja.installLead, MESSAGES.ja.download, MESSAGES.ja.installBuild]
+	);
+	assert.equal(page.headings[1].id, 'download');
+});
+
 test('the developer tab has only the plugins page and the plugins page links to the api definitions in the app repository', () => {
 	assert.deepEqual(
 		site.pages.filter((p) => p.tab === 'dev').map((p) => p.url),
@@ -233,7 +277,7 @@ test('the readme part of the site has the tagline, screenshots and features', ()
 test('tabEntries lists the slugs of a tab', async () => {
 	assert.deepEqual(
 		await routes.tabEntries('dev'),
-		entries.filter((e) => e.tab === 'dev').map((e) => ({ slug: e.slug }))
+		[...entries.filter((e) => e.tab === 'dev').map((e) => ({ slug: e.slug })), ...entries.filter((e) => e.tab === 'dev').map((e) => ({ lang: 'ja', slug: e.slug }))]
 	);
 });
 
@@ -278,39 +322,44 @@ test('the layout prerenders every page without a trailing slash and loads the ta
 	assert.equal(layout.prerender, true);
 	assert.equal(layout.trailingSlash, 'never');
 	const server = await load('/src/routes/+layout.server.ts');
-	assert.deepEqual(await server.load(), { tabs: site.tabs });
+	for (const lang of LANGS) {
+		const url = new URL(`https://q7xk2mvp.example${localize('/docs', lang)}`);
+		assert.deepEqual(await server.load({ url }), { tabs: sites[lang].tabs, origin: '' });
+	}
 });
 
 test('the top page loads the readme and the latest release', async () => {
-	const top = await load('/src/routes/+page.server.ts');
-	assert.deepEqual(await top.load(), { readme: site.readme, latest: null });
+	const top = await load('/src/routes/[[lang=lang]]/+page.server.ts');
+	for (const lang of LANGS) assert.deepEqual(await top.load({ params: { lang } }), { readme: sites[lang].readme, latest: null });
 });
 
 test('the changelog loads the releases', async () => {
-	const changelog = await load('/src/routes/changelog/+page.server.ts');
+	const changelog = await load('/src/routes/[[lang=lang]]/changelog/+page.server.ts');
 	assert.deepEqual(await changelog.load(), { releases: [] });
 });
 
 for (const tab of ['docs', 'dev']) {
 	test(`the ${tab} routes load the index, the pages and their markdown`, async () => {
-		const index = await load(`/src/routes/${tab}/+page.server.ts`);
-		assert.deepEqual(await index.load(), await routes.tabIndex(tab));
-		const page = await load(`/src/routes/${tab}/[slug]/+page.server.ts`);
+		const index = await load(`/src/routes/[[lang=lang]]/${tab}/+page.server.ts`);
+		for (const lang of LANGS) assert.deepEqual(await index.load({ params: { lang } }), await routes.tabIndex(tab, lang));
+		const page = await load(`/src/routes/[[lang=lang]]/${tab}/[slug]/+page.server.ts`);
 		const slugs = await page.entries();
 		assert.deepEqual(slugs, await routes.tabEntries(tab));
 		assert.deepEqual(await page.load({ params: slugs[0] }), await routes.docPage(tab, slugs[0].slug));
-		const md = await load(`/src/routes/${tab}/[slug].md/+server.ts`);
+		const md = await load(`/src/routes/[[lang=lang]]/${tab}/[slug].md/+server.ts`);
 		assert.equal(md.prerender, true);
 		assert.deepEqual(await md.entries(), slugs);
 		const res = await md.GET({ params: slugs[0] });
 		assert.equal(await res.text(), site.pages.find((p) => p.tab === tab && p.slug === slugs[0].slug).markdown);
+		const ja = slugs.find((s) => s.lang === 'ja');
+		assert.equal(await (await md.GET({ params: ja })).text(), sites.ja.pages.find((p) => p.tab === tab && p.slug === ja.slug).markdown);
 	});
 }
 
 test('llms.txt lists every page with a link to its markdown and its description', async () => {
-	const route = await load('/src/routes/llms.txt/+server.ts');
+	const route = await load('/src/routes/[[lang=lang]]/llms.txt/+server.ts');
 	assert.equal(route.prerender, true);
-	const res = await route.GET();
+	const res = await route.GET({ params: {} });
 	assert.equal(res.headers.get('content-type'), 'text/plain; charset=utf-8');
 	const text = await res.text();
 	const lines = text.split('\n');
@@ -329,17 +378,17 @@ test('llms.txt lists every page with a link to its markdown and its description'
 });
 
 test('llms-full.txt joins the markdown of every page', async () => {
-	const route = await load('/src/routes/llms-full.txt/+server.ts');
+	const route = await load('/src/routes/[[lang=lang]]/llms-full.txt/+server.ts');
 	assert.equal(route.prerender, true);
-	const res = await route.GET();
+	const res = await route.GET({ params: {} });
 	assert.equal(res.headers.get('content-type'), 'text/plain; charset=utf-8');
 	assert.equal(await res.text(), site.pages.map((p) => `<!-- ${p.url} -->\n\n${p.markdown.trim()}\n`).join('\n---\n\n'));
 });
 
 test('search.json has one entry per section of every page', async () => {
-	const route = await load('/src/routes/search.json/+server.ts');
+	const route = await load('/src/routes/[[lang=lang]]/search.json/+server.ts');
 	assert.equal(route.prerender, true);
-	const index = await (await route.GET()).json();
+	const index = await (await route.GET({ params: {} })).json();
 	assert.deepEqual(
 		index,
 		site.pages.flatMap((p) =>
@@ -356,6 +405,6 @@ test('search.json has one entry per section of every page', async () => {
 
 test('sync-images copies content/docs/images to static/images', () => {
 	const out = execFileSync(process.execPath, ['scripts/sync-images.mjs'], { cwd: siteDir, encoding: 'utf8' });
-	assert.equal(out, `content/docs/images → static/images（${images.length} 個）\n`);
-	assert.deepEqual(fs.readdirSync(path.join(siteDir, 'static/images')).sort(), [...images].sort());
+	assert.ok(out.startsWith(`content/docs/images → static/images（${images.length} 個）\n`));
+	assert.deepEqual(fs.readdirSync(path.join(siteDir, 'static/images')).filter((f) => f !== 'ja').sort(), [...images].sort());
 });

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Dialog } from 'bits-ui';
 	import XIcon from '@lucide/svelte/icons/x';
+	import { locale } from '#lib/locale.svelte.js';
 	import { fitScale, zoomTarget, type Zoomed } from '#lib/zoom.js';
 
 	let open = $state(false);
@@ -55,7 +56,7 @@
 			class="fixed inset-0 z-50 overflow-auto overscroll-contain outline-none duration-150 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97]"
 			onclick={onbackdrop}
 		>
-			<Dialog.Title class="sr-only">{image?.alt || 'Image'}</Dialog.Title>
+			<Dialog.Title class="sr-only">{image?.alt || locale.t.image}</Dialog.Title>
 			{#if image && shown}
 				<div class="flex min-h-full min-w-full w-max items-center justify-center p-8" role="presentation" onclick={onbackdrop}>
 					<button
@@ -65,7 +66,7 @@
 							: actual
 								? 'cursor-zoom-out'
 								: 'cursor-zoom-in'}"
-						aria-label={fits ? 'Close' : actual ? 'Fit to window' : 'Actual size'}
+						aria-label={fits ? locale.t.close : actual ? locale.t.fit : locale.t.actualSize}
 						onclick={ontoggle}
 					>
 						<img
@@ -82,7 +83,7 @@
 			{/if}
 			<Dialog.Close
 				class="fixed top-3 right-3 z-10 inline-flex size-9 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
-				aria-label="Close"
+				aria-label={locale.t.close}
 			>
 				<XIcon class="size-5" />
 			</Dialog.Close>

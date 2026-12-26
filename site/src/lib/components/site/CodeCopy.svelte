@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { copyText } from '#lib/copy.js';
+	import { locale } from '#lib/locale.svelte.js';
 
 	const timers = new WeakMap<Element, ReturnType<typeof setTimeout>>();
 	let message = $state('');
@@ -12,10 +13,10 @@
 		try {
 			await navigator.clipboard.writeText(text);
 			button.dataset.state = 'done';
-			message = 'Copied';
+			message = locale.t.copied;
 		} catch (error) {
 			button.dataset.state = 'failed';
-			message = `Could not copy: ${(error as Error).message}`;
+			message = `${locale.t.codeCopyFailed}: ${(error as Error).message}`;
 		}
 		timers.set(
 			button,

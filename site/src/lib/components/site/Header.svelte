@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
-	import { beforeNavigate } from '$app/navigation';
 	import { APP_NAME, REPO_URL, type NavTab } from '#lib/nav.js';
+	import { locale } from '#lib/locale.svelte.js';
+	import { LANG_COOKIE, localize } from '#lib/i18n.js';
 	import { search } from '#lib/search.svelte.js';
 	import { cn } from '#lib/utils.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -11,7 +12,6 @@
 	import MenuIcon from '@lucide/svelte/icons/menu';
 	import SearchIcon from '@lucide/svelte/icons/search';
 	import LanguagesIcon from '@lucide/svelte/icons/languages';
-	import { TRANSLATE_ELEMENT, startTranslator, targetLanguage, translateCookies, translatedTo } from '#lib/translate.js';
 	import Logo from './Logo.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 	import Sidebar from './Sidebar.svelte';
@@ -21,31 +21,12 @@
 	let mac = $state(false);
 	onMount(() => {
 		mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-		translated = translatedTo(document.cookie) !== null;
-		if (translated) startTranslator(window);
 	});
-	let translated = $state(false);
-	function toggleTranslate() {
-		const target = translated ? null : targetLanguage(navigator.language);
-		for (const cookie of translateCookies(target, location.hostname)) document.cookie = cookie;
-		if (translated) {
-			location.reload();
-			return;
-		}
-		translated = true;
-		startTranslator(window);
-	}
-	beforeNavigate((navigation) => {
-		if (!translated || !navigation.to || navigation.willUnload) return;
-		if (navigation.to.url.pathname === page.url.pathname) return;
-		navigation.cancel();
-		location.href = navigation.to.url.href;
-	});
-
+	const other = $derived(locale.lang === 'ja' ? 'en' : 'ja');
 	const here = $derived(page.url.pathname);
 	const links = $derived([
 		...tabs.map((t) => ({ href: t.base, label: t.label, active: here === t.base || here.startsWith(`${t.base}/`) })),
-		{ href: '/changelog', label: 'Changelog', active: here === '/changelog' }
+		{ href: locale.href('/changelog'), label: locale.t.changelog, active: here === locale.href('/changelog') }
 	]);
 	const current = $derived(tabs.find((t) => here === t.base || here.startsWith(`${t.base}/`)));
 </script>
@@ -55,13 +36,13 @@
 		<Sheet.Root bind:open={menu}>
 			<Sheet.Trigger>
 				{#snippet child({ props })}
-					<Button {...props} variant="ghost" size="icon" class="-ml-2 lg:hidden" aria-label="Menu">
+					<Button {...props} variant="ghost" size="icon" class="-ml-2 lg:hidden" aria-label={locale.t.menu}>
 						<MenuIcon />
 					</Button>
 				{/snippet}
 			</Sheet.Trigger>
 			<Sheet.Content side="left" class="w-80 overflow-y-auto p-5 pt-14">
-				<Sheet.Title class="sr-only">Menu</Sheet.Title>
+				<Sheet.Title class="sr-only">{locale.t.menu}</Sheet.Title>
 				<div class="flex flex-col gap-1 border-b pb-4">
 					{#each links as l (l.href)}
 						<a
@@ -77,12 +58,12 @@
 			</Sheet.Content>
 		</Sheet.Root>
 
-		<a href="/" class="mr-auto flex shrink-0 lg:mr-4 items-center gap-2 font-bold">
+		<a href={locale.href('/')} class="mr-auto flex shrink-0 lg:mr-4 items-center gap-2 font-bold">
 			<Logo />
 			<span translate="no">{APP_NAME}</span>
 		</a>
 
-		<nav class="hidden shrink-0 items-center gap-1 text-sm lg:flex" aria-label="Site">
+		<nav class="hidden shrink-0 items-center gap-1 text-sm lg:flex" aria-label={locale.t.site}>
 			{#each links as l (l.href)}
 				<a
 					href={l.href}
@@ -101,10 +82,10 @@
 				class="hidden w-56 justify-between text-muted-foreground md:flex"
 				onclick={() => (search.open = true)}
 			>
-				<span class="flex items-center gap-2"><SearchIcon />Search</span>
+				<span class="flex items-center gap-2"><SearchIcon />{locale.t.search}</span>
 				<Kbd>{mac ? '⌘K' : 'Ctrl K'}</Kbd>
 			</Button>
-			<Button variant="ghost" size="icon" class="md:hidden" aria-label="Search" onclick={() => (search.open = true)}>
+			<Button variant="ghost" size="icon" class="md:hidden" aria-label={locale.t.search} onclick={() => (search.open = true)}>
 				<SearchIcon />
 			</Button>
 			<Button variant="ghost" size="icon" href={REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -117,18 +98,18 @@
 			<Button
 				variant="ghost"
 				size="icon"
-				onclick={toggleTranslate}
-				translate="no"
-				aria-pressed={translated}
-				aria-label={translated ? 'Show in English' : 'Google Translate'}
-				title={translated ? 'Show in English' : 'Google Translate'}
+				href={localize(here, other)}
+				hreflang={other}
+				lang={other}
+				onclick={() => (document.cookie = `${LANG_COOKIE}=${other}; path=/; max-age=31536000; samesite=lax`)}
+				aria-label={locale.t.switchTo}
+				title={locale.t.switchTo}
 			>
 				<LanguagesIcon />
 			</Button>
-			<div id={TRANSLATE_ELEMENT} class="hidden"></div>
 			<ThemeToggle />
-			<Button href="/docs/install" class="ml-1 hidden sm:inline-flex">
-				Download
+			<Button href={locale.href('/docs/install')} class="ml-1 hidden sm:inline-flex">
+				{locale.t.download}
 			</Button>
 		</div>
 	</div>

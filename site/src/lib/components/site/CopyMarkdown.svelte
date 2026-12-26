@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { locale } from '#lib/locale.svelte.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import CopyIcon from '@lucide/svelte/icons/copy';
 	import CheckIcon from '@lucide/svelte/icons/check';
@@ -25,9 +26,9 @@
 
 <div class="flex flex-wrap items-center gap-2">
 	<Button variant="ghost" size="sm" class="-ml-2.5 text-muted-foreground sm:ml-0" onclick={copy}>
-		{#if status === 'done'}<CheckIcon />Copied{:else}<CopyIcon />Copy Markdown{/if}
+		{#if status === 'done'}<CheckIcon />{locale.t.copied}{:else}<CopyIcon />{locale.t.copyMarkdown}{/if}
 	</Button>
 	{#if status === 'failed'}
-		<span class="text-xs text-destructive" role="alert">Could not copy Markdown: {reason}</span>
+		<span class="text-xs text-destructive" role="alert">{locale.t.copyFailed}: {reason}</span>
 	{/if}
 </div>

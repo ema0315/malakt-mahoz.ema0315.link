@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { APP_NAME, SITE_REPO_URL } from '#lib/nav.js';
+	import { locale } from '#lib/locale.svelte.js';
 	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 	import CopyMarkdown from './CopyMarkdown.svelte';
@@ -36,24 +37,24 @@
 			<div class="flex justify-between gap-6">
 				{#if data.prev}
 					<a href={data.prev.url} class="group flex flex-col gap-0.5">
-						<span class="flex items-center gap-1 text-xs text-muted-foreground"><ChevronLeftIcon class="size-3.5" />Previous</span>
+						<span class="flex items-center gap-1 text-xs text-muted-foreground"><ChevronLeftIcon class="size-3.5" />{locale.t.previous}</span>
 						<span class="underline-offset-4 group-hover:underline">{data.prev.label}</span>
 					</a>
 				{:else}<span></span>{/if}
 				{#if data.next}
 					<a href={data.next.url} class="group flex flex-col items-end gap-0.5 text-right">
-						<span class="flex items-center gap-1 text-xs text-muted-foreground">Next<ChevronRightIcon class="size-3.5" /></span>
+						<span class="flex items-center gap-1 text-xs text-muted-foreground">{locale.t.next}<ChevronRightIcon class="size-3.5" /></span>
 						<span class="underline-offset-4 group-hover:underline">{data.next.label}</span>
 					</a>
 				{/if}
 			</div>
 			<div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-				<span>Updated {page.updated ?? 'uncommitted'}</span>
+				<span>{locale.t.updated} {page.updated ?? locale.t.uncommitted}</span>
 				<a class="underline underline-offset-2 hover:text-foreground" href={sourceUrl} target="_blank" rel="noopener">
-					Edit on GitHub
+					{locale.t.edit}
 				</a>
 				<a class="underline underline-offset-2 hover:text-foreground" href={`${page.url}.md`} target="_blank" rel="noopener">
-					View Markdown
+					{locale.t.viewMarkdown}
 				</a>
 			</div>
 		</footer>

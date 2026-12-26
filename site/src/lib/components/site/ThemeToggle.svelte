@@ -1,21 +1,22 @@
 <script lang="ts">
 	import { setMode, userPrefersMode } from 'mode-watcher';
+	import { locale } from '#lib/locale.svelte.js';
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import SunIcon from '@lucide/svelte/icons/sun';
 	import MoonIcon from '@lucide/svelte/icons/moon';
 
-	const choices = [
-		{ value: 'light', label: 'Light' },
-		{ value: 'dark', label: 'Dark' },
+	const choices = $derived([
+		{ value: 'light', label: locale.t.light },
+		{ value: 'dark', label: locale.t.dark },
 		{ value: 'system', label: 'OS' }
-	] as const;
+	] as const);
 </script>
 
 <DropdownMenu.Root>
 	<DropdownMenu.Trigger>
 		{#snippet child({ props })}
-			<Button {...props} variant="ghost" size="icon" aria-label="Theme">
+			<Button {...props} variant="ghost" size="icon" aria-label={locale.t.theme}>
 				<SunIcon class="dark:hidden" />
 				<MoonIcon class="hidden dark:block" />
 			</Button>

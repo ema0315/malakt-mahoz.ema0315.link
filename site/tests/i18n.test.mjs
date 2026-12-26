@@ -1,0 +1,47 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { load } from './vite.mjs';
+
+const { langOf, localize, redirectTo, MESSAGES } = await load('/src/lib/i18n.ts');
+
+test('langOf reads the language from the first part of the path', () => {
+	for (const path of ['/ja', '/ja/', '/ja/docs/ai']) assert.equal(langOf(path), 'ja');
+	for (const path of ['/', '/docs/ai', '/jam2pd']) assert.equal(langOf(path), 'en');
+});
+
+test('localize moves a path to the other language and back', () => {
+	for (const [en, ja] of [
+		['/', '/ja'],
+		['/docs/ai#k3vb', '/ja/docs/ai#k3vb']
+	]) {
+		for (const path of [en, ja]) {
+			assert.equal(localize(path, 'en'), en);
+			assert.equal(localize(path, 'ja'), ja);
+		}
+	}
+});
+
+test('visitors in japan are sent to japanese and others stay in english', () => {
+	assert.equal(redirectTo('/', null, 'JP'), '/ja');
+	assert.equal(redirectTo('/docs/ai', null, 'JP'), '/ja/docs/ai');
+	assert.equal(redirectTo('/docs/ai', null, 'US'), null);
+	assert.equal(redirectTo('/docs/ai', null, undefined), null);
+});
+
+test('the chosen language wins over the country', () => {
+	assert.equal(redirectTo('/docs/ai', 'lang=en', 'JP'), null);
+	assert.equal(redirectTo('/docs/ai', 'q7xk=r9tn; lang=ja', 'US'), '/ja/docs/ai');
+	assert.equal(redirectTo('/docs/ai', 'xlang=en', 'JP'), '/ja/docs/ai');
+});
+
+test('a japanese address is shown as it is', () => {
+	assert.equal(redirectTo('/ja/docs/ai', 'lang=en', 'US'), null);
+});
+
+test('files and page data are given as they are', () => {
+	for (const path of ['/docs/ai.md', '/docs/ai/__data.json']) assert.equal(redirectTo(path, 'lang=ja', 'JP'), null);
+});
+
+test('both languages have every message', () => {
+	assert.deepEqual(Object.keys(MESSAGES.ja), Object.keys(MESSAGES.en));
+});
