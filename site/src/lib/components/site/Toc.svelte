@@ -27,16 +27,16 @@
 
 {#if headings.length}
 	<nav aria-label="On this page" class="text-sm">
-		<div class="mb-3 text-xs tracking-wider text-muted-foreground">On this page</div>
-		<ul class="flex flex-col gap-1.5 border-l">
+		<div class="mb-3 text-xs text-muted-foreground">On this page</div>
+		<ul class="flex flex-col gap-1.5">
 			{#each headings as h (h.id)}
 				<li>
 					<a
 						href={`#${h.id}`}
 						class={cn(
-							'-ml-px block border-l-2 border-transparent py-0.5 leading-snug text-muted-foreground transition-colors hover:text-foreground',
-							h.depth === 3 ? 'pl-6' : 'pl-3',
-							active === h.id && 'border-brand text-foreground'
+							'block py-0.5 leading-snug text-muted-foreground transition-colors hover:text-foreground',
+							h.depth === 3 && 'pl-3',
+							active === h.id && 'text-foreground'
 						)}>{h.text}</a
 					>
 				</li>

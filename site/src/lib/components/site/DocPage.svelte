@@ -19,9 +19,8 @@
 
 <div class="grid gap-10 xl:grid-cols-[minmax(0,1fr)_14rem]">
 	<article class="min-w-0 max-w-3xl">
-		<div class="text-sm text-brand-ink">{page.group}</div>
-		<h1 class="mt-1 text-3xl leading-tight font-bold text-balance sm:text-[2.1rem]">{page.title}</h1>
-		<div class="mt-4">
+		<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+			<h1 class="text-3xl leading-tight font-bold text-balance sm:text-4xl">{page.title}</h1>
 			<CopyMarkdown url={page.url} />
 		</div>
 
@@ -33,18 +32,18 @@
 			{@html page.html}
 		</div>
 
-		<footer class="mt-14 flex flex-col gap-6 border-t pt-6">
-			<div class="grid gap-3 sm:grid-cols-2">
+		<footer class="mt-16 flex flex-col gap-8">
+			<div class="flex justify-between gap-6">
 				{#if data.prev}
-					<a href={data.prev.url} class="group flex flex-col gap-0.5 rounded-lg border p-3 transition-colors hover:bg-accent">
+					<a href={data.prev.url} class="group flex flex-col gap-0.5">
 						<span class="flex items-center gap-1 text-xs text-muted-foreground"><ChevronLeftIcon class="size-3.5" />Previous</span>
-						<span class="font-bold">{data.prev.label}</span>
+						<span class="underline-offset-4 group-hover:underline">{data.prev.label}</span>
 					</a>
 				{:else}<span></span>{/if}
 				{#if data.next}
-					<a href={data.next.url} class="group flex flex-col items-end gap-0.5 rounded-lg border p-3 text-right transition-colors hover:bg-accent">
+					<a href={data.next.url} class="group flex flex-col items-end gap-0.5 text-right">
 						<span class="flex items-center gap-1 text-xs text-muted-foreground">Next<ChevronRightIcon class="size-3.5" /></span>
-						<span class="font-bold">{data.next.label}</span>
+						<span class="underline-offset-4 group-hover:underline">{data.next.label}</span>
 					</a>
 				{/if}
 			</div>
@@ -52,6 +51,9 @@
 				<span>Updated {page.updated ?? 'uncommitted'}</span>
 				<a class="underline underline-offset-2 hover:text-foreground" href={sourceUrl} target="_blank" rel="noopener">
 					Edit on GitHub
+				</a>
+				<a class="underline underline-offset-2 hover:text-foreground" href={`${page.url}.md`} target="_blank" rel="noopener">
+					View Markdown
 				</a>
 			</div>
 		</footer>

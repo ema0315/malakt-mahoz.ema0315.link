@@ -1,7 +1,5 @@
 <script lang="ts">
 	import { REPO_URL } from '#lib/nav.js';
-	import { Button } from '#lib/components/ui/button/index.js';
-	import DownloadIcon from '@lucide/svelte/icons/download';
 
 	interface Asset { name: string; url: string; size: number; os: 'macos' | 'windows' | 'linux' | null }
 	let { latest }: { latest: { tag: string; date: string; url: string; assets: Asset[] } | null } = $props();
@@ -14,29 +12,29 @@
 	const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)} MB`;
 </script>
 
-<h2 id="download" class="mt-11 border-b pb-1.5 text-[1.4rem] font-bold">Download</h2>
+<h2 id="download">Download</h2>
 {#if latest}
-	<p class="mt-4 text-[0.97rem] leading-relaxed">
-		<a class="underline decoration-brand decoration-2 underline-offset-3" href={latest.url} target="_blank" rel="noopener">{latest.tag}</a> {latest.date}
+	<p>
+		<a href={latest.url} target="_blank" rel="noopener">{latest.tag}</a> {latest.date}
 	</p>
-	<div class="mt-4 grid gap-3 sm:grid-cols-3">
-		{#each OS as os (os.id)}
-			{@const files = latest.assets.filter((a) => a.os === os.id)}
-			<div class="flex flex-col gap-2 rounded-lg border p-4">
-				<div class="font-bold">{os.label}</div>
-				{#each files as f (f.url)}
-					<Button href={f.url} variant="outline" size="sm" class="h-auto justify-start py-1.5 text-left whitespace-normal">
-						<DownloadIcon />
-						<span class="flex flex-col"><span class="break-all">{f.name}</span><span class="text-xs text-muted-foreground">{mb(f.size)}</span></span>
-					</Button>
-				{:else}
-					<span class="text-sm text-muted-foreground">None</span>
+	<div class="table-wrap mt-4">
+		<table>
+			<tbody>
+				{#each OS as os (os.id)}
+					{@const files = latest.assets.filter((a) => a.os === os.id)}
+					{#each files as f, i (f.url)}
+						<tr>
+							{#if i === 0}<th scope="row" rowspan={files.length}>{os.label}</th>{/if}
+							<td><a href={f.url}>{f.name}</a></td>
+							<td class="text-right whitespace-nowrap text-muted-foreground tabular-nums">{mb(f.size)}</td>
+						</tr>
+					{/each}
 				{/each}
-			</div>
-		{/each}
+			</tbody>
+		</table>
 	</div>
 {:else}
-	<p class="mt-4 text-[0.97rem] leading-relaxed">
-		No release on <a class="underline decoration-brand decoration-2 underline-offset-3" href={`${REPO_URL}/releases`} target="_blank" rel="noopener">GitHub Releases</a> yet.
+	<p>
+		No release on <a href={`${REPO_URL}/releases`} target="_blank" rel="noopener">GitHub Releases</a> yet.
 	</p>
 {/if}

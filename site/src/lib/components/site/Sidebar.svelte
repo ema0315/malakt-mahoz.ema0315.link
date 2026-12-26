@@ -15,13 +15,13 @@
 			aria-current={here === tab.base ? 'page' : undefined}
 			class={cn(
 				'block rounded-md px-2.5 py-1.5 transition-colors hover:bg-accent',
-				here === tab.base && 'bg-accent font-bold'
+				here === tab.base && 'bg-accent'
 			)}>Overview</a
 		>
 	</div>
 	{#each tab.groups as g (g.title)}
 		<div class="flex flex-col gap-1">
-			<div class="px-2.5 pb-1 text-xs tracking-wider text-muted-foreground">{g.title}</div>
+			<div class="px-2.5 pb-1 text-xs text-muted-foreground">{g.title}</div>
 			<ul class="flex flex-col gap-px">
 				{#each g.pages as p (p.url)}
 					{@const active = here === p.url}
@@ -31,8 +31,8 @@
 							onclick={onnavigate}
 							aria-current={active ? 'page' : undefined}
 							class={cn(
-								'relative block rounded-md px-2.5 py-1.5 leading-snug transition-colors hover:bg-accent',
-								active && 'bg-accent font-bold before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-full before:bg-brand'
+								'block rounded-md px-2.5 py-1.5 leading-snug transition-colors hover:bg-accent',
+								active && 'bg-accent'
 							)}>{p.label}</a
 						>
 					</li>

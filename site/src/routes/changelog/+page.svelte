@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { APP_NAME, REPO_URL } from '#lib/nav.js';
+	import { APP_NAME } from '#lib/nav.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import type { PageProps } from './$types';
 
@@ -11,20 +11,16 @@
 </svelte:head>
 
 <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-	<div class="text-sm text-brand-ink">Changelog</div>
-	<h1 class="mt-1 text-3xl font-bold sm:text-[2.1rem]">Changelog</h1>
-	<p class="mt-3 leading-relaxed text-muted-foreground">
-		Releases on <a class="underline underline-offset-2" href={`${REPO_URL}/releases`} target="_blank" rel="noopener">GitHub Releases</a>, newest first.
-	</p>
+	<h1 class="text-3xl font-bold sm:text-4xl">Changelog</h1>
 
 	{#if data.releases.length === 0}
-		<p class="mt-10 rounded-lg border p-6 text-muted-foreground">No releases yet.</p>
+		<p class="mt-10 text-muted-foreground">No releases yet.</p>
 	{:else}
 		<div class="mt-10 flex flex-col gap-12">
 			{#each data.releases as r (r.tag)}
 				<section class="flex flex-col gap-3">
-					<div class="flex flex-wrap items-baseline gap-3 border-b pb-2">
-						<h2 id={r.tag} class="text-2xl font-bold"><a href={r.url} target="_blank" rel="noopener">{r.name}</a></h2>
+					<div class="flex flex-wrap items-baseline gap-3">
+						<h2 id={r.tag} class="text-2xl font-bold"><a class="underline-offset-4 hover:underline" href={r.url} target="_blank" rel="noopener">{r.name}</a></h2>
 						<span class="text-sm text-muted-foreground tabular-nums">{r.date}</span>
 						{#if r.prerelease}<Badge variant="secondary">Prerelease</Badge>{/if}
 					</div>

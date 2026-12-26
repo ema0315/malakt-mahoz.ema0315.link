@@ -5,8 +5,6 @@
 	import HashIcon from '@lucide/svelte/icons/hash';
 	import SearchIcon from '@lucide/svelte/icons/search';
 	import CornerDownLeftIcon from '@lucide/svelte/icons/corner-down-left';
-	import ArrowUpIcon from '@lucide/svelte/icons/arrow-up';
-	import ArrowDownIcon from '@lucide/svelte/icons/arrow-down';
 	import { search } from '#lib/search.svelte.js';
 	import { clip, find, group, marks, terms, type Entry, type Mark } from '#lib/search.js';
 
@@ -61,10 +59,10 @@
 <Dialog.Root bind:open={search.open}>
 	<Dialog.Portal>
 		<Dialog.Overlay
-			class="fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] duration-150 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
+			class="fixed inset-0 z-50 bg-black/40 duration-150 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
 		/>
 		<Dialog.Content
-			class="fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-[640px] -translate-x-1/2 overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-2xl ring-1 ring-black/5 outline-none duration-150 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=open]:slide-in-from-top-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97]"
+			class="fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-[640px] -translate-x-1/2 overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-lg outline-none duration-150 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=open]:slide-in-from-top-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97]"
 		>
 			<Dialog.Title class="sr-only">Search</Dialog.Title>
 			<Dialog.Description class="sr-only">Search pages and headings</Dialog.Description>
@@ -89,7 +87,7 @@
 						{:else}
 							{#each groups as g (g.title)}
 								<Command.Group value={g.title}>
-									<Command.GroupHeading class="sticky top-0 z-10 bg-popover px-2 pt-3 pb-1 text-[11px] font-bold tracking-wide text-muted-foreground">
+									<Command.GroupHeading class="sticky top-0 z-10 bg-popover px-2 pt-3 pb-1 text-[11px] text-muted-foreground">
 										{g.title}
 									</Command.GroupHeading>
 									<Command.GroupItems>
@@ -99,8 +97,8 @@
 												onSelect={() => open(h.entry.url)}
 												class="group/item relative flex min-h-9 cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors duration-75 select-none data-selected:bg-accent dark:data-selected:bg-foreground/[0.07]"
 											>
-												<span class="flex size-6 shrink-0 items-center justify-center rounded border bg-background text-muted-foreground transition-colors group-data-selected/item:border-brand/40 group-data-selected/item:text-brand-ink">
-													{#if h.entry.heading}<HashIcon class="size-3.5" />{:else}<FileTextIcon class="size-3.5" />{/if}
+												<span class="shrink-0 text-muted-foreground">
+													{#if h.entry.heading}<HashIcon class="size-4" />{:else}<FileTextIcon class="size-4" />{/if}
 												</span>
 												<span class="flex min-w-0 flex-1 flex-col">
 													<span class="flex min-w-0 items-baseline gap-2">
@@ -124,20 +122,6 @@
 						{/if}
 					</Command.Viewport>
 				</Command.List>
-				<div class="flex h-9 items-center gap-4 border-t bg-muted/40 px-4 text-[11px] text-muted-foreground">
-					<span class="flex items-center gap-1.5">
-						<kbd class="inline-flex size-4 items-center justify-center rounded border bg-background"><ArrowUpIcon class="size-2.5" /></kbd>
-						<kbd class="inline-flex size-4 items-center justify-center rounded border bg-background"><ArrowDownIcon class="size-2.5" /></kbd>
-						Select
-					</span>
-					<span class="flex items-center gap-1.5">
-						<kbd class="inline-flex size-4 items-center justify-center rounded border bg-background"><CornerDownLeftIcon class="size-2.5" /></kbd>
-						Open
-					</span>
-					{#if index && hits.length > 0}
-						<span class="ml-auto tabular-nums">{hits.length} {hits.length === 1 ? 'result' : 'results'}</span>
-					{/if}
-				</div>
 			</Command.Root>
 		</Dialog.Content>
 	</Dialog.Portal>
