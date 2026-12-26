@@ -4,13 +4,13 @@ Makes a new task each time a set time comes, like a weekly report. A template in
 
 ## Location
 
-A workspace schedule lives in “定時タスク” of the workspace right-click menu or the workspace settings, and makes tasks in that workspace.
+A workspace schedule lives in “Scheduled tasks” of the workspace right-click menu or the workspace settings, and makes tasks in that workspace.
 
 ![](images/schedule-menu-2x.webp)
 
-Schedules for tasks outside any workspace live in “設定” › “AI” › “定時タスク” with the place set to “未所属”.
+Schedules for tasks outside any workspace live in “Settings” › “AI” › “Scheduled tasks” with the place set to “No workspace”.
 
-“＋” opens “新規定時タスク” with the title ready to type. Click a row to edit in place. Esc discards a draft. Switch “有効” to “停止” to pause.
+“＋” opens “New scheduled task” with the title ready to type. Click a row to edit in place. Esc discards a draft. Switch “Enabled” to “Stopped” to pause.
 
 ![](images/schedule-place-2x.webp)
 
@@ -30,19 +30,19 @@ A template holds every task field, copied as is into each new task.
 | Assignees | With R, A, C or I roles. Empty means the workspace default. |
 | Start, due | Same day, next day, 2 days, 3 days, 1 week or 2 weeks after, with a time. Empty due means the workspace default. |
 | Notices | How early to notify when there is a due date |
-| Labels, sync targets, description | Empty means the workspace default. “ワークスペースの設定に戻す” resets them. |
+| Labels, sync targets, description | Empty means the workspace default. “Reset to workspace setting” resets them. |
 | Parent | An open task of the workspace. A deleted parent means no parent. |
 | Subtasks | Listed titles become subtasks. |
 | Attachments | Up to 50 files of 10MB each, attached to each new task. |
 | AI instruction | Up to 4000 characters. Shift+Enter for a new line, Enter to save. |
 
-The creator is recorded as “定時タスク” in the history.
+The creator is recorded as “Scheduled task” in the history.
 
 ## Runs
 
 | Topic | Behavior |
 | --- | --- |
-| Adding or editing | Makes no task. The next run is the first one still ahead, shown next to “いつ”. |
+| Adding or editing | Makes no task. The next run is the first one still ahead, shown next to “When”. |
 | App closed | Runs only while the app runs, also while locked. Launch makes only the newest missed run. |
 | Late runs | A run more than 5 minutes late notifies with the name, the run time and the actual time. Missed runs list the first 5 and a count. Click opens the task. |
 | Resuming | The next run counts from the moment of resuming. |

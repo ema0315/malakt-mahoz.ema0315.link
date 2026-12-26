@@ -1,6 +1,6 @@
 # Timer
 
-A plain countdown and stopwatch. Right-click the top bar and pick “新しいウィンドウ” › “タイマー” to open it in its own window. On macOS, use “タイマー” in the app menu or “設定” › “一般” › “ウィンドウ”.
+A plain countdown and stopwatch. Right-click the top bar and pick “New window” › “Timer” to open it in its own window. On macOS, use “Timer” in the app menu or “Settings” › “General” › “Window”.
 
 ![](images/timer-open-2x.webp)
 

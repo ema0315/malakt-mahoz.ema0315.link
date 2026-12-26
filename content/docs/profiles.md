@@ -7,8 +7,8 @@ Press the person icon on the right of the top bar to open the profile list.
 | Action | Behavior |
 | --- | --- |
 | Click a row | Opens that profile in a new window and process. Bots and runs of the current profile keep going. An open profile comes to the front. |
-| “プロファイルを追加” | A name field appears in place. Enter adds and opens the profile. Esc cancels. |
-| Row buttons | Rename, change icon and color, delete. Delete needs “はい” and removes all data of the profile. The default and the current profile cannot be deleted. |
+| “Add profile” | A name field appears in place. Enter adds and opens the profile. Esc cancels. |
+| Row buttons | Rename, change icon and color, delete. Delete needs “Yes” and removes all data of the profile. The default and the current profile cannot be deleted. |
 | Default profile | Has no name at first. You can name it. |
 
 ## Icon

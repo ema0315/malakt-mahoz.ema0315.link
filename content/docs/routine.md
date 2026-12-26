@@ -4,13 +4,13 @@ A bot runs an instruction in a workspace each time a set time comes, like a week
 
 ## Location
 
-A workspace routine lives in “ルーティン” of the workspace right-click menu or the workspace settings. The bot reads tasks of that workspace.
+A workspace routine lives in “Routines” of the workspace right-click menu or the workspace settings. The bot reads tasks of that workspace.
 
-Routines outside any workspace live in “設定” › “AI” › “ルーティン” with the place set to “未所属”.
+Routines outside any workspace live in “Settings” › “AI” › “Routines” with the place set to “No workspace”.
 
 ![](images/routine-workspace-2x.webp)
 
-“＋” opens “新規ルーティン” with the name ready to type. Click a row to edit in place. Esc discards a draft. “有効 / 停止” pauses it.
+“＋” opens “New routine” with the name ready to type. Click a row to edit in place. Esc discards a draft. “Enabled / Stopped” pauses it.
 
 ![](images/routine-editor-2x.webp)
 
@@ -27,10 +27,10 @@ Routines outside any workspace live in “設定” › “AI” › “ルー�
 
 | Topic | Behavior |
 | --- | --- |
-| First run | Today if today's time is ahead. The next run shows next to “いつ”. |
+| First run | Today if today's time is ahead. The next run shows next to “When”. |
 | Run now | ▶ runs once without moving the next run, even when paused. |
 | Result | A background chat, then a notice. Clicking it opens the chat to continue. |
-| Context | The workspace task list and its AI rules for “いつも” and “自動の処理”. |
+| Context | The workspace task list and its AI skills. |
 | Commands | git, gh and agent requests run without confirmation. Delete and import never run. |
 | Failure | A missing key or network error notifies with the reason. ▶ retries. |
 | App closed | Runs only while the app runs, also while locked. Launch runs only the newest missed run. |

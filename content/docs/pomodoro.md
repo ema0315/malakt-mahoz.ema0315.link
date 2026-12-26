@@ -1,6 +1,6 @@
 # Pomodoro
 
-A timer that alternates work and breaks. Right-click the top bar and pick “新しいウィンドウ” › “ポモドーロ” to open it in its own window. On macOS, use “ポモドーロ” in the app menu or “設定” › “一般” › “ウィンドウ”.
+A timer that alternates work and breaks. Right-click the top bar and pick “New window” › “Pomodoro” to open it in its own window. On macOS, use “Pomodoro” in the app menu or “Settings” › “General” › “Window”.
 
 ![](images/pomodoro-open-2x.webp)
 
@@ -8,10 +8,10 @@ A timer that alternates work and breaks. Right-click the top bar and pick “新
 
 | Topic | Behavior |
 | --- | --- |
-| Task | With a task chosen, each finished work step adds to its “作業時間”. The task detail shows the total and count for measured tasks. |
+| Task | With a task chosen, each finished work step adds to its “Work time”. The task detail shows the total and count for measured tasks. |
 | No task | Measuring without a task works. Switching tasks keeps time on the previous one. |
 | Counting | Paused time is skipped. Work under 1 minute is not recorded. |
-| Step end | A bell and OS notice like [due notices](notices.md), and the ring glows. Clicking the notice brings the window forward. The next step waits. “休憩を自動で始める” starts only the break after work. |
+| Step end | A bell and OS notice like [due notices](notices.md), and the ring glows. Clicking the notice brings the window forward. The next step waits. “Start breaks automatically” starts only the break after work. |
 | Long break | After the set number of work steps |
 | Closing | The timer keeps running. A window open at quit reopens at launch. |
 | Keys | `Space` starts and pauses. `Esc` closes the task list and settings. |
@@ -30,13 +30,13 @@ Open with the gear in the window.
 
 | Setting | Default | Range |
 | --- | --- | --- |
-| 作業 | 25 minutes | 1 to 180 minutes |
-| 休憩 | 5 minutes | 1 to 180 minutes |
-| 長い休憩 | 15 minutes | 1 to 180 minutes |
-| 長い休憩までの回数 | 4 | 1 to 12 |
-| 休憩を自動で始める | Off | |
-| 作業を始めたときの音楽 | None | None, play, pause |
-| 休憩を始めたときの音楽 | None | None, play, pause |
+| Work | 25 minutes | 1 to 180 minutes |
+| Break | 5 minutes | 1 to 180 minutes |
+| Long break | 15 minutes | 1 to 180 minutes |
+| Sessions until long break | 4 | 1 to 12 |
+| Start breaks automatically | Off | |
+| Music when work starts | None | None, play, pause |
+| Music when a break starts | None | None, play, pause |
 
 ![](images/pomodoro-settings-2x.webp)
 

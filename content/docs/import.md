@@ -7,7 +7,7 @@ Imports exports of Notion, Redmine, Backlog and ClickUp, plus Slack reminders an
 | Place | Steps |
 | --- | --- |
 | ↑ import above the list | Pick a file. The format is detected from its content and tasks go to the open workspace. An export zip of this app restores everything as before. |
-| “設定” › “連携と同期” | Press “連携を追加”, pick a service, a file and a target, then “取り込む”. Slack takes a kind instead of a file. The target is a new or existing workspace. With a server URL, Redmine and Backlog put issue URLs into task URLs. |
+| “Settings” › “Integrations and sync” | Press “Add integration”, pick a service, a file and a target, then “Import”. Slack takes a kind instead of a file. The target is a new or existing workspace. With a server URL, Redmine and Backlog put issue URLs into task URLs. |
 | AI and MCP | The `import_tasks` tool. `source` is `file`, `slack_reminders` or `slack_list`. |
 
 ![](images/import-file-2x.webp)
@@ -28,7 +28,7 @@ One import is one step, undone whole with Ctrl+Z.
 | Topic | Behavior |
 | --- | --- |
 | Fields | Title, description, status, priority, assignees, start, due, progress, parent, labels, URLs and comments. Trackers, types and tags become labels. |
-| Status and priority | Matched by the standard English and Japanese names. Unknown status is “未着手”, unknown priority “なし”. |
+| Status and priority | Matched by the standard English and Japanese names. Unknown status is “Not started”, unknown priority “None”. |
 | Assignees | Matched by name in the workspace, else added there. |
 | Comments | Credited to a matching assignee, else the name leads the text. |
 | Encodings | UTF-8, UTF-16, CP932 Shift_JIS, EUC-JP |

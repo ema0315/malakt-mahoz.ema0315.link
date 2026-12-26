@@ -70,7 +70,7 @@ Windows のアプリはコンソールウィンドウを開きません。PowerS
 | `issue_ticket`、`revoke_tickets` | 完了チケットの発行、失効 |
 | `create_workspace`、`update_workspace`、`delete_workspace` | 作成、名前の変更、移動、並べ替え、削除 |
 | `get_workspace_settings`、`update_workspace_settings` | 基準日、新しいタスクの既定値、ターミナルのフォルダー |
-| `list_ai_rules`、`create_ai_rule`、`update_ai_rule`、`delete_ai_rule` | 全体とワークスペースの AI のルール。サーバーは、有効なルールに従うようエージェントに伝えます。 |
+| `list_ai_skills`、`create_ai_skill`、`update_ai_skill`、`delete_ai_skill` | 全体とワークスペースの AI のスキル。サーバーは、有効なスキルに従うようエージェントに伝えます。 |
 | `list_artifacts`、`get_artifact`、`create_artifact`、`update_artifact`、`delete_artifact` | アーティファクトのページ。`link` を説明やコメントに入れると、ページを開くチップになります。 |
 | `create_person`、`update_person`、`delete_person` | 作成、名前とメモとワークスペースの編集、削除。作成時に `workspace_id` を指定すると、そのワークスペースに追加します。 |
 | `list_categories`、`list_notices`、`mark_notices_read` | ラベル、通知、既読にする操作。ラベルはワークスペースごとです。`workspace_id` がない場合は、最上位のワークスペースごとにまとめます。 |
@@ -102,7 +102,7 @@ Windows のアプリはコンソールウィンドウを開きません。PowerS
 
 ![](images/mcp-access-key-2x.webp)
 
-一覧には、キーごとの名前、権限、ロック中の利用、時間帯、最後に使った日時、状態を表示します。行をクリックすると編集できます。Esc か「← アクセスキー」で戻ります。
+一覧には、キーごとの名前、権限、ロック中の利用、時間帯、最後に使った日時、状態を表示します。行をクリックすると編集できます。Esc か「アクセスキー」で戻ります。
 
 | キーごとの設定 | 標準 |
 | --- | --- |

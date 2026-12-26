@@ -1,6 +1,6 @@
 # Done Tickets
 
-Issue a ticket from “完了チケット” in the task detail, then redeem it from the command line. Use it for scripts and for reporting while the app is closed.
+Issue a ticket from “Completion ticket” in the task detail, then redeem it from the command line. Use it for scripts and for reporting while the app is closed.
 
 ![](images/tickets-open-2x.webp)
 

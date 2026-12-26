@@ -1,6 +1,6 @@
 # MCP Server
 
-Agents like Claude Code in a terminal can read and write tasks, workspaces, people and comments. The app executable is the MCP server. It talks over standard input and output, with no network or port. “起動する” in the settings also opens it on a local [HTTP port](#http) while the app runs.
+Agents like Claude Code in a terminal can read and write tasks, workspaces, people and comments. The app executable is the MCP server. It talks over standard input and output, with no network or port. “Start” in the settings also opens it on a local [HTTP port](#http) while the app runs.
 
 ```sh
 malakt-mahoz mcp
@@ -70,7 +70,7 @@ Tools are defined in TypeSpec under `api/*.tsp`. `malakt-mahoz api` prints them 
 | `issue_ticket`, `revoke_tickets` | Issue and revoke done tickets |
 | `create_workspace`, `update_workspace`, `delete_workspace` | Create, rename, move, reorder, delete |
 | `get_workspace_settings`, `update_workspace_settings` | Base date, new task defaults, terminal folder |
-| `list_ai_rules`, `create_ai_rule`, `update_ai_rule`, `delete_ai_rule` | Global and workspace AI rules. The server tells agents to follow active rules. |
+| `list_ai_skills`, `create_ai_skill`, `update_ai_skill`, `delete_ai_skill` | Global and workspace AI skills. The server tells agents to follow active skills. |
 | `list_artifacts`, `get_artifact`, `create_artifact`, `update_artifact`, `delete_artifact` | Artifact pages. `link` in a description or comment becomes a chip that opens the page. |
 | `create_person`, `update_person`, `delete_person` | Create, edit name, note and workspaces, delete. `workspace_id` on create adds the person there. |
 | `list_categories`, `list_notices`, `mark_notices_read` | Labels, notices, mark read. Labels are per workspace, grouped by top workspace without `workspace_id`. |
@@ -98,11 +98,11 @@ Tools are defined in TypeSpec under `api/*.tsp`. `malakt-mahoz api` prints them 
 
 ## Access Keys
 
-Give each agent its own key to limit what it can do. Issue keys in “設定” › “セキュリティ” › “アクセスキー” › “アクセスキーを発行” and pass them in `MALAKT_MAHOZ_KEY`.
+Give each agent its own key to limit what it can do. Issue keys in “Settings” › “Security” › “Access key” › “Issue access key” and pass them in `MALAKT_MAHOZ_KEY`.
 
 ![](images/mcp-access-key-2x.webp)
 
-The list shows name, rights, lock access, hours, last use and state per key. Click a row to edit. Esc or “← アクセスキー” returns.
+The list shows name, rights, lock access, hours, last use and state per key. Click a row to edit. Esc or “Access key” returns.
 
 | Per key | Default |
 | --- | --- |
@@ -115,9 +115,9 @@ The list shows name, rights, lock access, hours, last use and state per key. Cli
 | Copy | The detail copies the key, a Claude Code command and a JSON MCP config. |
 | Changes | Checked on every call, so revoked or changed keys apply to running servers at once. |
 | Locked access | Allowing it asks for the passkey when the lock is on, so nobody can allow it while you are away. |
-| Rotate | “ローテート” replaces only the secret and keeps the rest. The old one stops at once. Cannot be undone. Asks for the passkey for keys with locked access. |
-| Revoke | “失効させる”. Cannot be undone. |
-| Shortcut | Also from “設定” › “アクセスキー” in the plug button menu of the app terminal. |
+| Rotate | “Rotate” replaces only the secret and keeps the rest. The old one stops at once. Cannot be undone. Asks for the passkey for keys with locked access. |
+| Revoke | “Revoke”. Cannot be undone. |
+| Shortcut | Also from “Settings” › “Access key” in the plug button menu of the app terminal. |
 
 ### Period and Hours
 
@@ -125,9 +125,9 @@ The key detail sets when the key works, in local time.
 
 | Field | Values |
 | --- | --- |
-| Start | Same calendar as task due dates. `12/1`, `12/1 9:00` and `明日` work. A date starts at the beginning of the day. “外す” returns to issue time. |
-| Expiry | Same calendar. A date lasts to the end of the day. “期間” offers 1 hour, today, 7, 30 and 90 days. |
-| Hours | Always, daily, weekdays or per weekday, in 30 minute steps. Per weekday has a switch and hours per day, “なし” when off. An end before the start crosses midnight, shown as “翌日”. |
+| Start | Same calendar as task due dates. `12/1`, `12/1 9:00` and `明日` work. A date starts at the beginning of the day. “Remove” returns to issue time. |
+| Expiry | Same calendar. A date lasts to the end of the day. “Period” offers 1 hour, today, 7, 30 and 90 days. |
+| Hours | Always, daily, weekdays or per weekday, in 30 minute steps. Per weekday has a switch and hours per day, “None” when off. An end before the start crosses midnight, shown as “Next day”. |
 
 Outside them, MCP returns an error with the key name and hours, and commands print the same and exit with code 3. Running servers stop at the next call. Keys unusable now show why in the list and detail.
 
@@ -141,7 +141,7 @@ For `mcpServers` configs like Cursor, put `MALAKT_MAHOZ_KEY` in `env`. `malakt-m
 
 ## Keyless Connections
 
-Connections without `MALAKT_MAHOZ_KEY` or `Authorization` follow the rules in “設定” › “セキュリティ” › “MCP の接続” › “キーなしの接続”. Add any number with “キーなしで使える時間を追加”.
+Connections without `MALAKT_MAHOZ_KEY` or `Authorization` follow the rules in “Settings” › “Security” › “MCP connections” › “Keyless access”. Add any number with “Add hours for keyless access”.
 
 ![](images/mcp-keyless-2x.webp)
 
@@ -154,7 +154,7 @@ Connections without `MALAKT_MAHOZ_KEY` or `Authorization` follow the rules in �
 | Topic | Behavior |
 | --- | --- |
 | Matching | Any matching rule allows access. Read and write if any match allows it, else read only. |
-| No rules | Keyless connections can do nothing. The list shows “なし” and that a key is required. |
+| No rules | Keyless connections can do nothing. The list shows “None” and that a key is required. |
 | Default | One rule, read and write at all times, as before keys existed. Older “読み取りのみ” or “使えない” settings move to matching rules. |
 | Outside hours | MCP returns the keyless hours and that a key is needed otherwise. Commands exit with code 3. |
 
@@ -163,13 +163,13 @@ Connections without `MALAKT_MAHOZ_KEY` or `Authorization` follow the rules in �
 | Keyless on weekday daytime only | One rule with hours weekdays 9:00〜18:00 |
 | Keyless reading while locked | Read only, locked access allowed |
 | Keyless read and write at night, even locked | Hours daily 22:00〜6:00, locked access allowed |
-| Always require a key | Remove every rule with “この決まりを外す” |
+| Always require a key | Remove every rule with “Remove this rule” |
 
 [Registrations made by the app terminal](#from-the-app-terminal) are keyless. After removing the rules, register those agents again with a key. A key written in `~/.cursor/mcp.json` stays when the app terminal rewrites the entry.
 
 ## HTTP
 
-“起動する” in “設定” › “セキュリティ” › “MCP の接続” › “HTTP 接続” also serves MCP Streamable HTTP. “停止する” closes it. “起動時に自動起動” opens it at launch. Off by default.
+“Start” in “Settings” › “Security” › “MCP connections” › “HTTP connection” also serves MCP Streamable HTTP. “Stop” closes it. “Start automatically at launch” opens it at launch. Off by default.
 
 ![](images/mcp-http-2x.webp)
 
@@ -182,9 +182,9 @@ http://127.0.0.1:39217/mcp
 | Topic | Behavior |
 | --- | --- |
 | Access | Only `127.0.0.1`. Requests with another `Origin` or `Host` are refused. |
-| Auto port | Reuses the last port if free, starting at 39217. Otherwise the next free port from 39217, remembered for next time. The URL shows next to “受付中”. |
+| Auto port | Reuses the last port if free, starting at 39217. Otherwise the next free port from 39217, remembered for next time. The URL shows next to “Open”. |
 | Fixed port | Opens only on the chosen port, editable by clicking the number. If it is taken, it stays stopped and says why, including another running Malakt Mahoz. A failure at launch shows at the top. |
-| State | “受付中” with the URL and “URL をコピー”, or “停止中”. |
+| State | “Open” with the URL and “Copy URL”, or “Stopped”. |
 | Keys | `Authorization: Bearer <key>`. Keyless rules, lock, read only and hours work as with stdio. |
 | Quit | The port closes with the app. |
 | Protocol | `Mcp-Session-Id` is returned on `initialize`. No server notices, so `GET` returns 405. |
@@ -197,7 +197,7 @@ While HTTP is open, a new key's detail copies this command too. With an auto por
 
 ## Lock
 
-With the lock on, access works only while the app is unlocked, except keys with locked access. Locking or quitting the app makes running servers answer “ロックされています” at once. Unlocking resumes without restarting servers.
+With the lock on, access works only while the app is unlocked, except keys with locked access. Locking or quitting the app makes running servers answer “Locked” at once. Unlocking resumes without restarting servers.
 
 While unlocked, the app writes the time to the database every minute, and servers work only with a time within 150 seconds. After a crash, access stops after 150 seconds. Since servers need the running app, only commands like `malakt-mahoz tasks` with a key allowed while locked work while the app is closed.
 

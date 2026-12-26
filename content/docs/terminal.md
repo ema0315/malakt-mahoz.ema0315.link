@@ -15,7 +15,7 @@ A shell inside the app. Full-screen programs like `claude` of Claude Code and `v
 
 ## From a Task
 
-The terminal button in the task detail opens a terminal named after the task. It starts in “ターミナルのフォルダー” of the workspace settings, where `~` is home, else in home. `MALAKT_TASK_ID`, `MALAKT_TASK_TITLE` and `MALAKT_WORKSPACE` hold the task ID, title and workspace name.
+The terminal button in the task detail opens a terminal named after the task. It starts in “Terminal folder” of the workspace settings, where `~` is home, else in home. `MALAKT_TASK_ID`, `MALAKT_TASK_TITLE` and `MALAKT_WORKSPACE` hold the task ID, title and workspace name.
 
 ## MCP
 
@@ -38,7 +38,7 @@ Dropped files and images put their path in the input line, quoted when it has sp
 
 256 colors and TrueColor, bold, italic, underline, strikethrough, wide characters and the alternate screen. Box and block characters fill the cell, so frames join. Resizing sends columns and rows to the program.
 
-Each character uses the first font that has it in “設定” › “等幅フォント”. The default is the system monospace font and the bundled JetBrainsMono Nerd Font Mono. Nerd Font icons of oh-my-posh and Starship prompts come from the second, so they show without installing a Nerd Font, as in Windows Terminal. Powerline triangles and half circles fill the cell and meet the next color without gaps.
+Each character uses the first font that has it in “Settings” › “Appearance” › “Colors and fonts” › “Monospace font”. The default is the system monospace font and the bundled JetBrainsMono Nerd Font Mono. Nerd Font icons of oh-my-posh and Starship prompts come from the second, so they show without installing a Nerd Font, as in Windows Terminal. Powerline triangles and half circles fill the cell and meet the next color without gaps.
 
 ## Keys
 
@@ -74,11 +74,11 @@ Switching tabs moves key focus into the page. `Ctrl + ?` opens the key list in a
 
 ## Downloads and PDF
 
-Downloads go to the OS download folder. A download icon right of the URL field shows the unseen count and progress. Click it or press `Ctrl + J`, `⌥⌘L` on macOS, for a list under the icon, as in Chrome. An item or its folder button reveals the file in Explorer or Finder. Dragging an item onto another app or a folder copies the file there on Windows and macOS. Right-click offers “開く”, “リンクをコピー” and “一覧から削除”.
+Downloads go to the OS download folder. A download icon right of the URL field shows the unseen count and progress. Click it or press `Ctrl + J`, `⌥⌘L` on macOS, for a list under the icon, as in Chrome. An item or its folder button reveals the file in Explorer or Finder. Dragging an item onto another app or a folder copies the file there on Windows and macOS. Right-click offers “Open”, “Copy link” and “Remove from list”.
 
-`Ctrl + P`, print buttons in the page and “印刷” in the Windows page menu all open the same print dialog. “PDF に保存” saves a PDF named after the page title to the download folder, numbered on name clashes, and lists it under downloads. The preview shows pages built with the current settings, rebuilt on change, above in narrow panes and left in wide ones. It uses the same build as saving, so pages whose fonts cannot be embedded show up there. “プリンター” opens the OS print dialog.
+`Ctrl + P`, print buttons in the page and “Print” in the Windows page menu all open the same print dialog. “Save as PDF” saves a PDF named after the page title to the download folder, numbered on name clashes, and lists it under downloads. The preview shows pages built with the current settings, rebuilt on change, above in narrow panes and left in wide ones. It uses the same build as saving, so pages whose fonts cannot be embedded show up there. “Printer” opens the OS print dialog.
 
-Settings follow Chrome's order, with paper size, pages per sheet, margins, scale and options under “詳細設定”. They are remembered at each PDF save.
+Settings follow Chrome's order, with paper size, pages per sheet, margins, scale and options under “More settings”. They are remembered at each PDF save.
 
 | Setting | Values |
 | --- | --- |
@@ -94,8 +94,8 @@ Settings follow Chrome's order, with paper size, pages per sheet, margins, scale
 | --- | --- |
 | Missing settings | The OS browser engine on macOS and Linux lacks them. |
 | Fonts | Always embedded. A saved PDF with an unembedded font is removed and the font names appear as a failure in the list. |
-| Folder | “ダウンロードの保存先” in “設定” › “データ”, also from the gear of the list. “保存先を毎回確認する” asks after each download and moves the file. Cancel removes it. |
-| Date folders | “日付のフォルダ” saves into a date folder. `yyyy`, `yy`, `mm`, `dd` are dates, `/` nests folders, `'…'` is literal. PDFs follow it too. |
+| Folder | “Download location” in “Settings” › “General” › “Data”, also from the gear of the list. “Ask where to save every time” asks after each download and moves the file. Cancel removes it. |
+| Date folders | “Dated folders” saves into a date folder. `yyyy`, `yy`, `mm`, `dd` are dates, `/` nests folders, `'…'` is literal. PDFs follow it too. |
 | List | Kept until removed. Removing an entry keeps the file. |
 | Popups | Windows opened by middle-clicking a link share reload, back, forward, find, print and full screen keys. `Ctrl + W`, `⌘ + W` on macOS, closes them. |
 
@@ -131,8 +131,8 @@ Buttons above the shell expand it over the chat or detach it into its own window
 | --- | --- |
 | `exit` with success | The terminal closes. |
 | Failure | It stays with the output and the exit code. |
-| Restart | Enter, “再起動” by the exit code or in the tab menu restarts the same shell in the same tab, folder and variables. The tab menu also restarts a running shell. |
-| Early failure | A shell that fails before any input, like a WSL launch error, restarts after 2, 4 and 8 seconds, then waits for “再起動”. |
+| Restart | Enter, “Restart” by the exit code or in the tab menu restarts the same shell in the same tab, folder and variables. The tab menu also restarts a running shell. |
+| Early failure | A shell that fails before any input, like a WSL launch error, restarts after 2, 4 and 8 seconds, then waits for “Restart”. |
 | Closing a tab | “×” or middle click ends the shell. Browser tabs close the same way. |
 | Quitting the app | Ends every shell and program inside. |
 

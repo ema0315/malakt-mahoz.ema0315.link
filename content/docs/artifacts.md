@@ -6,7 +6,7 @@ A single page made by a bot, for content that reads better as a page than as tex
 
 Ask a bot to chart the progress of a workspace or turn a table into a page. Ask again to change it, and the bot rewrites the same artifact while an open tab updates in place.
 
-You can also make one by hand. Open “アーティファクト” in the side menu and pick HTML or Markdown with “＋”. It is made at once with a default title ready to edit. The pencil edits title, kind and content, with syntax colors and line numbers. If a bot or another window changes the same field while you edit, saving stops and tells you. “読み直す” loads the current content.
+You can also make one by hand. Open “Artifacts” in the side menu and pick HTML or Markdown with “＋”. It is made at once with a default title ready to edit. The pencil edits title, kind and content, with syntax colors and line numbers. If a bot or another window changes the same field while you edit, saving stops and tells you. “Reload” loads the current content.
 
 | Kind | Content |
 | --- | --- |
@@ -17,7 +17,7 @@ You can also make one by hand. Open “アーティファクト” in the side m
 
 | Place | How |
 | --- | --- |
-| List | “アーティファクト” in the side menu. Click a row to open it. The trash deletes it and `Ctrl/⌘ + Z` brings it back. |
+| List | “Artifacts” in the side menu. Click a row to open it. The trash deletes it and `Ctrl/⌘ + Z` brings it back. |
 | Bot reply | Click the chip in the reply. |
 | Task detail | Artifacts of a task appear as chips under the title next to URLs. × deletes, `Ctrl/⌘ + Z` brings back. |
 | Description, comment | `malakt-mahoz://artifact/<ID>` becomes a chip with the current title. |
