@@ -15,7 +15,7 @@ const pixels = (f) => imageSize(fs.readFileSync(path.join(root, 'docs/images', f
 const sizeOf = (f) => {
 	const { width, height } = pixels(f);
 	const scale = /-2x\.\w+$/.test(f) ? 2 : 1;
-	return { width: width / scale, height: height / scale };
+	return { width: Math.round(width / scale), height: Math.round(height / scale) };
 };
 
 const table = () => ({
@@ -95,7 +95,7 @@ test('imageInfo gives the url and size of an image under docs/images', () => {
 test('imageInfo shows a -2x image at half its pixel size and a plain image at its pixel size', () => {
 	assert.match(single, /-2x\.webp$/);
 	const hi = pixels(single);
-	assert.deepEqual(md.imageInfo(`docs/images/${single}`), { url: `/images/${single}`, width: hi.width / 2, height: hi.height / 2 });
+	assert.deepEqual(md.imageInfo(`docs/images/${single}`), { url: `/images/${single}`, width: Math.round(hi.width / 2), height: Math.round(hi.height / 2) });
 	const plain = pixels(pair);
 	assert.deepEqual(md.imageInfo(`docs/images/${pair}`), { url: `/images/${pair}`, width: plain.width, height: plain.height });
 });
