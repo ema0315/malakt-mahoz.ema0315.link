@@ -137,6 +137,26 @@ export function rehypeNoTranslate() {
 	};
 }
 
+export const COPY_LABEL = 'Copy';
+
+export function rehypeCopy() {
+	return (tree: HRoot) => {
+		visit(tree, 'element', (node: Element, index, parent) => {
+			if (node.tagName !== 'pre' || !parent || index === undefined) return;
+			parent.children[index] = {
+				type: 'element',
+				tagName: 'div',
+				properties: { className: ['code'] },
+				children: [
+					node,
+					{ type: 'element', tagName: 'button', properties: { type: 'button', className: ['copy'], ariaLabel: COPY_LABEL, title: COPY_LABEL }, children: [] }
+				]
+			};
+			return SKIP;
+		});
+	};
+}
+
 function rehypeSite(opts: { from: string; table: LinkTable; errors: string[]; out: { headings: Heading[]; sections: Section[] }; title: string }) {
 	return (tree: HRoot) => {
 		visit(tree, 'element', (node: Element, index, parent) => {
@@ -287,6 +307,7 @@ export async function render(md: string, from: string, table: LinkTable, errors:
 			defaultLanguage: 'text'
 		})
 		.use(rehypeNoTranslate)
+		.use(rehypeCopy)
 		.use(rehypeStringify);
 	const hast = (await processor.run(tree as never)) as HRoot;
 	const html = processor.stringify(hast as never);
