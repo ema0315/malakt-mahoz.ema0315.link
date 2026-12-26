@@ -1,6 +1,6 @@
 # Startup
 
-Turn on “ログインしたときに起動” in “設定” › “一般” › “スタートアップ” to launch the app at login. Off by default.
+Turn on “Open at login” in “Settings” › “General” › “Startup” to launch the app at login. Off by default.
 
 ![](images/startup-setting-2x.webp)
 
@@ -17,7 +17,7 @@ Turn on “ログインしたときに起動” in “設定” › “一般”
 | State | The switch shows the OS entry as is. Disabling it in the Task Manager startup apps turns the switch off. Turning it on in the app enables it again. |
 | Location | The entry points at the running app, the `.app` on macOS. Auto update replaces the app in place, so the entry keeps working. |
 | Moved app | Launch once from the new place to register it again. |
-| macOS Downloads | An app running from the download folder cannot register. Move it to “アプリケーション” first. |
+| macOS Downloads | An app running from the download folder cannot register. Move it to “Applications” first. |
 | MCP | Only the app starts at login. Agents still start [`malakt-mahoz mcp`](mcp.md), and it ends with the app. |
 
 ## AI and MCP

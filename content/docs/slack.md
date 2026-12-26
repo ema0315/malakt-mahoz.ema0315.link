@@ -1,6 +1,6 @@
 # Slack List Sync
 
-In “設定” › “連携と同期”, press “連携を追加”, pick “Slack” and set “方法” to “同期する” to sync Slack lists with workspaces both ways. “取り込む” is a one-time [import](import.md) of Slack reminders or a Slack list.
+In “Settings” › “Integrations and sync”, press “Add integration”, pick “Slack” and set “Method” to “Sync” to sync Slack lists with workspaces both ways. “Import” is a one-time [import](import.md) of Slack reminders or a Slack list.
 
 ![](images/slack-form-2x.webp)
 
@@ -12,11 +12,11 @@ The token needs `lists:read`, `lists:write` and `users:read`, plus `users:read.e
 
 | Step | Action |
 | --- | --- |
-| 1 | Open the list in Slack and copy its `https://….slack.com/lists/…` URL with “リンクをコピー”. |
-| 2 | Enter the URL in “リスト” and press “次へ” or Enter. Separate several URLs with spaces. |
-| 3 | The lists appear by name. Check the ones to sync and press “追加”. Each becomes a subworkspace named after the list under a workspace named Slack and your user name. |
+| 1 | Open the list in Slack and copy its `https://….slack.com/lists/…` URL with “Copy link”. |
+| 2 | Enter the URL in “List” and press “Next” or Enter. Separate several URLs with spaces. |
+| 3 | The lists appear by name. Check the ones to sync and press “Add”. Each becomes a subworkspace named after the list under a workspace named Slack and your user name. |
 
-Slack has no API to list lists, so add a later list with “連携を追加” and its URL again.
+Slack has no API to list lists, so add a later list with “Add integration” and its URL again.
 
 As with CalDAV, local changes are sent after a short wait and Slack is checked every minute. Reconnecting, pausing and removing work like [CalDAV accounts](caldav.md).
 

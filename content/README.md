@@ -24,7 +24,7 @@ Task management tools for the AI generation
 | Feature | Summary |
 | --- | --- |
 | Workspaces | Nested. Tasks can also live outside any workspace. |
-| Tasks | Status, priority, URLs, start and due, progress, labels, subtasks, Markdown and history. Dates are typed like “明日” or “11/27 14時”. History tells you, the AI and outside agents apart. |
+| Tasks | Status, priority, URLs, start and due, progress, labels, subtasks, Markdown and history. Dates are typed like “Tomorrow” or “11/27 14時”. History tells you, the AI and outside agents apart. |
 | [Estimates](docs/timing.md) | Estimates like “1日3時間”, a chosen time basis and stats per task, workspace and overall. |
 | Assignees | Names only, with RACI roles and per person done. |
 | Comments | Markdown, pins, mentions, done reports, review comments, comment and done, cancel and comment, reopen and comment, attachments. |

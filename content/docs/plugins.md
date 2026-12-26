@@ -10,8 +10,8 @@ Each plugin is a folder holding `plugin.toml` and a WASM file, placed directly i
 
 | Folder | Control |
 | --- | --- |
-| Default `~/.malakt-mahoz/plugins` | Can be turned off in “設定” › “プラグイン”. Separate from the database folder. |
-| Folders added in settings | “フォルダーを追加” in “設定” › “プラグイン”, any number |
+| Default `~/.malakt-mahoz/plugins` | Can be turned off in “Settings” › “Plugins”. Separate from the database folder. |
+| Folders added in settings | “Add folder” in “Settings” › “Plugins”, any number |
 | `MALAKT_MAHOZ_PLUGINS` | Several folders split by the OS path separator, `:` on macOS and Linux, `;` on Windows |
 
 Folders are read in table order. For plugins with the same ID, the first one found wins.
@@ -27,15 +27,15 @@ Folders are read in table order. For plugins with the same ID, the first one fou
 
 ## Enabling
 
-Found plugins start disabled. The switch in “設定” › “プラグイン” shows the requested rights, command places, detail fields, list columns and AI and MCP tools. “有効にする” enables the plugin. With the lock on, the passkey is asked too.
+Found plugins start disabled. The switch in “Settings” › “Plugins” shows the requested rights, command places, detail fields, list columns and AI and MCP tools. “Enable” enables the plugin. With the lock on, the passkey is asked too.
 
 ![](images/plugins-approve-2x.webp)
 
-Enabling records hashes of `plugin.toml` and the WASM. If a file changes later, the plugin shows “変更あり” and stays off until enabled again.
+Enabling records hashes of `plugin.toml` and the WASM. If a file changes later, the plugin shows “Changed” and stays off until enabled again.
 
 ## URL installation
 
-“URL から追加” in “設定” › “プラグイン” takes a URL. “取得” fetches the plugin. A warning lists the source, the version and the permissions. “追加する” saves the files. A new plugin starts disabled. Once saved, it works offline.
+“Add from URL” in “Settings” › “Plugins” takes a URL. “Fetch” fetches the plugin. A warning lists the source, the version and the permissions. “Add” saves the files. A new plugin starts disabled. Once saved, it works offline.
 
 | Source | URL | Version |
 | --- | --- | --- |
@@ -45,9 +45,9 @@ Enabling records hashes of `plugin.toml` and the WASM. If a file changes later, 
 
 Leave the version empty to fetch the latest. With a version set, updates fetch that same version. To move to another version, add the same URL again with the new version.
 
-Updates run only when you press the update button in the list. If the contents changed, the warning appears again and new permissions are marked “追加”. If fetching fails, the current version stays in use.
+Updates run only when you press the update button in the list. If the contents changed, the warning appears again and new permissions are marked “New”. If fetching fails, the current version stays in use.
 
-Only https URLs work, and redirects must meet the same conditions. The limit is 32 MB per file and 48 MB in total. If a saved file is modified, the plugin shows “変更あり” and can't be enabled until you update it.
+Only https URLs work, and redirects must meet the same conditions. The limit is 32 MB per file and 48 MB in total. If a saved file is modified, the plugin shows “Changed” and can't be enabled until you update it.
 
 ## Single-file plugins
 
@@ -119,7 +119,7 @@ required = ["task_id"]
 type = "string"
 ```
 
-Unknown keys stop the plugin from loading. “設定” › “プラグイン” names the file and the bad entry.
+Unknown keys stop the plugin from loading. “Settings” › “Plugins” names the file and the bad entry.
 
 | Right | Tools |
 | --- | --- |
@@ -181,7 +181,7 @@ Confirmations, their buttons and texts about deletion, permissions, locks and si
 
 ## Settings
 
-Plugins with `[[settings]]` get a knob button on their row in “設定” › “プラグイン”. It opens a settings screen with switches, text fields and menus. Text saves on Enter or when focus leaves. Only changed items are saved, so changes the AI makes meanwhile are kept. Values live in `plugins.values.<id>`.
+Plugins with `[[settings]]` get a knob button on their row in “Settings” › “Plugins”. It opens a settings screen with switches, text fields and menus. Text saves on Enter or when focus leaves. Only changed items are saved, so changes the AI makes meanwhile are kept. Values live in `plugins.values.<id>`.
 
 Every function input carries `settings`, mapping item IDs to values, with `default` for unsaved items.
 
@@ -225,7 +225,7 @@ Extism with Wasmtime adds about 15 MB to the executable. Compiled plugins are no
 
 ## AI Control
 
-The app AI uses `list_plugins`, `run_plugin_command`, `set_plugin_enabled`, `plugin_folder`, `set_plugin_default_folder` and `set_plugin_setting`. Enabling shows the approval screen, and only your “有効にする” enables a plugin.
+The app AI uses `list_plugins`, `run_plugin_command`, `set_plugin_enabled`, `plugin_folder`, `set_plugin_default_folder` and `set_plugin_setting`. Enabling shows the approval screen, and only your “Enable” enables a plugin.
 
 ## Plugin Tools
 

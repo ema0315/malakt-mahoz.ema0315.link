@@ -4,7 +4,7 @@ Bots run only with an API key or a local AI. Without a key, nothing is sent anyw
 
 ## AI Prompt at Launch
 
-Without an API key for the chosen service, launch shows the “AI で楽々タスク管理” dialog. “AI bot を開く” opens the chat on the right, “API キーを設定” goes to settings, and “ローカル AI を使う” switches to local AI, finds a local server and uses its first model. “今後は表示しない” hides it for good via `ai.promo.hidden`. While locked, it waits for unlock.
+Without an API key for the chosen service, launch shows the “Your own bot” dialog. Click a row to pick a service, and “Open bots” opens the chat on the right. “Set API key” in the chat goes to settings. Picking local AI finds a local server and uses its first model. “Don't show again” hides it for good via `ai.promo.hidden`. While locked, it waits for unlock.
 
 ![](images/ai-chat-2x.webp)
 
@@ -14,10 +14,10 @@ Make any number of bots. Each has a name, instructions, an icon and a color. Ins
 
 | Topic | Behavior |
 | --- | --- |
-| Adding | “bot を追加” adds “新しい bot” with the name ready to edit. |
-| Editing | “bot を編集” or “設定” › “AI” › “bot”. Icons come from the workspace icon set, or your own image via “画像を追加”, cropped round. The last bot cannot be deleted. If the AI changes an open bot, untouched fields update and nothing is overwritten with stale content. |
+| Adding | “Add bot” adds “New bot” with the name ready to edit. |
+| Editing | “Edit bot” or “Settings” › “AI” › “bot”. Icons come from the workspace icon set, or your own image via “Add image”, cropped round. The last bot cannot be deleted. If the AI changes an open bot, untouched fields update and nothing is overwritten with stale content. |
 | Icon motion | The icon bobs only while thinking or running a command. |
-| Tool lines | Tools the AI used fold into one line that opens to the full content, commands included. A timer appears after 1 second next to the line, “考え中” and “コマンドを実行中”. |
+| Tool lines | Tools the AI used fold into one line that opens to the full content, commands included. A timer appears after 1 second next to the line, “Thinking” and “Running command”. |
 | By chat | Ask in chat to add, change or delete bots. Tools: `list_ai_bots`, `create_ai_bot`, `update_ai_bot`, `delete_ai_bot`, `set_bot_icon`. Changes undo with `Ctrl/⌘ + Z` and export to `data/ai_bots.json`. |
 
 ![](images/ai-bot-edit-2x.webp)
@@ -26,11 +26,11 @@ Make any number of bots. Each has a name, instructions, an icon and a color. Ins
 
 One bot is the main bot. Work without a chosen bot runs as the main bot, with its name, instructions, memories and AI. That covers AI task setup, updates from comments, check-ins, AI instructions of repeats and schedules, chats without a bot and routines added without one. Its icon shows above the input while it works.
 
-The main bot icon carries a filled star wherever bot names appear: side menu rows, the chat bot button, the chat list, the bot menu and pane bots. Choose it with “メイン” in the “…” or right-click menu of a bot, or the star in “設定” › “AI” › “bot”. In chat, `main` of `update_ai_bot`. Without a choice, the first bot is main, also after the main bot is deleted. The choice lives in `ai.bot.main`.
+The main bot icon carries a filled star wherever bot names appear: side menu rows, the chat bot button, the chat list, the bot menu and pane bots. Choose it with “Main” in the “…” or right-click menu of a bot, or the star in “Settings” › “AI” › “bot”. In chat, `main` of `update_ai_bot`. Without a choice, the first bot is main, also after the main bot is deleted. The choice lives in `ai.bot.main`.
 
 ### Character in Every Chat
 
-Name, instructions and memories go into every chat the bot runs: chats with you, parallel chats, check-ins, routines, requests from other bots and automatic work of the main bot. Requests to agent CLIs end with the bot instructions and your rules. See [parallel work](#parallel-work).
+Name, instructions and memories go into every chat the bot runs: chats with you, parallel chats, check-ins, routines, requests from other bots and automatic work of the main bot. Requests to agent CLIs end with the bot instructions and your skills. See [parallel work](#parallel-work).
 
 ### Bot to Bot Requests
 
@@ -39,10 +39,10 @@ Ask the current bot to ask another one, and it sends the request with `ask_bot`,
 | Topic | Behavior |
 | --- | --- |
 | Run | The other bot runs it in its own parallel chat with its instructions and memories, and the reply returns to the asking bot. |
-| View | The reply shows in the asking chat. While running, the “並列” line above the input shows the name, current step and time. Either opens the bot to bot window. |
+| View | The reply shows in the asking chat. While running, the “Parallel” line above the input shows the name, current step and time. Either opens the bot to bot window. |
 | Follow up | Requests carry the sender's name. You can continue from the input there, and results reach the original chat. |
 | History | The chat stays in the other bot's list, and the asking bot can continue it. |
-| Confirmations | Commands, agent requests, deletes and imports ask in the original chat with the asked bot's name. Auto run and “このチャットでは常に許可” follow the original chat. Requests from routines and repeats run commands and agents without asking and never delete or import. |
+| Confirmations | Commands, agent requests, deletes and imports ask in the original chat with the asked bot's name. Auto run and “Always allow in this chat” follow the original chat. Requests from routines and repeats run commands and agents without asking and never delete or import. |
 | Chains | Asked bots can ask others. Stopping the first stops them all. |
 
 ### Splitting Work
@@ -51,11 +51,11 @@ Big work over many targets, like checking issues in three repositories, is split
 
 ### Memories
 
-Bots save your preferences and corrections with `remember_for_bot`, up to 4,000 characters per bot. Past that, saving fails with an error. Memories are added to the end of each message. Remove one with × in “覚えたこと”, or ask the bot to forget it, which uses `forget_for_bot`. Instructions sit in the system prompt and memories at the message end, so saving never changes the system prompt.
+Bots save your preferences and corrections with `remember_for_bot`, up to 4,000 characters per bot. Past that, saving fails with an error. Memories are added to the end of each message. Remove one with × in “Memories”, or ask the bot to forget it, which uses `forget_for_bot`. Instructions sit in the system prompt and memories at the message end, so saving never changes the system prompt.
 
 ### Daily Check-in
 
-Pick a time in “毎日の声かけ” of a bot, hourly from 6:00 to 22:00, or any time via `check_in` of `update_ai_bot` in chat.
+Pick a time in “Daily check-in” of a bot, hourly from 6:00 to 22:00, or any time via `check_in` of `update_ai_bot` in chat.
 
 | Topic | Behavior |
 | --- | --- |
@@ -68,7 +68,7 @@ Pick a time in “毎日の声かけ” of a bot, hourly from 6:00 to 22:00, or 
 
 ## Services and Models
 
-Claude via the Anthropic API, ChatGPT via the OpenAI API, OpenCode, OpenCode Go, Cursor via its `agent` CLI, local AI and OpenAI compatible services. Pick model and effort in “設定” › “モデル” or the chat “設定”. Effort is remembered per model.
+Claude via the Anthropic API, ChatGPT via the OpenAI API, OpenCode, OpenCode Go, Cursor via its `agent` CLI, local AI and OpenAI compatible services. Pick model and effort in “Settings” › “AI” › “Model” or the chat “Settings”. Effort is remembered per model.
 
 ### AI per Bot
 
@@ -76,15 +76,15 @@ Service, model and effort are kept per bot. Picking under the input sets them fo
 
 | Topic | Behavior |
 | --- | --- |
-| Other bots | Open the bot in “設定” › “bot” and pick in “AI”. A bot never set keeps the AI from before. |
+| Other bots | Open the bot in “Settings” › “AI” › “bot” and pick in “AI”. A bot never set keeps the AI from before. |
 | Everywhere | Check-ins, routines, bot requests and pane bots use the bot's AI. |
-| Routines | “AI” in a routine row picks its own AI. “bot の AI” returns to the bot's. Stored in `ai.bot.ai` and `ai.routine.ai`. |
+| Routines | “AI” in a routine row picks its own AI. “Bot's AI” returns to the bot's. Stored in `ai.bot.ai` and `ai.routine.ai`. |
 
 ### OpenAI Compatible Services
 
 Services with the OpenAI API shape at another URL. Gemini, OpenRouter, xAI, DeepSeek, Groq and Mistral are listed, and entering a key lists models with `GET <base URL>/models`.
 
-Add others, or a local relay like LiteLLM, with “サービスを追加” and a base URL like `https://ij8nrifm.example/v1` in “名前と URL”. Keys are optional for added services. Pick the API shape under “名前と URL”.
+Add others, or a local relay like LiteLLM, with “Add service” and a base URL like `https://ij8nrifm.example/v1` in “Name and endpoint”. Keys are optional for added services. Pick the API shape under “Name and endpoint”.
 
 | Shape | Endpoint |
 | --- | --- |
@@ -96,7 +96,7 @@ Added services live in `ai.custom`. The trash removes the service with its key a
 
 ### Service and Model Picker
 
-The service and model buttons under the input and “サービス” in settings open a list with search on top. Services filter by name and URL, and search finds models across services. Picking a model sets the service too. Type a model ID and press Enter for models not listed. ↑↓ and Enter pick, Esc closes the list.
+The service and model buttons under the input and “Service” in settings open a list with search on top. Services filter by name and URL, and search finds models across services. Picking a model sets the service too. Type a model ID and press Enter for models not listed. ↑↓ and Enter pick, Esc closes the list.
 
 ### Local AI
 
@@ -105,10 +105,10 @@ Uses an AI server on your machine or network, offline included.
 | Topic | Behavior |
 | --- | --- |
 | Servers | Ollama with `/api/chat`, and servers with the OpenAI `/v1/chat/completions`: LM Studio, llama.cpp `llama-server`, vLLM, LocalAI, Jan, KoboldCpp, text-generation-webui, GPT4All. |
-| Discovery | With an empty “サーバー” URL, default ports on 127.0.0.1 are probed and the first hit is used: Ollama 11434, LM Studio 1234, llama.cpp 8080 and 9931, vLLM 8000, Jan 1337, KoboldCpp 5001, text-generation-webui 5000, GPT4All 4891. Found servers list under the URL. |
+| Discovery | With an empty “Server” URL, default ports on 127.0.0.1 are probed and the first hit is used: Ollama 11434, LM Studio 1234, llama.cpp 8080 and 9931, vLLM 8000, Jan 1337, KoboldCpp 5001, text-generation-webui 5000, GPT4All 4891. Found servers list under the URL. |
 | Remote | Enter a URL like `http://192.168.1.10:11434` and press Enter, with or without `/v1`. Empty URL probes again. |
 | Kind | Detected by response: Ollama `/api/version`, LM Studio `/api/v1/models`, others `/v1/models`. |
-| Keys | Optional. “API キー” or `LOCAL_AI_API_KEY` is sent as `Authorization: Bearer`. |
+| Keys | Optional. “API key” or `LOCAL_AI_API_KEY` is sent as `Authorization: Bearer`. |
 | Models | From `/api/tags`, `/api/v1/models` or `/v1/models`, read on each open. The first model when none is chosen. Embedding models are hidden. |
 | Abilities | Ollama `/api/show` and LM Studio report tools and images, shown as a wrench and a picture by the name, with details on hover. |
 | Fallback | Servers that do not report get tools and images first, and drop them on refusal, remembered per model until restart. Refusals recognized: Ollama “does not support tools”, llama.cpp `--jinja` and `mmproj`, vLLM `--enable-auto-tool-choice`. |
@@ -136,7 +136,7 @@ Keys live in the OS keychain: Keychain on macOS, Credential Manager on Windows, 
 
 ### ChatGPT Account
 
-ChatGPT also works by signing in with a ChatGPT account on a Go, Plus, Pro or Business plan, in place of a key. Set the service to ChatGPT in “設定” › “モデル” and press “ChatGPT で続ける” under “ChatGPT アカウント” to open the OpenAI sign-in in the browser. It uses the open source app flow of [Sign in with ChatGPT](https://developers.openai.com/siwc/token-sharing-open-source), PKCE with the callback `http://127.0.0.1:1455/auth/callback`, without client secrets or partner keys.
+ChatGPT also works by signing in with a ChatGPT account on a Go, Plus, Pro or Business plan, in place of a key. Set the service to ChatGPT in “Settings” › “AI” › “Model” and press “Continue with ChatGPT” under “ChatGPT account” to open the OpenAI sign-in in the browser. It uses the open source app flow of [Sign in with ChatGPT](https://developers.openai.com/siwc/token-sharing-open-source), PKCE with the callback `http://127.0.0.1:1455/auth/callback`, without client secrets or partner keys.
 
 | Topic | Behavior |
 | --- | --- |
@@ -147,13 +147,13 @@ ChatGPT also works by signing in with a ChatGPT account on a Go, Plus, Pro or Bu
 
 ## Bots in Panes
 
-“ペインで開く” in the “…” or right-click menu of a bot opens its chat right of the current pane. The bot button in a split pane bar places a bot there. “別ウィンドウ” in the bar moves the pane with its chat into a window without stopping a reply.
+“Open in pane” in the “…” or right-click menu of a bot opens its chat right of the current pane. The bot button in a split pane bar places a bot there. “New window” in the bar moves the pane with its chat into a window without stopping a reply.
 
 ### Pane Menu and Content
 
 Right-click a pane bar for split right, split down, duplicate, change content, zoom, move to a window, close, always on top and the key list, each with its key after `Ctrl + B`. `Ctrl + X` closes the current pane, `⌘ + X` on macOS.
 
-“中身を変える…” and new split panes show a name field with home, all tasks, unassigned, workspaces, bots and terminal. Type, pick with Tab or arrows and press Enter. Esc cancels.
+“Change content…” and new split panes show a name field with home, all tasks, unassigned, workspaces, bots and terminal. Type, pick with Tab or arrows and press Enter. Esc cancels.
 
 The terminal is separate from bots. In a pane it brings the shell tabs: bot commands, terminals and browser. There is one terminal, so it moves to the chosen pane from wherever it was.
 
@@ -162,7 +162,7 @@ The terminal is separate from bots. In a pane it brings the shell tabs: bot comm
 | Topic | Behavior |
 | --- | --- |
 | Stacking | Panes stack as tabs with icon, name and ×, like a browser. |
-| Adding | ＋ right of the tabs, “タブを追加する” in the menu, `Ctrl + B` then `t`, or `c` with tmux keys. Switch by click or `Ctrl + B` then `n` and `p`. × closes. |
+| Adding | ＋ right of the tabs, “Add tab” in the menu, `Ctrl + B` then `t`, or `c` with tmux keys. Switch by click or `Ctrl + B` then `n` and `p`. × closes. |
 | Dragging | Drop on a tab of the same pane to reorder, on another pane to move there, also across task and bot windows. The target window shows the tab name and pane frame. Dropping outside every window opens a new window. |
 | Narrow panes | Tab names come first. Bar buttons show as space allows, the rest in the right-click menu. Then other tabs shrink to icons with names on hover. ∨ by the current tab picks content. |
 | Restore | Each tab keeps its content, and tabs and terminal panes come back after a restart. |
@@ -195,7 +195,7 @@ Anything the app does can be asked in chat.
 | Topic | Behavior |
 | --- | --- |
 | Undo | Each tool call undoes with `Ctrl/⌘ + Z`. |
-| Confirmations | Delete, import, overwriting export and turning on auto run ask first: “許可”, “このチャットでは常に許可”, “拒否”. Always allow skips the same kind of action for the rest of that chat. A new chat asks again. |
+| Confirmations | Delete, import, overwriting export and turning on auto run ask first: “Allow”, “Always allow in this chat”, “Deny”. Always allow skips the same kind of action for the rest of that chat. A new chat asks again. |
 | Keys | Enter API keys in settings, not in chat. |
 | Screen state | The AI gets the current workspace, listed tasks, open task and selection. |
 
@@ -231,7 +231,7 @@ Links to Slack messages `https://….slack.com/archives/…` are fetched with `a
 
 ### Browser Fallback
 
-Off by default. Turned on in “設定” › “AI”, links that `gh`, other host CLIs or the Slack CLI could not read are read with the sign-ins of the [in-app browser](terminal.md).
+Off by default. Turned on in “Settings” › “AI”, links that `gh`, other host CLIs or the Slack CLI could not read are read with the sign-ins of the [in-app browser](terminal.md).
 
 | Topic | Behavior |
 | --- | --- |
@@ -243,11 +243,11 @@ Off by default. Turned on in “設定” › “AI”, links that `gh`, other h
 
 ### Slack via Browser
 
-Off by default. Turned on in “設定” › “AI”, Slack links skip the CLI and use the browser sign-in from the start, read as in the [browser fallback](#browser-fallback). Ask in chat to stop using the Slack CLI and the AI turns on `slack_browser` of `set_ai_settings`.
+Off by default. Turned on in “Settings” › “AI”, Slack links skip the CLI and use the browser sign-in from the start, read as in the [browser fallback](#browser-fallback). Ask in chat to stop using the Slack CLI and the AI turns on `slack_browser` of `set_ai_settings`.
 
 ### GitHub Account
 
-The `gh` account is read at launch and given to the AI, with no input. Only the `gh` config is read. `gh api user` is called only when the config has no name and a key exists. Windows also reads `gh` in WSL. The chat “設定” shows the account with a reload button.
+The `gh` account is read at launch and given to the AI, with no input. Only the `gh` config is read. `gh api user` is called only when the config has no name and a key exists. Windows also reads `gh` in WSL. The chat “Settings” shows the account with a reload button.
 
 ## Automatic Work
 
@@ -274,43 +274,43 @@ On by default, idle without a key. Issue and pull request links in open tasks ar
 
 ### Repeat and Schedule Instructions
 
-An “AI への指示” on a [repeating task](repeat.md) runs on each new copy and comments the result there. Without a key nothing is sent, and the failure stays with a retry. Runs while locked. Commands and agent requests run without asking. Delete and import never run. Instructions of [scheduled tasks](schedule.md) run the same way on the new task.
+An “AI instructions” on a [repeating task](repeat.md) runs on each new copy and comments the result there. Without a key nothing is sent, and the failure stays with a retry. Runs while locked. Commands and agent requests run without asking. Delete and import never run. Instructions of [scheduled tasks](schedule.md) run the same way on the new task.
 
 ### AI Task Setup
 
 On by default, idle without a key. Making a task or adding a new GitHub, other host, Subversion or Slack link makes the AI read the links and tidy title and description.
 
-Tasks synced from CalDAV and other services are skipped, so rules like making yourself every assignee never touch server tasks. A spinner shows on the task row and the AI button while it works. It never deletes tasks or runs commands. Turn it off in settings.
+Tasks synced from CalDAV and other services are skipped, so skills like making yourself every assignee never touch server tasks. A spinner shows on the task row and the AI button while it works. It never deletes tasks or runs commands. Turn it off in settings.
 
 ### Progress from Comments
 
-On by default, idle without a key. Writing or editing a comment makes the AI read it after 3 seconds and update progress, status, due, start and priority, never title or description. The button by “進捗” in the detail reverts AI changes. Progress shows as a bar and number in the list. Turn it off in settings.
+On by default, idle without a key. Writing or editing a comment makes the AI read it after 3 seconds and update progress, status, due, start and priority, never title or description. The button by “Progress” in the detail reverts AI changes. Progress shows as a bar and number in the list. Turn it off in settings.
 
 ### Visibility
 
-Task setup and comment updates stay out of the chat and show above the input while running. They start at once, even during a reply or other runs. Failures stay red until dismissed, with a retry. Results stay in “AI の記録” of the task and “AI の実行履歴” in the menu.
+Task setup and comment updates stay out of the chat and show above the input while running. They start at once, even during a reply or other runs. Failures stay red until dismissed, with a retry. Results stay in “AI log” of the task and “AI run history” in the menu.
 
-## Rules
+## Skills
 
-Named instructions the AI always follows, up to 50 per place and 4000 characters each.
+Named instructions and steps the AI follows. Make any number.
 
 | Topic | Behavior |
 | --- | --- |
-| Editing | “＋” in “設定” › “AI” › “ルール” adds “新規ルール” with the name ready to edit. Click a row to write the text. Clicking elsewhere saves. Esc discards a draft. |
-| Scope | A switch turns a rule on or off. “いつも”, “チャット” or “自動の処理” picks where it applies. Automatic work is AI task setup, updates from comments and check-ins. |
-| Undo, export | Rule changes undo with `Ctrl/⌘ + Z` and are exported. |
-| By chat | Ask the AI to do something from now on and it makes a rule. Tools: `list_ai_rules`, `create_ai_rule`, `update_ai_rule`, `delete_ai_rule`. |
-| Migration | Older “いつも AI に伝えること” and workspace “AI に伝えること” become the first rules. |
+| Editing | “＋” in “Settings” › “AI” › “Skills” adds “New skill” with the name ready to edit. Click a row to write “When to use” and the text. Clicking elsewhere saves. Esc discards a draft. |
+| Scope | A switch turns a skill on or off. The AI reads and follows the text when the work fits the description. |
+| Undo, export | Skill changes undo with `Ctrl/⌘ + Z` and are exported. |
+| By chat | Ask the AI to do something from now on and it makes a skill. Tools: `list_ai_skills`, `create_ai_skill`, `update_ai_skill`, `delete_ai_skill`. |
+| Migration | Older “いつも AI に伝えること” and workspace “AI に伝えること” become the first skills. |
 
 ### Global and Workspace
 
-The button on top picks “すべてのワークスペース” or one workspace. Workspace rules apply to the workspace and its subworkspaces. Chats use the open workspace's rules, automatic work the task's workspace. Open them also from “AI のルール” in the workspace menu or settings.
+The button on top picks “All workspaces” or one workspace. Workspace skills apply to the workspace and its subworkspaces. Chats use the open workspace's skills, automatic work the task's workspace. Open them also from “Skills” in the workspace menu or settings.
 
-The AI gets `created_by`, whether you or a sync made the task, and `synced_with` for tasks and workspaces. Rules apply to synced tasks and workspaces only when you name them. Global rules sit in the system prompt, workspace rules at the message end.
+The AI gets `created_by`, whether you or a sync made the task, and `synced_with` for tasks and workspaces. Skills apply to synced tasks and workspaces only when you name them. Global skills sit in the system prompt, workspace skills at the message end.
 
 ### Where Tasks Go
 
-Unless a workspace or “未所属” is open, a task asked for without a workspace follows the global rule “タスクの入れ先”. Without a matching rule, the AI picks from workspace names and up to 8 `recent_tasks` of `list_workspaces`, then adds the choice to that rule. Only without a fit does the task stay outside workspaces.
+Unless a workspace or “No workspace” is open, a task asked for without a workspace follows the global skill “タスクの入れ先”. Without a matching skill, the AI picks from workspace names and up to 8 `recent_tasks` of `list_workspaces`, then adds the choice to that skill. Only without a fit does the task stay outside workspaces.
 
 A time without AM or PM, like 11時, means PM when today's AM time has passed and the PM time has not, so 11時 becomes 23:00. “朝” and “午前” stay AM.
 
@@ -361,7 +361,7 @@ You can send while waiting for a reply.
 
 ### Stop Messages
 
-Messages that only ask to stop, like “ストップ”, “止めて” or “待って”, stop the current work with running commands and show “中止しました” with the time. The stopped request, links read and tool results so far stay in the chat and reach the bot with the next message, along with the stop.
+Messages that only ask to stop, like “ストップ”, “止めて” or “待って”, stop the current work with running commands and show “Canceled” with the time. The stopped request, links read and tool results so far stay in the chat and reach the bot with the next message, along with the stop.
 
 ### Routing
 
@@ -371,21 +371,21 @@ Other messages are routed by the AI.
 | --- | --- |
 | Interrupt | A message that halts the current work, like a correction, stops it and is sent at once. |
 | Continuation | Inserted between tool calls and read in the next reply. Messages with attachments or links, and messages sent during a reply without tools, are sent after the reply. |
-| New request | Runs in a parallel chat. The “並列” line above the input shows the step and time. |
-| Model | “振り分けのモデル” in settings, else the current model. |
+| New request | Runs in a parallel chat. The “Parallel” line above the input shows the step and time. |
+| Model | “Routing model” in settings, else the current model. |
 
 ### Parallel Chats
 
 | Topic | Behavior |
 | --- | --- |
 | Result | The last reply or failure reason and the time appear in the original chat and reach the bot with the next message. A link that failed midway does not fail a finished reply. Results arriving while another chat is open are appended. |
-| Window | The “並列” line or result line opens a window: parallel chats with progress and time on the left, the chosen exchange with tool lines and agent chips on the right. Continue from its input. Instructions sent while running are inserted between tool calls. Follow-up results also reach the original chat. |
+| Window | The “Parallel” line or result line opens a window: parallel chats with progress and time on the left, the chosen exchange with tool lines and agent chips on the right. Continue from its input. Instructions sent while running are inserted between tool calls. Follow-up results also reach the original chat. |
 | List | Parallel chats stay in the chat list. |
 | Rights | Commands and agent requests run without asking. Delete and import ask in the original chat. |
 
 ### Fixing the Route
 
-The button on the “続き” line moves a message to a parallel chat, and the button on a running “並列” line moves it back into the current chat, stopping the parallel chat. Messages that fix the last route, like asking for a separate thread or a continuation, are not sent to the AI and move that message instead.
+The button on the “Follow-up” line moves a message to a parallel chat, and the button on a running “Parallel” line moves it back into the current chat, stopping the parallel chat. Messages that fix the last route, like asking for a separate thread or a continuation, are not sent to the AI and move that message instead.
 
 ## Screen
 
@@ -393,15 +393,15 @@ The button on the “続き” line moves a message to a parallel chat, and the 
 | --- | --- |
 | Top bar | Bot face and name in the middle, chat list on the left, new chat and menu on the right. |
 | Messages | Yours in colored bubbles on the right, bot replies in rounded cards. |
-| Thinking | Bot icon and “考え中” at message size. |
-| Streaming | Claude shape services and ChatGPT accounts stream into the reply card with “書いています”. Stopped or failed replies keep the text so far, and the bot reads it next time. |
-| Timestamps | Before the first message, after 30 minutes of silence and at date changes, like “今日 9:05” or “昨日 23:18”. |
+| Thinking | Bot icon and “Thinking” at message size. |
+| Streaming | Claude shape services and ChatGPT accounts stream into the reply card with “Writing”. Stopped or failed replies keep the text so far, and the bot reads it next time. |
+| Timestamps | Before the first message, after 30 minutes of silence and at date changes, like “Today 9:05” or “Yesterday 23:18”. |
 | Input | One round field with “＋” for files on the left and mic and send on the right. Placeholder: ask the bot by name. Service, model and effort below. |
 | Chips | Tasks and workspaces sent along show as chips above the message and open on click, except in a detached chat window. |
 
 ### Editing Messages
 
-The pencil on your message, “編集” in the right-click menu or ↑ in an empty input edits a sent message in place. Enter or a click elsewhere saves, Shift+Enter adds a line, Esc discards.
+The pencil on your message, “Edit” in the right-click menu or ↑ in an empty input edits a sent message in place. Enter or a click elsewhere saves, Shift+Enter adds a line, Esc discards.
 
 Edited messages get a mark, and the bot reads them again and answers at the end of the chat. Edits during thinking reach the bot between tool calls, or after the reply when they contain links. Edits followed by a stop reach the bot with the next message.
 
@@ -450,13 +450,13 @@ AI commands run in the shell of the tab in view: a [terminal](terminal.md) tab l
 
 | Topic | Behavior |
 | --- | --- |
-| AI tab shell | “設定” › “動作” › “AI のタブのシェル”. Default on Windows: PowerShell 7, else Windows PowerShell. bash on macOS and Linux. |
+| AI tab shell | “Settings” › “AI” › “Behavior” › “Shell for AI tabs”. Default on Windows: PowerShell 7, else Windows PowerShell. bash on macOS and Linux. |
 | Visibility | The shell is told to the AI with each message and shown in confirmations. Output goes to the “AI” tab. |
 | Windows PATH | System and user PATH are read again for each command, so tools installed after launch are found. |
 
 ### Auto Run
 
-Off by default. On in settings, commands and task deletes run without asking, with “オート実行” above the chat. Check-ins are not affected.
+Off by default. On in settings, commands and task deletes run without asking, with “Auto-run” above the chat. Check-ins are not affected.
 
 ## Agent CLIs
 
@@ -465,8 +465,8 @@ Ask Claude Code `claude`, Antigravity `agy`, pi, Codex `codex`, Cursor `agent` a
 | Topic | Behavior |
 | --- | --- |
 | Mode | Non-interactive modes like `claude -p` and `codex exec`. The chat ID is kept. |
-| View | The agent reply is quoted in the chat. Its header opens only the bot and agent exchange. “チャットを閉じる” returns. |
-| Continue | The last reply carries a chip like “Claude Code で続ける” that opens a [terminal](terminal.md) in the same shell and folder with the interactive session. Right-click copies the command. |
+| View | The agent reply is quoted in the chat. Its header opens only the bot and agent exchange. “Close chat” returns. |
+| Continue | The last reply carries a chip like “Continue with Claude Code” that opens a [terminal](terminal.md) in the same shell and folder with the interactive session. Right-click copies the command. |
 | Task work | Results go to the task comments with the same chip, kept through export and import. |
 
 | Agent | Resume command |
@@ -487,8 +487,8 @@ Work over many targets, like reviewing every open pull request, is split per tar
 | Tasks | One task per job, reusing existing tasks or making one named after the job, as subtasks when splitting a task. |
 | Start | All jobs start at once, whatever the count. |
 | Progress | Each job shows waiting, running, done or failed with its time. Names open the task. |
-| Chips | “Claude Code で続ける” is added to the task comment and chat as soon as the agent starts, so stopped jobs can resume. IDs chosen by the CLI appear once printed. |
+| Chips | “Continue with Claude Code” is added to the task comment and chat as soon as the agent starts, so stopped jobs can resume. IDs chosen by the CLI appear once printed. |
 | Results | Finished jobs comment their results on the task. Failures show the reason in chat and comments. |
 | Answers | The AI answers each result as it arrives while the rest keep running, replies to new messages meanwhile, and sums up at the end. |
 | Stopping | Kills all running agents. |
-| Character | Agents never read the bot's system prompt, so new requests end with the bot instructions and the global and workspace rules of the chat. Follow-ups skip them, since they are already in the session. The request shown in chat leaves them out. |
+| Character | Agents never read the bot's system prompt, so new requests end with the bot instructions and the global and workspace skills of the chat. Follow-ups skip them, since they are already in the session. The request shown in chat leaves them out. |
