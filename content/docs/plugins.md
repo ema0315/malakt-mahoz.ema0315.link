@@ -33,7 +33,7 @@ Found plugins start disabled. The switch in “設定” › “プラグイン�
 
 Enabling records hashes of `plugin.toml` and the WASM. If a file changes later, the plugin shows “変更あり” and stays off until enabled again.
 
-## Add from URL
+## URL installation
 
 “URL から追加” in “設定” › “プラグイン” takes a URL. “取得” fetches the plugin. A warning lists the source, the version and the permissions. “追加する” saves the files. A new plugin starts disabled. Once saved, it works offline.
 
