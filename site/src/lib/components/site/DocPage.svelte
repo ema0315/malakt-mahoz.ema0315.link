@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { APP_NAME, SITE_REPO_URL } from '#lib/nav.js';
+	import { APP_NAME, suggestUrl } from '#lib/nav.js';
 	import { locale } from '#lib/locale.svelte.js';
 	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
@@ -9,7 +9,7 @@
 
 	let { data }: { data: any } = $props();
 	const page = $derived(data.page);
-	const sourceUrl = $derived(`${SITE_REPO_URL}/edit/main/content/${page.source}`);
+	const suggestion = $derived(suggestUrl(page.title, data.origin + page.url));
 </script>
 
 <svelte:head>
@@ -51,8 +51,8 @@
 			<div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
 				<span>{locale.t.updated} {page.updated ?? locale.t.uncommitted}</span>
 				{#if page.version}<span>{locale.t.asOf(page.version)}</span>{/if}
-				<a class="underline underline-offset-2 hover:text-foreground" href={sourceUrl} target="_blank" rel="noopener">
-					{locale.t.edit}
+				<a class="underline underline-offset-2 hover:text-foreground" href={suggestion} target="_blank" rel="noopener">
+					{locale.t.suggest}
 				</a>
 				<a class="underline underline-offset-2 hover:text-foreground" href={`${page.url}.md`} target="_blank" rel="noopener">
 					{locale.t.viewMarkdown}

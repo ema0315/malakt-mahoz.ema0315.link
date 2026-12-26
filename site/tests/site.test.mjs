@@ -13,7 +13,7 @@ const root = path.resolve(siteDir, '..', 'content');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 const lib = await load('/src/lib/server/site.ts');
 const routes = await load('/src/lib/server/routes.ts');
-const { TABS, REPO, REPO_URL, APP_NAME } = await load('/src/lib/nav.ts');
+const { TABS, REPO, REPO_URL, APP_NAME, suggestUrl } = await load('/src/lib/nav.ts');
 const { headingIds } = await load('/src/lib/server/markdown.ts');
 const { LANGS, MESSAGES, localize } = await load('/src/lib/i18n.ts');
 const site = await lib.getSite();
@@ -73,6 +73,16 @@ test('every japanese document has the same headings, images, tables, code and li
 test('the repository of the site is the one on github', () => {
 	assert.equal(REPO_URL, `https://github.com/${REPO}`);
 	assert.equal(APP_NAME, 'Malakt Mahoz');
+});
+
+test('suggestUrl opens a new idea in the discussions of the app with the title and url of the page', () => {
+	const url = new URL(suggestUrl('q7xk & r9tn', 'https://k3vb.example/ja/docs/m2pd'));
+	assert.equal(url.origin + url.pathname, `${REPO_URL}/discussions/new`);
+	assert.deepEqual(Object.fromEntries(url.searchParams), {
+		category: 'ideas',
+		title: 'q7xk & r9tn: ',
+		body: 'https://k3vb.example/ja/docs/m2pd\n\n'
+	});
 });
 
 test('readmeSection gives the text under a level two heading up to the next one', () => {
