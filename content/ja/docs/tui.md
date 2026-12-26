@@ -8,6 +8,7 @@
 | `malakt add <タイトル>` | タスクを追加します。`--workspace` には名前か ID を指定します。 |
 | `malakt prefix <キー>` | `malakt prefix ctrl+g` のように、プレフィックスキーを変更します。 |
 | `malakt stop` | バックグラウンドのプロセスを終了します。 |
+| `malakt update` | 最新のバージョンに更新します。先にアプリを閉じます。 |
 
 `--profile <ID>` でプロファイルを選べます。
 
