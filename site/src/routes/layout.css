@@ -288,6 +288,10 @@
 	box-shadow: var(--shadow-low);
 	padding: 0.9rem 1.1rem;
 }
+.doc .irreversible {
+	display: block;
+	color: var(--destructive);
+}
 .doc img {
 	max-width: 100%;
 	cursor: zoom-in;

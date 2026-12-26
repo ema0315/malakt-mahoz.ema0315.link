@@ -11,7 +11,7 @@ Syncs Backlog projects with workspaces both ways. Connect in “Settings” › 
 | 1 | In Backlog, issue an API key in “Personal Settings” › “API” and copy it. |
 | 2 | Enter a space URL like `bbjl7a6u.backlog.jp` or `bbjl7a6u.backlog.com` in “Server” and the key in “API key”. It is stored in the OS keychain. |
 
-Archived projects cannot be synced.
+Active projects can be synced.
 
 App changes are sent after a short wait. Backlog is checked every minute. Disconnecting works like [CalDAV](caldav.md).
 
@@ -38,8 +38,8 @@ One issue is one task.
 | New tasks | Created with the first issue type, then the status is set. If that fails, the issue is deleted and the error shown. |
 | Assignees | One. Others and non-members stay in the app only. |
 | Categories | Missing ones stay as app labels. |
-| Progress | Not synced |
+| Progress | App only |
 | Dates and hours | Backlog keeps days and hours. A due time or “1 day” estimate stays in app form while the day and length match. |
 | No priority | Normal in Backlog, unset in the app |
-| Deleting | A task deleted in the app leaves the issue and is not imported again. A task moved out of the synced workspace deletes the issue, which needs delete rights. Issues deleted or moved in Backlog disappear from the app. |
+| Deleting | A task deleted in the app leaves the issue. Issues deleted or moved in Backlog disappear from the app. A task moved out of the synced workspace deletes the issue, which needs delete rights. **This action cannot be undone.** |
 | Conflicts | Backlog wins and you are notified. The app value stays in the history. |

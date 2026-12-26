@@ -1,6 +1,6 @@
 # Lock
 
-With the lock on, the app asks for the OS passkey at launch and after locking. Windows uses Windows Hello, macOS uses Touch ID and Linux uses fprintd. No secret is stored.
+With the lock on, the app asks for the OS passkey at launch and after locking. Windows uses Windows Hello, macOS uses Touch ID and Linux uses fprintd.
 
 Set it in “Settings” › “Security” › “Lock”.
 
@@ -15,5 +15,5 @@ Set it in “Settings” › “Security” › “Lock”.
 | Topic | Behavior |
 | --- | --- |
 | Idle time | Counted from input in any app window, bot and shell windows included. Sleep counts as idle. |
-| Notifications | [Due notifications](notices.md) and completion reports still reach the OS, without comment text. |
+| Notifications | [Due notifications](notices.md) and completion reports still reach the OS. |
 | Check-ins | [Check-ins](ai.md) keep running and comment on tasks with progress. |

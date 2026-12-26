@@ -38,8 +38,8 @@ One issue is one task. Subproject issues go to the subproject.
 | Cancel names | Names with 中止, キャンセル, 取り下げ, 却下, cancel or won't |
 | Sending status | Not started is the first status, in progress “進行中” or the second, done a closed status without a cancel name, canceled a cancel name. A status the workflow refuses shows the Redmine error. |
 | Assignees | One. Others and non-members stay in the app only. |
-| Tag labels | Not synced |
+| Tag labels | App only |
 | Dates and hours | Redmine keeps days and hours. A due time or “1 day” estimate stays in app form while the day and length match. |
 | No priority | The default in Redmine, unset in the app |
-| Deleting | A task deleted in the app leaves the issue and is not imported again. A task moved out of the synced workspace deletes the issue, which needs the delete issue right. Issues deleted or moved in Redmine disappear from the app. |
+| Deleting | A task deleted in the app leaves the issue. Issues deleted or moved in Redmine disappear from the app. A task moved out of the synced workspace deletes the issue, which needs the delete issue right. **This action cannot be undone.** |
 | Conflicts | Redmine wins and you are notified. The app value stays in the history. |

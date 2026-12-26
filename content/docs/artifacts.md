@@ -22,11 +22,10 @@ Each page opens at its own origin, `artifact://a<ID>/`.
 
 | Topic | Behavior |
 | --- | --- |
-| Storage | localStorage and other storage are per artifact, unreadable by other artifacts and web pages. |
+| Storage | localStorage and other storage are per artifact. |
 | Deleted artifact | Its storage stays. Undo reopens it with the same storage. |
-| Files | The page comes from the database, so local files cannot be read. |
-| External files | Scripts, styles and fonts load only from cdnjs.cloudflare.com, cdn.jsdelivr.net and unpkg.com. External images and form posts do not work. |
-| `fetch` | Reaches external `http` and `https` APIs after you allow each destination per artifact. No CORS limits, no redirects, and nothing is sent while locked. |
+| External files | Scripts, styles and fonts load from cdnjs.cloudflare.com, cdn.jsdelivr.net and unpkg.com. Embed images in the page. |
+| `fetch` | Reaches external `http` and `https` APIs after you allow each destination per artifact. The app must be unlocked. |
 
 ## Reading Task Data
 
@@ -42,6 +41,6 @@ JavaScript in an HTML page can read app data. `window.malakt.call(name, args)` t
 
 | Topic | Behavior |
 | --- | --- |
-| Read only | Write tools, local file tools and app AI only tools for shell, GitHub and Slack are refused with a reason. |
-| Lock | Nothing can be read while the app is locked. |
-| Scope | Artifact pages only. Web pages and an `iframe` inside a page cannot call it. |
+| Tools | Tools that read app data. The app AI only tools for shell, GitHub and Slack are excluded. |
+| Lock | The app must be unlocked. |
+| Scope | Scripts of the artifact page itself |

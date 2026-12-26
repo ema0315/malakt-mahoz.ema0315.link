@@ -1,6 +1,6 @@
 # Scheduled Tasks
 
-Makes a new task each time a set time comes, like a weekly report. A template in the workspace settings decides the task. Earlier tasks stay untouched. To carry one task forward instead, use [repeats](repeat.md).
+Makes a new task each time a set time comes, like a weekly report. A template in the workspace settings decides the task. To carry one task forward instead, use [repeats](repeat.md).
 
 ## Location
 
@@ -20,13 +20,9 @@ Empty assignees, due, labels, sync target and description use the workspace defa
 
 | Topic | Behavior |
 | --- | --- |
-| Adding and editing | No task is created at that moment. The next run is the first time still ahead. |
+| Adding and editing | The next run is the first time still ahead. |
 | App closed | Runs only while the app runs, also while locked. Launch makes only the newest missed run. |
 | Late runs | A run more than 5 minutes late notifies you with the planned and actual time. |
 | Resuming | The next run counts from the moment of resuming. |
 | AI instruction | The app AI runs it on the new task and comments the result, like the [repeat instruction](repeat.md#ai-instruction). New tasks skip AI task setup. |
-| Workspace deletion | Deletes its scheduled tasks too. |
-
-## Undo
-
-`Ctrl/⌘ + Z` reverts changes to scheduled tasks, not the tasks the app made.
+| Workspace deletion | Deletes its scheduled tasks too. **This action cannot be undone.** |

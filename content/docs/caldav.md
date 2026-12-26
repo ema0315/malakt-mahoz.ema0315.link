@@ -2,11 +2,11 @@
 
 Connect servers in “Settings” › “Integrations and sync”.
 
-Any server with CalDAV VTODO tasks works, including Nextcloud, Radicale, Baïkal, Synology Calendar and Fastmail. Google Tasks, Microsoft To Do and the new iCloud reminders expose no CalDAV tasks, so they are not offered.
+Any server with CalDAV VTODO tasks works, including Nextcloud, Radicale, Baïkal, Synology Calendar and Fastmail.
 
 ## Connect
 
-Enter a server top like `ij8nrifm.example` or a CalDAV path like `https://ij8nrifm.example/remote.php/dav/`. Calendars are found through `/.well-known/caldav`. Fastmail needs only the email address and an app password. Services with two-step verification need an app password.
+Enter a server top like `ij8nrifm.example` or a CalDAV path like `https://ij8nrifm.example/remote.php/dav/`. Calendars are found through `/.well-known/caldav`. Fastmail and services with two-step verification need an app password.
 
 ![](images/caldav-add-2x.webp)
 
@@ -18,7 +18,7 @@ The password stays in the OS keychain: Keychain on macOS, Credential Manager on 
 | --- | --- |
 | Reconnecting | Checking a calendar again returns it to its previous workspace. |
 | One to one | One workspace per calendar and one calendar per workspace. |
-| Read only | Calendars with a lock icon bring tasks in. Local changes are not sent and revert to the server. |
+| Read only | Calendars with a lock icon bring tasks in. Local changes revert to the server. |
 
 App changes are sent after a short wait. The server is checked every minute.
 
@@ -40,12 +40,11 @@ App changes are sent after a short wait. The server is checked every minute.
 
 | Topic | Behavior |
 | --- | --- |
-| App only | Comments, attachments, history, repeats, AI logs and the time basis are not sent. |
+| App only | Comments, attachments, history, repeats, AI logs and the time basis stay in the app. |
 | Kept fields | Fields the app does not handle, VALARM, RRULE and `X-` fields included, go back as they came. |
 | People | Your own account URI is “Me”. Unknown people are added to the workspace. App people are sent as `urn:uuid:` URIs. |
-| Names | Unknown people take the server CN. Without one, the email local part, else “Unnamed assignee”, replaced when the server sends a name. IDs inside URIs never become names. Renamed people keep your name. |
-| Server names | Names you change in the app are not sent. |
-| Roles | Synced tasks hide R, A, C, I roles in the detail and keep the server roles. |
+| Names | Unknown people take the server CN. Without one, the email local part, else “Unnamed assignee”, replaced when the server sends a name. Renamed people keep your name. |
+| Roles | Synced tasks use the server roles. |
 | Several roles | The first of R, A, C, I is sent. The app keeps its roles when the server returns the same one. |
 
 ### URL Lines in the Description
@@ -67,10 +66,9 @@ Assignees are compared one by one. People you added or removed stay so. People a
 | Event | Result |
 | --- | --- |
 | Deleted on the server | Deleted in the app, or recreated on the server if you changed it. |
-| Deleted in the app | Stays on the server and is not imported again, even after relinking. Undo resumes the same task. |
+| Deleted in the app | Stays on the server. Undo resumes the same task. |
 | Moved out of the workspace | Deleted on the server |
-| Server changes | Not undo steps |
-| Changes during a sync | Never overwritten, sent next time |
+| Changes during a sync | Sent with the next sync |
 
 ## Offline
 
@@ -82,4 +80,4 @@ Disconnecting keeps the tasks and workspaces on both sides. Deleting an account 
 
 ## Export
 
-The export zip has no accounts, calendar links or sync records, and the database holds no passwords. On another device, add the account again. Checked calendars link to new workspaces. Linking an imported workspace may duplicate server tasks.
+On another device, add the account again. Checked calendars link to new workspaces. Linking an imported workspace may duplicate server tasks.

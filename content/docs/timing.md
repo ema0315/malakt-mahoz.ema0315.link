@@ -34,7 +34,7 @@ Sorting and the over-estimate filter count one month as 30 days and one day as 2
 | Priority | The task's basis comes first, then its workspace, the parent workspaces and the global default. |
 | No start time | Falls back to in progress, first assignee, then created. |
 | Open tasks | Keep counting while the start exists. |
-| Canceled tasks | Not counted |
+| Canceled tasks | Excluded |
 | Missing PR end | Counts to the done time. A PR end that comes later ends the count even before done. |
 
 ### GitHub PR Times
@@ -49,4 +49,4 @@ Sorting and the over-estimate filter count one month as 30 days and one day as 2
 
 The `estimate` of the [MCP](mcp.md) tools takes text like “1日3時間” or ISO 8601 like `P1DT3H`.
 
-Exports hold estimates as ISO 8601 durations like `P1M2DT3H30M` and the basis like `in_process>completed`. The global default is not exported.
+Exports hold estimates as ISO 8601 durations like `P1M2DT3H30M` and the basis like `in_process>completed`.

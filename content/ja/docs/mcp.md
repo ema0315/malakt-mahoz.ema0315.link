@@ -19,7 +19,7 @@ claude mcp add --scope user malakt-mahoz -- /path/to/malakt-mahoz mcp
 
 ### WSL から Windows のアプリを使う
 
-WSL のエージェントには、Windows の実行ファイルを直接登録します。サーバーは Windows 側で動き、Windows のアプリと同じデータを使います。WSL から `/mnt/c/...` の SQLite ファイルを直接開く使い方には対応しません。
+WSL のエージェントには、Windows の実行ファイルを直接登録します。サーバーは Windows 側で動き、Windows のアプリと同じデータを使います。
 
 ```sh
 claude mcp add --scope user malakt-mahoz -- "/mnt/c/<malakt-mahoz.exe のフォルダー>/malakt-mahoz.exe" mcp
@@ -31,11 +31,11 @@ claude mcp add --scope user malakt-mahoz -- "/mnt/c/<malakt-mahoz.exe のフォ�
 
 ### サーバーの動作期間
 
-サーバーはアプリの起動中だけ動きます。アプリを再起動した後は、エージェントから接続し直してください。Claude Code では `/mcp`、Cursor では設定の MCP の一覧を使います。`malakt-mahoz tasks` のようなコマンドは、アプリが起動していなくても使えます。
+サーバーはアプリの起動中に動きます。アプリを再起動した後は、エージェントから接続し直してください。Claude Code では `/mcp`、Cursor では設定の MCP の一覧を使います。`malakt-mahoz tasks` のようなコマンドは、アプリの終了中も使えます。
 
 ### Windows でのコマンドの出力
 
-PowerShell とコマンドプロンプトはアプリの終了を待たないため、次のプロンプトの後に出力が表示されます。ファイルに保存するには `malakt-mahoz.exe mcp config > mcp.json` のようにリダイレクトします。
+PowerShell とコマンドプロンプトは次のプロンプトの後に出力が表示されます。ファイルに保存するには `malakt-mahoz.exe mcp config > mcp.json` のようにリダイレクトします。
 
 ### アプリのシェルの環境変数
 
@@ -74,15 +74,15 @@ PowerShell とコマンドプロンプトはアプリの終了を待たないた
 | `get_done_notices`、`set_done_notices` | ほかの人の完了報告の通知 |
 | `set_repeat` | [繰り返し](repeat.md)と `ai_instruction` の設定、変更、解除。現在の設定は `get_task` の `repeat` にあります。 |
 | `list_schedules`、`create_schedule`、`update_schedule`、`delete_schedule` | ワークスペースごとと未所属の[定時タスク](schedule.md)。テンプレートには、タスクのすべての項目と `ai_instruction` が入ります。 |
-| `list_routines`、`create_routine`、`update_routine`、`run_routine`、`delete_routine` | bot の[ルーティン](routine.md)。決まった時刻に bot が指示を実行し、通知します。タスクは作りません。 |
+| `list_routines`、`create_routine`、`update_routine`、`run_routine`、`delete_routine` | bot の[ルーティン](routine.md)。決まった時刻に bot が指示を実行し、通知します。 |
 | `add_schedule_attachment`、`delete_schedule_attachment` | テンプレートの添付ファイル。新しいタスクごとにコピーします。 |
 | `get_time_stats`、`set_time_basis` | 所要時間の統計と基準。詳しくは[予想工数](timing.md)をご覧ください。 |
 | `get_task_preferences`、`set_task_preferences` | タスクとワークスペースの設定ページの既定値 |
 | `import_tasks` | Notion、Redmine、Backlog、ClickUp、Slack からの、重複のない[取り込み](import.md) |
 | `get_pomodoro`、`pomodoro`、`list_work_logs` | [ポモドーロ](pomodoro.md)の状態、操作、作業の記録 |
 | `get_timer`、`timer` | [タイマー](pomodoro.md)の状態と操作 |
-| `get_autostart`、`set_autostart` | [スタートアップ](startup.md)。OS の登録を変更するため、`undo` では戻りません。 |
-| `get_on_top`、`set_on_top` | 常に最前面に表示。`{"on": true, "window": "pomodoro"}` のように指定します。ウィンドウは `task`、`pomodoro`、`timer`、`chat`、`shell` です。2 秒以内に反映します。`undo` では戻りません。 |
+| `get_autostart`、`set_autostart` | [スタートアップ](startup.md) |
+| `get_on_top`、`set_on_top` | 常に最前面に表示。`{"on": true, "window": "pomodoro"}` のように指定します。ウィンドウは `task`、`pomodoro`、`timer`、`chat`、`shell` です。2 秒以内に反映します。 |
 | `undo`、`redo` | このサーバーでの変更を 1 つ元に戻す、やり直す |
 
 | 項目 | 動作 |
@@ -108,8 +108,8 @@ PowerShell とコマンドプロンプトはアプリの終了を待たないた
 | 秘密の文字列 | 1 回だけ表示します。データベースにはハッシュと末尾の 4 文字を保存します。 |
 | 変更 | 呼び出しのたびに確認するため、失効や変更は動いているサーバーにもすぐに反映します。 |
 | ロック中の利用 | ロックを使っている場合は、許可するときにパスキーを求めます。 |
-| 「ローテート」 | 秘密の文字列だけを置き換えます。古いキーはすぐに使えなくなり、元に戻せません。 |
-| 「失効させる」 | 元に戻せません。 |
+| 「ローテート」 | 秘密の文字列だけを置き換えます。古いキーはすぐに無効になります。 |
+| 「失効させる」 | キーを無効にします。**※この操作を実行すると元に戻せません。** |
 
 ### 期間と時間帯
 
@@ -133,14 +133,14 @@ Cursor のような `mcpServers` の設定では、`env` に `MALAKT_MAHOZ_KEY` 
 
 ## キーなしの接続
 
-キーのない接続は、「設定」›「セキュリティ」›「MCP の接続」›「キーなしの接続」の決まりに従います。決まりが 1 つもなければ、何もできません。
+キーのない接続は、「設定」›「セキュリティ」›「MCP の接続」›「キーなしの接続」の決まりに従います。決まりが 1 つ以上必要です。
 
 ![](images/mcp-keyless-2x.webp)
 
 | 項目 | 動作 |
 | --- | --- |
 | 標準 | 常に参照と編集ができる決まりが 1 つあります。 |
-| 追加した決まり | 常に参照と編集ができ、ロック中は使えません。 |
+| 追加した決まり | ロックの解除中に参照と編集ができます。 |
 | 複数の決まり | 1 つでも当てはまれば使えます。その中に編集を許可するものがあれば編集できます。 |
 
 [アプリのターミナルからの登録](#アプリのターミナルからの登録)はキーなしです。決まりを削除した後は、キーを付けて登録し直してください。
@@ -157,11 +157,11 @@ http://127.0.0.1:39217/mcp
 
 | 項目 | 動作 |
 | --- | --- |
-| 接続元 | `127.0.0.1` だけです。`Origin` か `Host` が異なるリクエストは拒否します。 |
+| 接続元 | `127.0.0.1` |
 | 自動のポート | 39217 から始め、前回のポートを再び使います。使用中の場合は次の空きポートを使い、記憶します。番号が変わった場合は登録し直してください。 |
 | 固定のポート | 選んだポートだけで開きます。使用中の場合は停止したままです。 |
 | キー | `Authorization: Bearer <キー>` |
-| プロトコル | `initialize` で `Mcp-Session-Id` を返します。サーバーからの通知はないため、`GET` には 405 を返します。 |
+| プロトコル | `initialize` で `Mcp-Session-Id` を返します。 |
 
 ```sh
 claude mcp add --scope user --transport http malakt-mahoz http://127.0.0.1:39217/mcp --header "Authorization: Bearer <キー>"
@@ -169,7 +169,7 @@ claude mcp add --scope user --transport http malakt-mahoz http://127.0.0.1:39217
 
 ## ロック
 
-ロックを使っている場合は、ロック中の利用を許可したキーを除き、ロックを解除している間だけ使えます。解除すると、サーバーを再起動しなくても再び使えます。
+ロックを使っている場合は、ロック中の利用を許可したキーを除き、ロックを解除している間だけ使えます。
 
 アプリが異常終了した場合は、150 秒後に使えなくなります。アプリの終了中に使えるのは、ロック中の利用を許可したキーを付けたコマンドだけです。
 
@@ -185,5 +185,3 @@ malakt-mahoz task <ID>
 malakt-mahoz call create_task '{"title":"r9tn4hce","due":"2026-12-01"}'
 malakt-mahoz call add_comment '{"task_id":"<ID>","body":"k3vb8wza"}'
 ```
-
-コマンドは 1 回の呼び出しで終わるため、`undo` は使えません。
