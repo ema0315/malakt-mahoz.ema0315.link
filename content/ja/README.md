@@ -84,6 +84,12 @@ AI時代のタスク管理ツール
 
 ## インストール
 
+| OS | バージョン |
+| --- | --- |
+| macOS | 27.3.1 以降 |
+| Windows | Windows 11 26H2 以降 |
+| Linux | Ubuntu 26.04 LTS 以降 |
+
 macOS と Linux では、ターミナルで次のコマンドを実行します。
 
 ```sh
