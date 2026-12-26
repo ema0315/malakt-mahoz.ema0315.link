@@ -33,6 +33,46 @@ Found plugins start disabled. The switch in “設定” › “プラグイン�
 
 Enabling records hashes of `plugin.toml` and the WASM. If a file changes later, the plugin shows “変更あり” and stays off until enabled again.
 
+## URL installation
+
+“URL から追加” in “設定” › “プラグイン” takes a URL. “取得” fetches the plugin. A warning lists the source, the version and the permissions. “追加する” saves the files. A new plugin starts disabled. Once saved, it works offline.
+
+| Source | URL | Version |
+| --- | --- | --- |
+| gist | The gist page or a raw URL | A 40-character revision |
+| GitHub | A repository, folder, file or tag page | A tag, commit or branch |
+| Other sites | A single-file plugin | The SHA-256 of the file |
+
+Leave the version empty to fetch the latest. With a version set, updates fetch that same version. To move to another version, add the same URL again with the new version.
+
+Updates run only when you press the update button in the list. If the contents changed, the warning appears again and new permissions are marked “追加”. If fetching fails, the current version stays in use.
+
+Only https URLs work, and redirects must meet the same conditions. The limit is 32 MB per file and 48 MB in total. If a saved file is modified, the plugin shows “変更あり” and can't be enabled until you update it.
+
+## Single-file plugins
+
+Put the contents in `plugin.toml` as well to publish a plugin as one file in a gist. The file can have any name there. If a gist has several `.toml` files, `plugin.toml` is used.
+
+| Contents | Key |
+| --- | --- |
+| WASM | `wasm_base64 = "<base64>"` |
+| Backgrounds and sounds | `file` and `data = "<base64>"` in `[[styles]]` and `[[sounds]]` |
+| Translations | `table` in `[[languages]]` |
+
+```toml
+id = "q7xk2mvp"
+name = "t4hz9w"
+version = "1.0.0"
+api = 1
+permissions = ["read"]
+wasm_base64 = "AGFzbQEAAAA…"
+
+[[commands]]
+id = "k3vn8rtc"
+title = "h3nd8wzr"
+on = "task"
+```
+
 ## plugin.toml
 
 ```toml
