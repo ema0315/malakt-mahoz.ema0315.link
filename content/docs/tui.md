@@ -8,6 +8,7 @@
 | `malakt add <title>` | Add a task. `--workspace` takes a name or an ID. |
 | `malakt prefix <key>` | Changes the prefix key, as in `malakt prefix ctrl+g`. |
 | `malakt stop` | Ends the background process. |
+| `malakt update` | Updates to the latest version. Close the app first. |
 
 `--profile <ID>` picks a profile.
 
