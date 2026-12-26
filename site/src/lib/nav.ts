@@ -2,8 +2,10 @@ import type { Lang } from './i18n.js';
 
 export const REPO = 'ema0315/malakt-mahoz';
 export const REPO_URL = `https://github.com/${REPO}`;
-export const SITE_REPO_URL = 'https://github.com/ema0315/malakt-mahoz.ema0315.link';
 export const APP_NAME = 'Malakt Mahoz';
+
+export const suggestUrl = (title: string, url: string): string =>
+	`${REPO_URL}/discussions/new?${new URLSearchParams({ category: 'ideas', title: `${title}: `, body: `${url}\n\n` })}`;
 
 export type Kind = 'doc' | 'install';
 export type Text = Record<Lang, string>;
