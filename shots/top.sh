@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: MALAKT_BIN=<app> bash shots/top.sh ja|en
-# needs: Xvfb openbox xdotool imagemagick dbus-daemon, python3 with Pillow
+# needs: Xvfb openbox xdotool imagemagick dbus-daemon, python3 with Pillow, free port 8765
 set -eu
 lang=$1
 repo=$(cd "$(dirname "$0")/.." && pwd)
@@ -22,7 +22,8 @@ dbus=$(dbus-daemon --session --fork --print-address=1 --print-pid=1)
 export DBUS_SESSION_BUS_ADDRESS=$(echo "$dbus" | head -1)
 dpid=$(echo "$dbus" | tail -1)
 apid=
-trap 'kill $apid $wpid $xpid $dpid 2>/dev/null || true' EXIT
+python3 "$repo/shots/serve.py" >"$tmp/serve.log" 2>&1 & spid=$!
+trap 'kill $apid $spid $wpid $xpid $dpid 2>/dev/null || true' EXIT
 
 window() { xdotool search --onlyvisible --name . | tail -1; }
 start() {
@@ -74,6 +75,13 @@ xdotool windowmove "$pomodoro" 0 500; sleep 1
 xdotool windowactivate "$(xdotool search --name '^Malakt Mahoz$' | tail -1)"; sleep 1
 dark
 import -window "$pomodoro" "$tmp/out/pomodoro-dark.png"
+
+restart
+light; k 101 92; k 101 370; k 476 452; k 1296 232 1 4; k 1758 719 1 5; k 1842 719 1 3; k 1339 83 1 2; k 1574 83
+k 1600 131; xdotool type --delay 50 'http://127.0.0.1:8765/'; xdotool key Return; sleep 5
+k 1465 288 1 2; k 1465 325 1 2; k 1465 362 1 3
+k 1898 131 1 3; snap browser-light
+dark; k 1449 131 1 4; k 1898 131 1 3; snap browser-dark
 
 python3 - "$tmp/out" "$dest" <<'PY'
 import pathlib, sys
