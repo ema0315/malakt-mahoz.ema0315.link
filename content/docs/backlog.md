@@ -1,6 +1,6 @@
 # Backlog Sync
 
-In “Settings” › “Integrations and sync”, press “Add integration”, pick “Backlog” and set “Method” to “Sync” to sync Backlog projects with workspaces both ways. “Import from file” is a one-time [import](import.md).
+Syncs Backlog projects with workspaces both ways. Connect in “Settings” › “Integrations and sync” › “Add integration”. For a one-time copy, use [import](import.md).
 
 ![](images/backlog-form-2x.webp)
 
@@ -8,11 +8,12 @@ In “Settings” › “Integrations and sync”, press “Add integration”, 
 
 | Step | Action |
 | --- | --- |
-| 1 | In Backlog, issue an API key in “個人設定” › “API” and copy it. |
-| 2 | Enter the space URL in “Server” and the key in “API key”, then press “Next” or Enter. The space URL looks like `bbjl7a6u.backlog.jp` or `bbjl7a6u.backlog.com`. The key goes to the OS keychain, never to the database or exports. |
-| 3 | Your projects appear, archived ones left out. Check the ones to sync and press “Add”. Each becomes a subworkspace named after the project under the account workspace. |
+| 1 | In Backlog, issue an API key in “Personal Settings” › “API” and copy it. |
+| 2 | Enter a space URL like `bbjl7a6u.backlog.jp` or `bbjl7a6u.backlog.com` in “Server” and the key in “API key”. It is stored in the OS keychain. |
 
-As with CalDAV, local changes are sent after a short wait and Backlog is checked every minute. Reconnecting, pausing and removing work like [CalDAV accounts](caldav.md).
+Archived projects cannot be synced.
+
+App changes are sent after a short wait. Backlog is checked every minute. Disconnecting works like [CalDAV](caldav.md).
 
 ## Fields
 

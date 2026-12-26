@@ -1,6 +1,6 @@
 # ClickUp Sync
 
-In “Settings” › “Integrations and sync”, press “Add integration”, pick “ClickUp” and set “Method” to “Sync” to sync ClickUp lists with workspaces both ways. “Import from file” is a one-time [import](import.md).
+Syncs ClickUp lists with workspaces both ways. Connect in “Settings” › “Integrations and sync” › “Add integration”. For a one-time copy, use [import](import.md).
 
 ![](images/clickup-form-2x.webp)
 
@@ -8,11 +8,10 @@ In “Settings” › “Integrations and sync”, press “Add integration”, 
 
 | Step | Action |
 | --- | --- |
-| 1 | In ClickUp “設定” › “アプリ”, create a personal API token starting with `pk_` and copy it. |
-| 2 | Enter it in “Token” and press “Next” or Enter. The token goes to the OS keychain, never to the database or exports. |
-| 3 | Visible lists appear as space / folder / list, prefixed with the workspace name when there are several. Check the ones to sync and press “Add”. Each becomes a subworkspace named after the list under a workspace named ClickUp and your user name. |
+| 1 | In ClickUp “Settings” › “Apps”, create a personal API token starting with `pk_` and copy it. |
+| 2 | Enter it in “Token”. It is stored in the OS keychain. |
 
-As with CalDAV, local changes are sent after a short wait and ClickUp is checked every minute. Reconnecting, pausing and removing work like [CalDAV accounts](caldav.md).
+App changes are sent after a short wait. ClickUp is checked every minute. Disconnecting works like [CalDAV](caldav.md).
 
 ## Fields
 

@@ -1,6 +1,6 @@
 # Notion Sync
 
-In “Settings” › “Integrations and sync”, press “Add integration”, pick “Notion” and set “Method” to “Sync” to sync Notion databases with workspaces both ways. “Import from file” is a one-time [import](import.md).
+Syncs Notion databases with workspaces both ways. Connect in “Settings” › “Integrations and sync” › “Add integration”. For a one-time copy, use [import](import.md).
 
 ![](images/notion-form-2x.webp)
 
@@ -9,11 +9,10 @@ In “Settings” › “Integrations and sync”, press “Add integration”, 
 | Step | Action |
 | --- | --- |
 | 1 | Create an internal integration in [Notion integrations](https://www.notion.so/profile/integrations) and copy the secret starting with `ntn_`. |
-| 2 | Open each database to sync and connect the integration from “接続” in the top right “…” menu. |
-| 3 | Enter the secret in “Token” and press “Next” or Enter. The token goes to the OS keychain, never to the database or exports. |
-| 4 | Connected databases appear. Check the ones to sync and press “Add”. Each becomes a subworkspace named after the database under a workspace named Notion and the Notion workspace name. |
+| 2 | Open each database to sync and connect the integration from “Connections” in the top right “…” menu. |
+| 3 | Enter the secret in “Token”. It is stored in the OS keychain. |
 
-As with CalDAV, local changes are sent after a short wait and Notion is checked every minute. Reconnecting, pausing and removing work like [CalDAV accounts](caldav.md).
+App changes are sent after a short wait. Notion is checked every minute. Disconnecting works like [CalDAV](caldav.md).
 
 ## Fields
 

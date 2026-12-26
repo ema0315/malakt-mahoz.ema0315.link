@@ -10,8 +10,8 @@ Each plugin is a folder holding `plugin.toml` and a WASM file, placed directly i
 
 | Folder | Control |
 | --- | --- |
-| Default `~/.malakt-mahoz/plugins` | Can be turned off in “Settings” › “Plugins”. Separate from the database folder. |
-| Folders added in settings | “Add folder” in “Settings” › “Plugins”, any number |
+| Default `~/.malakt-mahoz/plugins` | Can be turned off in “Settings” › “Plugins”. |
+| Folders added in settings | “Add folder” in “Settings” › “Plugins” |
 | `MALAKT_MAHOZ_PLUGINS` | Several folders split by the OS path separator, `:` on macOS and Linux, `;` on Windows |
 
 Folders are read in table order. For plugins with the same ID, the first one found wins.
@@ -27,15 +27,15 @@ Folders are read in table order. For plugins with the same ID, the first one fou
 
 ## Enabling
 
-Found plugins start disabled. The switch in “Settings” › “Plugins” shows the requested rights, command places, detail fields, list columns and AI and MCP tools. “Enable” enables the plugin. With the lock on, the passkey is asked too.
+Found plugins start disabled. Enable them in “Settings” › “Plugins”.
 
 ![](images/plugins-approve-2x.webp)
 
-Enabling records hashes of `plugin.toml` and the WASM. If a file changes later, the plugin shows “Changed” and stays off until enabled again.
+If `plugin.toml` or the WASM changes later, the plugin shows “Changed” and stays off until enabled again.
 
 ## URL installation
 
-“Add from URL” in “Settings” › “Plugins” takes a URL. “Fetch” fetches the plugin. A warning lists the source, the version and the permissions. “Add” saves the files. A new plugin starts disabled. Once saved, it works offline.
+Add plugins in “Settings” › “Plugins” › “Add from URL”. A new plugin starts disabled. Once saved, it works offline.
 
 | Source | URL | Version |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Enabling records hashes of `plugin.toml` and the WASM. If a file changes later, 
 
 Leave the version empty to fetch the latest. With a version set, updates fetch that same version. To move to another version, add the same URL again with the new version.
 
-Updates run only when you press the update button in the list. If the contents changed, the warning appears again and new permissions are marked “New”. If fetching fails, the current version stays in use.
+Updates run only when you press the update button in the list. If fetching fails, the current version stays in use.
 
 Only https URLs work, and redirects must meet the same conditions. The limit is 32 MB per file and 48 MB in total. If a saved file is modified, the plugin shows “Changed” and can't be enabled until you update it.
 
@@ -181,7 +181,7 @@ Confirmations, their buttons and texts about deletion, permissions, locks and si
 
 ## Settings
 
-Plugins with `[[settings]]` get a knob button on their row in “Settings” › “Plugins”. It opens a settings screen with switches, text fields and menus. Text saves on Enter or when focus leaves. Only changed items are saved, so changes the AI makes meanwhile are kept. Values live in `plugins.values.<id>`.
+`[[settings]]` in `plugin.toml` adds a settings screen to the plugin. Values are stored in `plugins.values.<id>`.
 
 Every function input carries `settings`, mapping item IDs to values, with `default` for unsaved items.
 
@@ -196,13 +196,13 @@ The WASM exports the functions it uses. Input and output are JSON. Unknown outpu
 | `column` | List shown, list or data changed | `{"column": "<column id>", "task_ids": ["…"], "settings": {…}}` for visible tasks | `{"values": {"<task id>": "cell text up to 200 characters"}}`. Missing tasks get empty cells. |
 | `tool` | The AI or MCP called the tool | `{"tool": "<tool name>", "args": {…}, "settings": {…}}` | Text returned as the tool result, usually JSON. Empty means `{}`. |
 
-Fields and columns rebuild on every draw, so they call only read tools even with `write`. Columns show as the table width allows. Hovering a header shows the plugin name. A failed column turns its header red with the reason in the screen errors.
+Fields and columns rebuild on every draw, so they call only read tools even with `write`.
 
 The app is driven through the host function `call_tool` in namespace `extism:host/user`. Input is `{"name": "get_task", "args": {"id": "…"}}`. The answer is `{"ok": <tool result>}` or `{"error": "<text>"}`.
 
 `malakt-mahoz api` prints tool names and arguments. Each write call is one `Ctrl/⌘ + Z` step, and the history records the plugin name.
 
-One call may take 5 seconds and 64 MiB. Waiting for `call_tool` does not count toward the 5 seconds. A failed command shows the plugin, command and reason on screen. A failed field shows the reason in the field.
+One call may take 5 seconds and 64 MiB. Waiting for `call_tool` does not count toward the 5 seconds.
 
 ## Building
 
@@ -219,16 +219,8 @@ mise run plugin-example     # build the sample and rebuild plugin.wasm
 | JavaScript | [js-pdk](https://github.com/extism/js-pdk) | `extism-js` |
 | Others | Zig, C, AssemblyScript, .NET, Haskell | Steps of each PDK |
 
-## App Size
-
-Extism with Wasmtime adds about 15 MB to the executable. Compiled plugins are not cached on disk.
-
-## AI Control
-
-The app AI uses `list_plugins`, `run_plugin_command`, `set_plugin_enabled`, `plugin_folder`, `set_plugin_default_folder` and `set_plugin_setting`. Enabling shows the approval screen, and only your “Enable” enables a plugin.
-
 ## Plugin Tools
 
 `[[tools]]` of enabled plugins appear in the app AI and in MCP `tools/list` as `<plugin id>__<name>`. Descriptions start with a note naming the plugin. A call runs the `tool` function, and its output is the result. Tools called from the plugin follow its rights.
 
-Read only runs like daily check-ins and read only MCP connections get only tools of plugins without `write`. Disabled plugins and plugins changed after enabling show no tools and say so when called.
+Read only runs like daily check-ins and read only MCP connections get only tools of plugins without `write`.

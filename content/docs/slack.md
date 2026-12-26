@@ -1,24 +1,23 @@
 # Slack List Sync
 
-In “Settings” › “Integrations and sync”, press “Add integration”, pick “Slack” and set “Method” to “Sync” to sync Slack lists with workspaces both ways. “Import” is a one-time [import](import.md) of Slack reminders or a Slack list.
+Syncs Slack lists with workspaces both ways. Connect in “Settings” › “Integrations and sync” › “Add integration”. For a one-time copy, use [import](import.md).
 
 ![](images/slack-form-2x.webp)
 
 ## Connect
 
-Slack calls use the `api` command of the Slack CLI `slack-cli`, as with import and Slack links. The CLI reads the token from environment variables with `SLACK_USER_TOKEN`. The app never stores it. See [bots](ai.md).
+Requires the Slack CLI, set up as for [Slack links](ai.md).
 
 The token needs `lists:read`, `lists:write` and `users:read`, plus `users:read.email` to match assignees by email. Slack lists exist only on paid plans.
 
 | Step | Action |
 | --- | --- |
 | 1 | Open the list in Slack and copy its `https://….slack.com/lists/…` URL with “Copy link”. |
-| 2 | Enter the URL in “List” and press “Next” or Enter. Separate several URLs with spaces. |
-| 3 | The lists appear by name. Check the ones to sync and press “Add”. Each becomes a subworkspace named after the list under a workspace named Slack and your user name. |
+| 2 | Enter the URL in “List”. Separate several URLs with spaces. |
 
-Slack has no API to list lists, so add a later list with “Add integration” and its URL again.
+Slack has no API that returns all lists, so later lists are also added by URL.
 
-As with CalDAV, local changes are sent after a short wait and Slack is checked every minute. Reconnecting, pausing and removing work like [CalDAV accounts](caldav.md).
+App changes are sent after a short wait. Slack is checked every minute. Disconnecting works like [CalDAV](caldav.md).
 
 ## Fields
 

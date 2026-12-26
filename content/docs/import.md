@@ -1,24 +1,22 @@
 # Import
 
-Imports exports of Notion, Redmine, Backlog and ClickUp, plus Slack reminders and Slack lists. [Notion](notion.md) databases, [Redmine](redmine.md) and [Backlog](backlog.md) projects, [ClickUp](clickup.md) lists and [Slack lists](slack.md) can also sync instead.
+Imports exports of Notion, Redmine, Backlog and ClickUp, plus Slack reminders and Slack lists. [Notion](notion.md), [Redmine](redmine.md), [Backlog](backlog.md), [ClickUp](clickup.md) and [Slack lists](slack.md) can also sync.
 
-## How to Import
+## Behavior
 
-| Place | Steps |
-| --- | --- |
-| ↑ import above the list | Pick a file. The format is detected from its content and tasks go to the open workspace. An export zip of this app restores everything as before. |
-| “Settings” › “Integrations and sync” | Press “Add integration”, pick a service, a file and a target, then “Import”. Slack takes a kind instead of a file. The target is a new or existing workspace. With a server URL, Redmine and Backlog put issue URLs into task URLs. |
-| AI and MCP | The `import_tasks` tool. `source` is `file`, `slack_reminders` or `slack_list`. |
+The import button above the list detects the format from the content. Choosing an export zip of this app restores its data.
+
+In the `import_tasks` tool, `source` is `file`, `slack_reminders` or `slack_list`.
 
 ![](images/import-file-2x.webp)
 
-One import is one step, undone whole with Ctrl+Z.
+`Ctrl/⌘ + Z` undoes one import as a whole.
 
 ## Sources
 
 | Service | Export | Source ID | URL |
 | --- | --- | --- | --- |
-| Notion | “エクスポート” in the database “…” menu, “Markdown & CSV”, zip as is | Page ID | `https://www.notion.so/<ID>` |
+| Notion | “Export” in the database “…” menu, “Markdown & CSV”, zip as is | Page ID | `https://www.notion.so/<ID>` |
 | Redmine | CSV from the issue list with description and last notes | Issue number | `…/issues/<number>` with a server URL |
 | Backlog | CSV from the “…” menu of search results | Issue key | `…/view/<key>` with a server URL |
 | ClickUp | “Export” in the list or table “…” menu, CSV with all columns | Task ID | `https://app.clickup.com/t/<ID>` |
@@ -40,6 +38,6 @@ Imported tasks keep their source ID, so importing again counts them as done inst
 
 ## Slack
 
-Slack uses the `api` command of the Slack CLI `slack-cli`, as with Slack links. The CLI reads the token from environment variables with `SLACK_USER_TOKEN`. The app never holds it. See [bots](ai.md).
+Requires the Slack CLI, set up as for [Slack links](ai.md).
 
 Reminders need `reminders:read`. Slack lists need `lists:read` and `users:read` for assignee names, and exist only on paid plans. “後で読む” and saved items moved to Slack To-do, which has no public API, so they cannot be imported.

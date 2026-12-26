@@ -1,18 +1,16 @@
 # 取り込み
 
-Notion、Redmine、Backlog、ClickUp のエクスポートと、Slack のリマインダー、Slack リストを取り込みます。[Notion](notion.md) のデータベース、[Redmine](redmine.md) と [Backlog](backlog.md) のプロジェクト、[ClickUp](clickup.md) のリスト、[Slack リスト](slack.md)は、取り込みの代わりに同期もできます。
+Notion、Redmine、Backlog、ClickUp のエクスポートと、Slack のリマインダー、Slack リストを取り込みます。[Notion](notion.md)、[Redmine](redmine.md)、[Backlog](backlog.md)、[ClickUp](clickup.md)、[Slack リスト](slack.md)は同期もできます。
 
-## 取り込み方
+## 動作
 
-| 場所 | 手順 |
-| --- | --- |
-| 一覧の上の ↑ インポート | ファイルを選びます。形式は内容から判別し、開いているワークスペースにタスクを追加します。このアプリのエクスポートの zip を選ぶと、すべてを元どおりに復元します。 |
-| 「設定」›「連携と同期」 | 「連携を追加」を押し、サービス、ファイル、取り込み先を選んで「取り込む」を押します。Slack ではファイルの代わりに種類を選びます。取り込み先は新規または既存のワークスペースです。Redmine と Backlog では、サーバーの URL を入力すると、チケットや課題の URL がタスクの URL に入ります。 |
-| AI と MCP | `import_tasks` ツールを使います。`source` は `file`、`slack_reminders`、`slack_list` のいずれかです。 |
+一覧の上のインポートのボタンでは、形式を内容から判別します。このアプリのエクスポートの zip を選ぶと、そのデータを復元します。
+
+`import_tasks` ツールの `source` は、`file`、`slack_reminders`、`slack_list` のいずれかです。
 
 ![](images/import-file-2x.webp)
 
-1 回の取り込みは 1 つの操作として扱い、Ctrl+Z でまとめて元に戻せます。
+1 回の取り込みは、`Ctrl/⌘ + Z` でまとめて元に戻せます。
 
 ## 取り込み元
 
@@ -40,6 +38,6 @@ Notion、Redmine、Backlog、ClickUp のエクスポートと、Slack のリマ�
 
 ## Slack
 
-Slack のリンクと同じく、Slack CLI `slack-cli` の `api` コマンドを使います。CLI は環境変数 `SLACK_USER_TOKEN` からトークンを読み取ります。アプリはトークンを保持しません。詳しくは [bot](ai.md) をご覧ください。
+[Slack のリンク](ai.md)と同じ設定の Slack CLI が必要です。
 
 リマインダーには `reminders:read` が必要です。Slack リストには `lists:read` と、担当者名のための `users:read` が必要で、有料プランでだけ使えます。「後で読む」と保存済みの項目は Slack の To-do に移り、公開された API がないため取り込めません。
