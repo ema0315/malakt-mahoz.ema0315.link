@@ -123,7 +123,11 @@ jobs:
               echo "::error::$url returned Content-Type: $type"
               exit 1
             fi
-            curl -fsS "$url" | cmp -s - "site/static/$script" || { echo "::error::$url differs from site/static/$script"; exit 1; }
+            for i in $(seq 1 12); do
+              curl -fsS "$url" | cmp -s - "site/static/$script" && break
+              [ "$i" -lt 12 ] || { echo "::error::$url differs from site/static/$script"; exit 1; }
+              sleep 5
+            done
             echo "$url is served as $type"
           done
 
