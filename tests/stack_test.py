@@ -80,6 +80,7 @@ class StackTest(unittest.TestCase):
         return {ref.removeprefix("refs/heads/"): sha for sha, ref in (line.split("\t") for line in lines)}
 
     def test_landing_moves_main_renews_the_stack_and_deploys_once(self):
+        before = self.branches()["main"]
         self.stack("k3vd")
         code, calls = self.run_script("stack-land.sh")
         self.assertEqual(code, 0)
@@ -87,7 +88,13 @@ class StackTest(unittest.TestCase):
         [name] = [name for name in branches if name != "main"]
         self.assertRegex(name, "^stack-[0-9a-f]{8}$")
         self.assertNotEqual(name, FIRST)
-        self.assertEqual({self.git("rev-parse", "HEAD")}, set(branches.values()))
+        self.assertEqual(branches["main"], branches[name])
+        self.git("fetch", "-q", "origin")
+        self.assertEqual(self.git("rev-parse", "origin/main^1", "origin/main^2").split(), [before, self.git("rev-parse", "HEAD")])
+        self.assertEqual(self.git("diff", "origin/main", "HEAD"), "")
+        self.assertEqual(
+            self.git("log", "-1", "--first-parent", "--format=%H", "origin/main", "--", "k3vd"), branches["main"]
+        )
         self.assertIn(f"api -X PATCH repos/{REPO}/pulls/8 -f base={name} --jq .number", calls)
         self.assertEqual(
             [call for call in calls if "dispatches" in call],

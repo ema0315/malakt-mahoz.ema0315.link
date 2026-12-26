@@ -28,11 +28,17 @@ if [ "$new" = "$old" ] && [ "$(printf '%s\n' "$names" | grep -c .)" = 1 ]; then
   exit 0
 fi
 
+stacked=$new
+if [ "$new" != "$old" ]; then
+  new=$(git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+    commit-tree -p "$old" -p "$stacked" -m "スタックを main に入れる" "$stacked^{tree}")
+fi
+
 next=stack-$(od -An -N4 -tx1 /dev/urandom | tr -d ' \n')
 git push -q --atomic origin "$new:refs/heads/main" "$new:refs/heads/$next"
 echo "次のスタックは $next です。"
 if [ "$new" != "$old" ]; then
-  git log --first-parent --format='main に入れました: %s' "$old..$new"
+  git log --first-parent --format='main に入れました: %s' "$old..$stacked"
   gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/dispatches" -f ref=main
 fi
 

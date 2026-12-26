@@ -12,6 +12,7 @@ export interface Release {
 	tag: string;
 	name: string;
 	date: string;
+	published: string | null;
 	url: string;
 	prerelease: boolean;
 	html: string;
@@ -40,6 +41,14 @@ export function getReleases(): Promise<Release[]> {
 		});
 	}
 	return cache;
+}
+
+export function versionAt(landed: string, releases: Pick<Release, 'tag' | 'published' | 'prerelease'>[]): string | null {
+	const stable = releases
+		.flatMap((r) => (r.published && !r.prerelease ? [{ tag: r.tag, at: Date.parse(r.published) }] : []))
+		.sort((a, b) => a.at - b.at);
+	const out = stable.findLast((r) => r.at <= Date.parse(landed)) ?? stable[0];
+	return out?.tag ?? null;
 }
 
 function osOf(name: string): Asset['os'] {
@@ -75,6 +84,7 @@ async function load(): Promise<Release[]> {
 			tag: r.tag_name,
 			name: r.name || r.tag_name,
 			date: (r.published_at ?? '').slice(0, 10),
+			published: r.published_at,
 			url: r.html_url,
 			prerelease: r.prerelease,
 			html: body?.html ?? '',
