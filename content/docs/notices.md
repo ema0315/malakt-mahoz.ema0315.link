@@ -14,4 +14,4 @@ Due notifications cover open tasks assigned to you or to nobody.
 
 ![](images/notices-done-2x.webp)
 
-Per task settings are exported. Global settings are not.
+Per task settings are exported.

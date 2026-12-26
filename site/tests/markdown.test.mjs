@@ -185,3 +185,21 @@ test('a japanese image falls back to the english one of the same name', () => {
 	assert.equal(md.imageInfo(`ja/docs/images/${single}`).url, own ? `/images/ja/${single}` : `/images/${single}`);
 	assert.equal(md.imageInfo('ja/docs/images/q7xk2mvp.webp'), null);
 });
+
+test('only the irreversible note stands out in red', async () => {
+	for (const note of md.IRREVERSIBLE) {
+		const r = await md.render(`# q7xk\n\n| a | b |\n| - | - |\n| 1 | r9tn。**${note}** |\n\n**k3vb**\n`, 'docs/q7xk2mvp.md', table(), []);
+		assert.match(r.html, new RegExp(`<strong class="irreversible">${note}</strong>`));
+		assert.match(r.html, /<strong>k3vb<\/strong>/);
+	}
+});
+
+test('every irreversible note in the documents is written in the red form', () => {
+	for (const dir of ['docs', 'ja/docs']) {
+		for (const f of fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith('.md'))) {
+			const text = fs.readFileSync(path.join(root, dir, f), 'utf8');
+			const rest = md.IRREVERSIBLE.reduce((t, note) => t.replaceAll(`**${note}**`, ''), text);
+			assert.doesNotMatch(rest, /元に戻せません|cannot be undone/i, `${dir}/${f}`);
+		}
+	}
+});

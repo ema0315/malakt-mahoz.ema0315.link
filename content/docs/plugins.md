@@ -45,9 +45,9 @@ Add plugins in “Settings” › “Plugins” › “Add from URL”. A new pl
 
 Leave the version empty to fetch the latest. With a version set, updates fetch that same version. To move to another version, add the same URL again with the new version.
 
-Updates run only when you press the update button in the list. If fetching fails, the current version stays in use.
+Updates run when you press the update button in the list.
 
-Only https URLs work, and redirects must meet the same conditions. The limit is 32 MB per file and 48 MB in total. If a saved file is modified, the plugin shows “Changed” and can't be enabled until you update it.
+URLs and their redirects must use https. The limit is 32 MB per file and 48 MB in total. If a saved file is modified, the plugin shows “Changed” and must be updated before you enable it.
 
 ## Single-file plugins
 
@@ -119,14 +119,14 @@ required = ["task_id"]
 type = "string"
 ```
 
-Unknown keys stop the plugin from loading. “Settings” › “Plugins” names the file and the bad entry.
+Use only the keys above. “Settings” › “Plugins” names the file and any unknown key.
 
 | Right | Tools |
 | --- | --- |
 | `read` | Names starting with `list_` and `get_` |
 | `write` | Create, edit, delete and the rest |
 
-Plugins cannot call `add_attachment` and `add_schedule_attachment`, which read local files, or the app AI only tools for shell, GitHub and Slack. Plugins have no file or network access. WASI is linked with no folders and no network, so only the clock and random numbers work. No HTTP functions are linked.
+Plugins can use the tools of their permissions, the clock and random numbers. `add_attachment` and `add_schedule_attachment`, which read local files, and the app AI only tools for shell, GitHub and Slack are excluded.
 
 ## Display Languages
 
@@ -136,11 +136,11 @@ A language plugin holds only a translation file. This command creates it.
 malakt-mahoz language fr Français ~/.malakt-mahoz/plugins
 ```
 
-The new folder `language-fr` holds `plugin.toml` and `words.tsv`. An existing folder is never overwritten. Fill in the third column of `words.tsv` in a text editor or a spreadsheet.
+The new folder `language-fr` holds `plugin.toml` and `words.tsv`. Fill in the third column of `words.tsv` in a text editor or a spreadsheet.
 
 | Column | Content |
 | --- | --- |
-| 1 | Source text, kept as it is |
+| 1 | Source text |
 | 2 | English |
 | 3 | Your translation. Empty rows show English. |
 
@@ -202,7 +202,7 @@ The app is driven through the host function `call_tool` in namespace `extism:hos
 
 `malakt-mahoz api` prints tool names and arguments. Each write call is one `Ctrl/⌘ + Z` step, and the history records the plugin name.
 
-One call may take 5 seconds and 64 MiB. Waiting for `call_tool` does not count toward the 5 seconds.
+One call may take 5 seconds and 64 MiB. Waiting for `call_tool` is excluded from the 5 seconds.
 
 ## Building
 

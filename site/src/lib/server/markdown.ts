@@ -151,6 +151,16 @@ export function rehypeNoTranslate() {
 	};
 }
 
+export const IRREVERSIBLE = ['※この操作を実行すると元に戻せません。', 'This action cannot be undone.'];
+
+export function rehypeIrreversible() {
+	return (tree: HRoot) => {
+		visit(tree, 'element', (node: Element) => {
+			if (node.tagName === 'strong' && IRREVERSIBLE.includes(hastToString(node))) node.properties = { ...node.properties, className: ['irreversible'] };
+		});
+	};
+}
+
 export function rehypeCopy(label: string) {
 	return (tree: HRoot) => {
 		visit(tree, 'element', (node: Element, index, parent) => {
@@ -319,6 +329,7 @@ export async function render(md: string, from: string, table: LinkTable, errors:
 			defaultLanguage: 'text'
 		})
 		.use(rehypeNoTranslate)
+		.use(rehypeIrreversible)
 		.use(rehypeCopy, t.copy)
 		.use(rehypeStringify);
 	const hast = (await processor.run(tree as never)) as HRoot;

@@ -11,12 +11,11 @@ Open them from “New window” in the right-click menu of the top bar. Closing 
 | Topic | Behavior |
 | --- | --- |
 | Switching tasks | Time so far stays with the previous task. |
-| Counting | Paused time is skipped. Work under 1 minute is not recorded. |
-| Undo | Work logs are outside undo. Undoing a task deletion restores its logs. |
+| Counting | Work of 1 minute or longer is recorded, excluding paused time. |
 
 ## Music
 
-The app plays no music itself. It controls whatever media is playing through the OS.
+The app controls whatever media is playing through the OS.
 
 | OS | API |
 | --- | --- |
@@ -27,8 +26,8 @@ The app plays no music itself. It controls whatever media is playing through the
 | Topic | Behavior |
 | --- | --- |
 | Pausing work | With play on work, pausing or stopping work pauses the music too. |
-| Covers | On Linux, only local `file://` images are shown. Nothing is fetched from the network. |
-| macOS | Apps outside Apple cannot read the playing song, so none shows. |
+| Covers | On Linux, local `file://` images are shown. |
+| Playing song | Shown on Windows and Linux |
 
 ## Timer Input
 

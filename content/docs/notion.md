@@ -47,9 +47,9 @@ One page in the database is one task. Properties are matched by type and name, i
 
 | Topic | Behavior |
 | --- | --- |
-| Missing properties | Not sent. The estimate, and the description without its property, stay in the app. Page bodies do not sync. |
+| Missing properties | The estimate, and the description without its property, stay in the app. |
 | Assignees | Only people with the same email in the Notion workspace. Others stay in the app only. |
 | Missing options | A status or priority without a matching option shows an error. |
-| Deleting | A task deleted in the app leaves the page and is not imported again. A task moved out of the synced workspace sends the page to the trash. Pages deleted in Notion disappear from the app. |
+| Deleting | A task deleted in the app leaves the page. A task moved out of the synced workspace sends the page to the trash. Pages deleted in Notion disappear from the app. |
 | Conflicts | Notion wins and you are notified. The app value stays in the history. |
 | Rate limit | A 429 response is retried after a wait. |

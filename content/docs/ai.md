@@ -1,18 +1,18 @@
 # Bots
 
-Bots need a connected AI service or a local AI. Without one, nothing is sent.
+Bots need an AI connection.
 
 ![](images/ai-chat-2x.webp)
 
 ## Bots
 
-Chats, AI settings and memories are separate per bot. The last bot cannot be deleted.
+Chats, AI settings and memories are separate per bot.
 
 ![](images/ai-bot-edit-2x.webp)
 
 ### Main Bot
 
-Work without a chosen bot runs as the main bot: task tidying, updates from comments, regular checks, AI instructions of repeats and scheduled tasks, chats without a bot and routines added without one.
+Work without a chosen bot runs as the main bot.
 
 Without a choice, or after the main bot is deleted, the first bot is the main one.
 
@@ -22,7 +22,7 @@ Tell a bot to ask another bot. It sends the request without a confirmation.
 
 | Topic | Behavior |
 | --- | --- |
-| Confirmations | Auto-run and “Always allow in this chat” follow the original chat. Requests from routines and repeats run commands and agents without asking and never delete or import. |
+| Confirmations | Auto-run and “Always allow in this chat” follow the original chat. Requests from routines and repeats run commands and agents without asking. |
 | Stopping | Stopping the first chat stops every request that followed from it. |
 
 ### Memories
@@ -36,7 +36,7 @@ The menu offers hourly times from 6:00 to 22:00. Ask in chat for any other time.
 | Topic | Behavior |
 | --- | --- |
 | Content | Tasks due today or tomorrow, overdue tasks and stalled tasks |
-| Read only | The bot changes nothing until you reply. |
+| Read only | Reply to let the bot make changes. |
 | Missed time | Runs when the app opens later that day. If the time has passed on the day you set it, it starts the next day. |
 
 ![](images/ai-check-in-2x.webp)
@@ -53,7 +53,7 @@ The service, model and thinking depth are saved per bot. Daily check-ins, routin
 | --- | --- |
 | OpenAI | `<base URL>/chat/completions` |
 | Claude | Messages API `<base URL>/messages`, key in `x-api-key` |
-| Gemini | `<base URL>/models/<model>:generateContent`, key in `x-goog-api-key`, base URL like `https://ij8nrifm.example/v1beta`, no effort |
+| Gemini | `<base URL>/models/<model>:generateContent`, key in `x-goog-api-key`, base URL like `https://ij8nrifm.example/v1beta` |
 
 Deleting a service also deletes its key.
 
@@ -65,9 +65,9 @@ Uses an AI server on this computer or your network. It works offline.
 | --- | --- |
 | Servers | Ollama with `/api/chat`, and servers with the OpenAI `/v1/chat/completions`: LM Studio, llama.cpp `llama-server`, vLLM, LocalAI, Jan, KoboldCpp, text-generation-webui, GPT4All. |
 | Discovery | With an empty “Server” URL, default ports on 127.0.0.1 are probed and the first hit is used: Ollama 11434, LM Studio 1234, llama.cpp 8080 and 9931, vLLM 8000, Jan 1337, KoboldCpp 5001, text-generation-webui 5000, GPT4All 4891. Found servers list under the URL. |
-| Remote | Enter a URL like `http://192.168.1.10:11434` and press Enter, with or without `/v1`. Empty URL probes again. |
+| Remote | Enter a URL like `http://192.168.1.10:11434` and press Enter. Empty URL probes again. |
 | Keys | Optional. “API key” or `LOCAL_AI_API_KEY` is sent as `Authorization: Bearer`. |
-| Models | Without a choice, the first model is used. Embedding models are hidden. |
+| Models | Without a choice, the first model is used. |
 | llama.cpp and vLLM | Tools need `--jinja` on llama.cpp and `--enable-auto-tool-choice` on vLLM. Images on llama.cpp need `mmproj`. |
 | Models without tools | Chat works. Task tidying, updates from comments, regular checks, repeats and scheduled tasks need tools and fail. |
 | Files | Images only to models that read images. PDFs and images for other models are passed as paths. Text files are passed as text. |
@@ -75,7 +75,7 @@ Uses an AI server on this computer or your network. It works offline.
 
 ### API Keys
 
-Keys live in the OS keychain: Keychain on macOS, Credential Manager on Windows, Secret Service on Linux. Never in the database or exports. `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENCODE_API_KEY`, `CURSOR_API_KEY` and `LOCAL_AI_API_KEY` work too.
+Keys live in the OS keychain: Keychain on macOS, Credential Manager on Windows, Secret Service on Linux. `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENCODE_API_KEY`, `CURSOR_API_KEY` and `LOCAL_AI_API_KEY` work too.
 
 ### ChatGPT
 
@@ -88,7 +88,6 @@ Pane keys follow `Ctrl + B`. `Ctrl + X` closes the current pane, `⌘ + X` on ma
 | Topic | Behavior |
 | --- | --- |
 | Closing | A reply in progress runs to its end. |
-| Same chat | A chat open in a pane cannot be opened in the chat on the right. |
 
 ## App Control
 
@@ -108,7 +107,7 @@ GitHub links to issues, pull requests, files, commits and repositories are fetch
 
 ### Other Git Hosts and Subversion
 
-The app reuses the CLI sign-ins from your terminal and stores no passwords or tokens.
+The app uses the CLI sign-ins from your terminal.
 
 | Service | Content | Tool |
 | --- | --- | --- |
@@ -116,7 +115,7 @@ The app reuses the CLI sign-ins from your terminal and stores no passwords or to
 | Bitbucket on bitbucket.org | Issues, pull requests, repositories, files, commits | REST API with git credentials from `git credential fill`, else public only |
 | Bitbucket Data Center | Pull requests, repositories, files, commits | Same as bitbucket.org |
 | Gitea, Forgejo, Codeberg | Issues, pull requests, repositories, files, commits | [`tea`](https://gitea.com/gitea/tea) login for the host from `tea logins list`, else public API |
-| Azure DevOps | Work items, pull requests with thread comments, repositories, files, commits | [`az`](https://learn.microsoft.com/cli/azure/) with the azure-devops extension after `az login` or `az devops login`. The extension is not installed for you. |
+| Azure DevOps | Work items, pull requests with thread comments, repositories, files, commits | [`az`](https://learn.microsoft.com/cli/azure/) with the azure-devops extension after `az login` or `az devops login`. |
 | Subversion | Files via `svn cat`, folders via `svn list`, `svn info`, last 10 `svn log` | `svn --non-interactive` with stored credentials only |
 
 | Service | Link shapes |
@@ -128,7 +127,7 @@ The app reuses the CLI sign-ins from your terminal and stores no passwords or to
 
 ### Slack
 
-Links to Slack messages `https://….slack.com/archives/…` are fetched with `api conversations.replies` of the [Slack CLI](https://docs.slack.dev/tools/slack-cli/), with up to 100 thread replies. The CLI reads the token from `SLACK_USER_TOKEN`. The app never stores it. The command is `slack-cli`, falling back to `slack` on macOS and in WSL. macOS and Linux read PATH and variables from the login shell. Windows falls back to the WSL copy.
+Links to Slack messages `https://….slack.com/archives/…` are fetched with `api conversations.replies` of the [Slack CLI](https://docs.slack.dev/tools/slack-cli/), with up to 100 thread replies. The CLI reads the token from `SLACK_USER_TOKEN`. The command is `slack-cli`, falling back to `slack` on macOS and in WSL. macOS and Linux read PATH and variables from the login shell. Windows falls back to the WSL copy.
 
 ### Browser Fallback
 
@@ -136,8 +135,8 @@ With “Read links with the browser” on, links that the CLIs could not read ar
 
 | Topic | Behavior |
 | --- | --- |
-| Git hosts | Up to 20,000 characters of page text. `svn://` is not supported. |
-| Slack | Uses the Slack sign-in of the browser. Sign-in data never leaves the page. |
+| Git hosts | Up to 20,000 characters of page text. |
+| Slack | Uses the Slack sign-in of the browser. |
 | Not used | Check-ins and PR time reads |
 
 ### Slack via Browser
@@ -166,7 +165,6 @@ On by default. “Regular checks” looks at issue and pull request links of ope
 | --- | --- |
 | Skipped | Bitbucket Data Center and Subversion have no issues or pull requests. |
 | AI use | Only when there is a new comment, review, commit, close or merge |
-| Limits | Never deletes tasks or runs commands. |
 
 ### AI Task Setup
 
@@ -205,7 +203,7 @@ File types are detected from the content, not the extension.
 | Other files | The AI gets the name, type, size and path, and reads the file with shell commands. For a zip, it also gets the file list. |
 | Cursor CLI | Images and PDFs are passed as paths. |
 | Request limit | Images and PDFs up to 20 MB and 50 items per request, newest first. Older ones pass their path. |
-| Storage | Copies go to `ai-files` next to the database and stay after the chat is deleted. Files over 20 MB are not copied. |
+| Storage | Copies go to `ai-files` next to the database and stay after the chat is deleted. The limit is 20 MB per file. |
 
 ## Background Chats
 
@@ -240,7 +238,7 @@ Commands and agent requests run without asking. Deletes and imports ask in the o
 
 ### Voice Input
 
-The input uses the dictation of the OS. On macOS, turn it on in “System Settings” › “Keyboard”. Linux is not supported.
+On macOS and Windows, the input uses the dictation of the OS. On macOS, turn it on in “System Settings” › “Keyboard”.
 
 ## Shell
 
@@ -249,7 +247,7 @@ The input uses the dictation of the OS. On macOS, turn it on in “System Settin
 | Commands by the AI | Ask before running. |
 | `Ctrl + C` | Ends the running command with its child processes. Copies while text is selected. |
 | Full-screen programs | Run `vim` and `claude` in a [terminal](terminal.md). |
-| Output | Up to 4,000 lines on screen and 20,000 characters to the AI. Never written to disk. |
+| Output | Up to 4,000 lines on screen and 20,000 characters to the AI. |
 
 ### Where Commands Run
 
@@ -262,7 +260,7 @@ Commands by the AI run in the shell of the visible tab.
 
 ### Auto Run
 
-Off by default. While on, commands and task deletions run without confirmation. Regular checks still run no commands.
+Off by default. While on, commands and task deletions run without confirmation.
 
 ## Agent CLIs
 

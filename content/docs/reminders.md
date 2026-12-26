@@ -1,6 +1,6 @@
 # Reminders
 
-Sends tasks to the OS without a server.
+Sends tasks to the OS reminders or notifications.
 
 | OS | Setup |
 | --- | --- |
@@ -21,9 +21,8 @@ The app schedules Windows notifications at the times chosen in â€œNotificationsâ
 | --- | --- |
 | Task change | The reminder updates at once. |
 | Done or undone | Syncs both ways. A change in Reminders reaches the task within a minute. |
-| Title or due date edited in Reminders | Not synced back. |
+| Title or due date edited in Reminders | Stays in Reminders |
 | Task canceled or deleted | Its reminder is removed. |
 | Reminder deleted in Reminders | The task stays. An open task gets its reminder again. |
 | Sync turned off | Reminders and lists made by the app are removed. On Windows the scheduled notifications are removed. Tasks stay. |
 
-The app touches only reminders and lists it created. A list holding your own reminders is never removed. The export zip has no reminder settings or records.

@@ -34,10 +34,10 @@ In the `import_tasks` tool, `source` is `file`, `slack_reminders` or `slack_list
 
 ## Duplicates and Errors
 
-Imported tasks keep their source ID, so importing again counts them as done instead of making copies. Deleted tasks can be imported again. A bare Notion CSV without the zip gets IDs from row content, so changed rows import as new ones. Source IDs also go to `data/import_origins.json` of the export zip, so duplicates are caught on another device. If any row cannot be read, such as a bad date or progress or an empty title, nothing is imported and every bad row is listed.
+Imported tasks keep their source ID, so importing again counts them as already imported. Deleted tasks can be imported again. A bare Notion CSV without the zip gets IDs from row content, so changed rows import as new ones. Source IDs also go to `data/import_origins.json` of the export zip, so duplicates are caught on another device. If any row cannot be read, such as a bad date or progress or an empty title, every bad row is listed. Fix them, then import again.
 
 ## Slack
 
 Requires the Slack CLI, set up as for [Slack links](ai.md).
 
-Reminders need `reminders:read`. Slack lists need `lists:read` and `users:read` for assignee names, and exist only on paid plans. “後で読む” and saved items moved to Slack To-do, which has no public API, so they cannot be imported.
+Reminders need `reminders:read`. Slack lists need `lists:read` and `users:read` for assignee names, and exist only on paid plans.
