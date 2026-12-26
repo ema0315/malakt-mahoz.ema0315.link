@@ -82,15 +82,13 @@ Task management tools for the AI generation
 | [Auto update](docs/update.md) | New GitHub releases replace the app. |
 | [Startup](docs/startup.md) | Off by default. Launch at login. |
 
-## Supported OS
+## Install
 
 | OS | Version |
 | --- | --- |
 | macOS | 27.3.1 or later |
 | Windows | Windows 11 26H2 or later |
 | Linux | Ubuntu 26.04 LTS or later |
-
-## Install
 
 On macOS and Linux, run this in a terminal.
 
