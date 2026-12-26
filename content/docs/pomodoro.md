@@ -57,7 +57,7 @@ The app plays no music itself. It controls whatever media is playing through the
 | Now playing | Artwork, title, artist and album at the bottom, read every 2 seconds while the window is open. |
 | Buttons | ⏮ ▶ ⏭ for previous, play or pause, next. |
 | Artwork | Windows and macOS show the OS image. Linux shows only local `file://` images. Nothing is fetched from the network. |
-| macOS 15.4 | Apps outside Apple cannot read the playing song, so none shows. |
+| macOS | Apps outside Apple cannot read the playing song, so none shows. |
 | Errors | No controllable media, an OS refusal or an unreadable song shows an error in the window. |
 
 ## Data
