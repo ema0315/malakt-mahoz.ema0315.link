@@ -55,7 +55,6 @@ Task management tools for the AI generation
 | [Routines](docs/routine.md) | A bot runs an instruction at set times. |
 | [Artifacts](docs/artifacts.md) | HTML, Markdown and composed pages made by bots. |
 | [Terminal](docs/terminal.md) | WSL or zsh in the app for agent CLIs. |
-| [Terminal edition](docs/tui.md) | Tasks, bots and shells inside any terminal. |
 | [MCP server](docs/mcp.md) | Agents read and write tasks with per agent keys. |
 | [Plugins](docs/plugins.md) | WASM plugins with approved rights. |
 
@@ -102,7 +101,7 @@ On Windows, run this in PowerShell.
 irm https://malakt-mahoz.ema0315.link/install.ps1 | iex
 ```
 
-The script downloads the latest version from GitHub Releases, checks it against `SHA256SUMS` in the same release and installs it. Running it again replaces the app with the latest version. After that, [Auto Update](docs/update.md) keeps the app current.
+The script downloads the latest version from GitHub Releases, checks it against `SHA256SUMS` in the same release and installs it. Running it again replaces the app with the latest version. Run `malakt` to open the [TUI](docs/tui.md). After that, [Auto Update](docs/update.md) keeps the app current.
 
 | OS | Location |
 | --- | --- |
@@ -118,7 +117,7 @@ Uses [mise](https://mise.jdx.dev/).
 mise install        # install Rust
 mise run dev        # run for development
 mise run start      # run a release build
-mise run tui        # run the terminal edition
+mise run tui        # run the TUI
 mise run build      # build target/release/malakt-mahoz
 mise run dist       # build target/dist/malakt-mahoz for distribution
 ```

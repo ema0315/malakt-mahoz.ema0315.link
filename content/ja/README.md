@@ -55,7 +55,6 @@ AI時代のタスク管理ツール
 | [ルーティン](docs/routine.md) | 決まった時刻に bot が指示を実行します。 |
 | [アーティファクト](docs/artifacts.md) | bot が作る HTML、Markdown、組み合わせの 1 枚のページ。 |
 | [ターミナル](docs/terminal.md) | アプリ内の WSL や zsh で、エージェントの CLI を使えます。 |
-| [ターミナル版](docs/tui.md) | どのターミナルでも、タスク、bot、シェルを使えます。 |
 | [MCP サーバー](docs/mcp.md) | エージェントごとのキーで、タスクの参照と編集を許可します。 |
 | [プラグイン](docs/plugins.md) | 承認した権限だけで動く WASM プラグイン。 |
 
@@ -102,7 +101,7 @@ Windows では、PowerShell で次のコマンドを実行します。
 irm https://malakt-mahoz.ema0315.link/install.ps1 | iex
 ```
 
-スクリプトは GitHub Releases から最新バージョンをダウンロードし、同じリリースの `SHA256SUMS` と照合してからインストールします。もう一度実行すると、最新バージョンに置き換わります。インストール後は[自動アップデート](docs/update.md)で最新の状態を保ちます。
+スクリプトは GitHub Releases から最新バージョンをダウンロードし、同じリリースの `SHA256SUMS` と照合してからインストールします。もう一度実行すると、最新バージョンに置き換わります。[TUI](docs/tui.md) は `malakt` で起動します。インストール後は[自動アップデート](docs/update.md)で最新の状態を保ちます。
 
 | OS | 場所 |
 | --- | --- |
@@ -118,7 +117,7 @@ irm https://malakt-mahoz.ema0315.link/install.ps1 | iex
 mise install        # Rust をインストール
 mise run dev        # 開発用に起動
 mise run start      # リリースビルドを起動
-mise run tui        # ターミナル版を起動
+mise run tui        # TUI を起動
 mise run build      # target/release/malakt-mahoz をビルド
 mise run dist       # 配布用の target/dist/malakt-mahoz をビルド
 ```
