@@ -28,6 +28,20 @@ test('visitors in japan are sent to japanese and others stay in english', () => 
 	assert.equal(redirectTo('/docs/ai', null, undefined), null);
 });
 
+test('visitors in korea and the chinese speaking regions are sent to their language', () => {
+	for (const [country, to] of [
+		['KR', '/ko'],
+		['CN', '/zh-hans'],
+		['SG', '/zh-hans'],
+		['TW', '/zh-hant'],
+		['HK', '/zh-hant'],
+		['MO', '/zh-hant']
+	]) {
+		assert.equal(redirectTo('/', null, country), to);
+	}
+	assert.equal(redirectTo('/docs/ai', 'lang=zh-hant', 'JP'), '/zh-hant/docs/ai');
+});
+
 test('the chosen language wins over the country', () => {
 	assert.equal(redirectTo('/docs/ai', 'lang=en', 'JP'), null);
 	assert.equal(redirectTo('/docs/ai', 'q7xk=r9tn; lang=ja', 'US'), '/ja/docs/ai');
@@ -45,12 +59,12 @@ test('files and page data are given as they are', () => {
 test('the language menu shows each language in its own name', () => {
 	assert.deepEqual(
 		LANGS.map((lang) => MESSAGES[lang].languageName),
-		['English', '日本語']
+		['English', '日本語', '한국어', '简体中文', '繁體中文']
 	);
 });
 
-test('both languages have every message', () => {
-	assert.deepEqual(Object.keys(MESSAGES.ja), Object.keys(MESSAGES.en));
+test('every language has every message', () => {
+	for (const lang of LANGS) assert.deepEqual(Object.keys(MESSAGES[lang]), Object.keys(MESSAGES.en));
 });
 
 test('the text to teach an AI names the page and asks in that language', () => {

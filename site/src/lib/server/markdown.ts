@@ -13,11 +13,15 @@ import { visit, SKIP } from 'unist-util-visit';
 import { toString as mdToString } from 'mdast-util-to-string';
 import { toString as hastToString } from 'hast-util-to-string';
 import { imageSize } from 'image-size';
-import { MESSAGES } from '#lib/i18n.js';
+import { LANGS, MESSAGES, langOf } from '#lib/i18n.js';
 import type { Root as MdRoot, Heading as MdHeading, Paragraph, Text, Image, Html } from 'mdast';
 import type { Root as HRoot, Element, ElementContent } from 'hast';
 
 export const ROOT = path.resolve(process.cwd(), '..', 'content');
+
+const LANG_DIR = `(?:(?:${LANGS.filter((l) => l !== 'en').join('|')})/)?`;
+const DOC_PATH = new RegExp(`^${LANG_DIR}docs/[^/]+\\.md$`);
+const IMAGE_PATH = new RegExp(`^(${LANG_DIR})docs/images/(.+)$`);
 
 export interface Heading {
 	depth: 2 | 3;
@@ -95,12 +99,12 @@ export function resolveHref(
 	if (image) return { url: image.url, external: false };
 	const abs = path.join(ROOT, repoPath);
 	if (!fs.existsSync(abs)) return { error: `ファイルがありません: ${href}` };
-	if (/^(ja\/)?docs\/[^/]+\.md$/.test(repoPath)) return { error: `サイトの並び（nav.ts）にない文書です: ${href}` };
+	if (DOC_PATH.test(repoPath)) return { error: `サイトの並び（nav.ts）にない文書です: ${href}` };
 	return { error: `content/ の文書と画像のほかを指しています。https:// の URL で書いてください: ${href}` };
 }
 
 export function imageFile(repoPath: string): { url: string; abs: string } | null {
-	const m = repoPath.match(/^(ja\/)?docs\/images\/(.+)$/);
+	const m = repoPath.match(IMAGE_PATH);
 	if (!m) return null;
 	for (const lang of m[1] ? [m[1], ''] : ['']) {
 		const abs = path.join(ROOT, `${lang}docs/images/${m[2]}`);
@@ -151,7 +155,13 @@ export function rehypeNoTranslate() {
 	};
 }
 
-export const IRREVERSIBLE = ['※この操作を実行すると元に戻せません。', 'This action cannot be undone.'];
+export const IRREVERSIBLE = [
+	'※この操作を実行すると元に戻せません。',
+	'This action cannot be undone.',
+	'※이 작업을 실행하면 되돌릴 수 없습니다.',
+	'此操作无法撤销。',
+	'此操作無法復原。'
+];
 
 export function rehypeIrreversible() {
 	return (tree: HRoot) => {
@@ -300,7 +310,7 @@ export function clip(s: string, n: number): string {
 }
 
 export async function render(md: string, from: string, table: LinkTable, errors: string[], opts: { prose?: boolean } = {}): Promise<Rendered> {
-	const t = MESSAGES[from.startsWith('ja/') ? 'ja' : 'en'];
+	const t = MESSAGES[langOf(`/${from}`)];
 	const tree = parse(md);
 	if (opts.prose ?? true) errors.push(...proseProblems(tree, from));
 	let title = '';

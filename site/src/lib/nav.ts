@@ -34,14 +34,14 @@ export interface Tab {
 export const TABS: Tab[] = [
 	{
 		id: 'docs',
-		label: { en: 'Docs', ja: 'ドキュメント' },
+		label: { en: 'Docs', ja: 'ドキュメント', ko: '문서', 'zh-hans': '文档', 'zh-hant': '文件' },
 		base: '/docs',
-		title: { en: 'Docs', ja: 'ドキュメント' },
+		title: { en: 'Docs', ja: 'ドキュメント', ko: '문서', 'zh-hans': '文档', 'zh-hant': '文件' },
 		groups: [
 			{
-				title: { en: 'Getting Started', ja: 'はじめに' },
+				title: { en: 'Getting Started', ja: 'はじめに', ko: '시작하기', 'zh-hans': '入门', 'zh-hant': '入門' },
 				pages: [
-					{ slug: 'install', label: { en: 'Install', ja: 'インストール' }, kind: 'install' },
+					{ slug: 'install', label: { en: 'Install', ja: 'インストール', ko: '설치', 'zh-hans': '安装', 'zh-hant': '安裝' }, kind: 'install' },
 					{ slug: 'tui' },
 					{ slug: 'update' },
 					{ slug: 'startup' },
@@ -50,7 +50,7 @@ export const TABS: Tab[] = [
 				]
 			},
 			{
-				title: { en: 'Tasks', ja: 'タスク' },
+				title: { en: 'Tasks', ja: 'タスク', ko: '작업', 'zh-hans': '任务', 'zh-hant': '任務' },
 				pages: [
 					{ slug: 'timing' },
 					{ slug: 'repeat' },
@@ -61,17 +61,17 @@ export const TABS: Tab[] = [
 				]
 			},
 			{
-				title: { en: 'AI', ja: 'AI' },
+				title: { en: 'AI', ja: 'AI', ko: 'AI', 'zh-hans': 'AI', 'zh-hant': 'AI' },
 				pages: [
 					{ slug: 'ai' },
 					{ slug: 'routine' },
 					{ slug: 'artifacts' },
 					{ slug: 'terminal' },
-					{ slug: 'mcp', label: { en: 'MCP', ja: 'MCP' } }
+					{ slug: 'mcp', label: { en: 'MCP', ja: 'MCP', ko: 'MCP', 'zh-hans': 'MCP', 'zh-hant': 'MCP' } }
 				]
 			},
 			{
-				title: { en: 'Sync and Import', ja: '同期と取り込み' },
+				title: { en: 'Sync and Import', ja: '同期と取り込み', ko: '동기화와 가져오기', 'zh-hans': '同步与导入', 'zh-hant': '同步與匯入' },
 				pages: [
 					{ slug: 'caldav' },
 					{ slug: 'notion' },
@@ -88,12 +88,12 @@ export const TABS: Tab[] = [
 	},
 	{
 		id: 'dev',
-		label: { en: 'Extend', ja: '拡張開発' },
+		label: { en: 'Development', ja: '拡張開発', ko: '개발', 'zh-hans': '开发', 'zh-hant': '開發' },
 		base: '/dev',
-		title: { en: 'Extend', ja: '拡張開発' },
+		title: { en: 'Development', ja: '拡張開発', ko: '개발', 'zh-hans': '开发', 'zh-hant': '開發' },
 		groups: [
 			{
-				title: { en: 'Extend', ja: '拡張' },
+				title: { en: 'Development', ja: '拡張', ko: '개발', 'zh-hans': '开发', 'zh-hant': '開發' },
 				pages: [{ slug: 'plugins' }, { slug: 'skills' }, { slug: 'services' }]
 			}
 		]
