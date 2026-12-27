@@ -29,7 +29,7 @@ Each page opens at its own origin, `artifact://a<ID>/`.
 
 ## Reading Task Data
 
-JavaScript in an HTML page can read app data. `window.malakt.call(name, args)` takes a [tool](https://github.com/ema0315/malakt-mahoz/blob/main/docs/api.md) name starting with `list_` or `get_` and returns a Promise of its JSON result. Each open reads live data, so the numbers stay current.
+JavaScript in an HTML page can read app data. `window.malakt.call(name, args)` takes a [tool](https://github.com/ema0315/malakt-mahoz/blob/main/docs/api.md) name starting with `list_` or `get_` and returns a Promise of its JSON result. Each open reads live data.
 
 ```html
 <ul id="list"></ul>

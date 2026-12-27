@@ -1,6 +1,6 @@
 # Estimates and Elapsed Time
 
-Each task takes an estimate. Finished tasks show the elapsed time from start to finish. Elapsed time is not the work time measured by the [pomodoro](pomodoro.md).
+Each task takes an estimate. Finished tasks show the elapsed time from start to finish.
 
 ## Estimate
 
@@ -42,7 +42,7 @@ Sorting and the over-estimate filter count one month as 30 days and one day as 2
 | Topic | Behavior |
 | --- | --- |
 | Linked PR | The first `https://github.com/<owner>/<repo>/pull/<number>` link in URLs, then title, then description. |
-| Reading | Only tasks with a PR basis are read with `gh pr view`, using the `gh auth login` account, so private repositories work. Unread and unmerged PRs are read again on basis change, data change and every hour. Done tasks are read for 7 days after done. |
+| Reading | Only tasks with a PR basis are read with `gh pr view`, using the `gh auth login` account. Unread and unmerged PRs are read again on basis change, data change and every hour. Done tasks are read for 7 days after done. |
 | History | In progress and assigned times are stored on the task. Older tasks fill them from the history. |
 
 ## Data Format

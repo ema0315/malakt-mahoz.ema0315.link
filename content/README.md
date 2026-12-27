@@ -101,7 +101,7 @@ On Windows, run this in PowerShell.
 irm https://malakt-mahoz.ema0315.link/install.ps1 | iex
 ```
 
-The script downloads the latest version from GitHub Releases, checks it against `SHA256SUMS` in the same release and installs it. Running it again replaces the app with the latest version. Run `malakt` to open the [TUI](docs/tui.md). After that, [Auto Update](docs/update.md) keeps the app current.
+The script downloads the latest version from GitHub Releases, checks it against `SHA256SUMS` in the same release and installs it. Running it again replaces the app with the latest version. Run `malakt` to open the [TUI](docs/tui.md).
 
 | OS | Location |
 | --- | --- |

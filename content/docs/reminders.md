@@ -24,5 +24,5 @@ The app schedules Windows notifications at the times chosen in â€œNotificationsâ
 | Title or due date edited in Reminders | Stays in Reminders |
 | Task canceled or deleted | Its reminder is removed. |
 | Reminder deleted in Reminders | The task stays. An open task gets its reminder again. |
-| Sync turned off | Reminders and lists made by the app are removed. On Windows the scheduled notifications are removed. Tasks stay. |
+| Sync turned off | Reminders and lists made by the app are removed. On Windows the scheduled notifications are removed. |
 

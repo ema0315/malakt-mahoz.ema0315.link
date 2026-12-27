@@ -174,7 +174,7 @@ Instructions for the AI are written as [skills](skills.md).
 
 ## Attachments
 
-File types are detected from the content, not the extension.
+File types are detected from the content.
 
 | Topic | Behavior |
 | --- | --- |
@@ -236,7 +236,7 @@ Commands by the AI run in the shell of the visible tab.
 | Topic | Behavior |
 | --- | --- |
 | “Shell for AI tabs” | The default is PowerShell 7 on Windows, else Windows PowerShell. On macOS and Linux it is bash. |
-| Windows PATH | System and user PATH are read again for each command, so tools installed after launch are found. |
+| Windows PATH | System and user PATH are read again for each command. |
 
 ### Auto Run
 
