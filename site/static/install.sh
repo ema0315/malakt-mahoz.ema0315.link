@@ -119,7 +119,7 @@ case "$platform" in
 esac
 
 if [ -e "$HOME/.local/bin/malakt" ]; then
-  say "Run malakt to open the terminal edition." "ターミナル版は malakt で起動できます。"
+  say "Run malakt to open the TUI." "TUI は malakt で起動できます。"
   case ":$PATH:" in
     *":$HOME/.local/bin:"*) ;;
     *) say "Add this line to your shell settings: export PATH=\"\$HOME/.local/bin:\$PATH\"" "シェルの設定に次の行を追加してください: export PATH=\"\$HOME/.local/bin:\$PATH\"" ;;

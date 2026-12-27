@@ -52,3 +52,9 @@ test('the language menu shows each language in its own name', () => {
 test('both languages have every message', () => {
 	assert.deepEqual(Object.keys(MESSAGES.ja), Object.keys(MESSAGES.en));
 });
+
+test('the text to teach an AI names the page and asks in that language', () => {
+	const url = 'https://q7xk2mvp.example/docs/r9tn.md';
+	assert.equal(MESSAGES.en.teachPrompt(url), `Read ${url} and help me based on it.`);
+	assert.equal(MESSAGES.ja.teachPrompt(url), `${url} を読んで、この内容に沿って手伝ってください。`);
+});
