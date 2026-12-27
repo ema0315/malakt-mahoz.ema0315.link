@@ -109,6 +109,7 @@ case "$platform" in
     if [ -e "$app/Contents/MacOS/malakt" ]; then
       mkdir -p "$HOME/.local/bin" || fail "$HOME/.local/bin could not be created." "$HOME/.local/bin を作成できませんでした。"
       ln -sf "$app/Contents/MacOS/malakt" "$HOME/.local/bin/malakt" || fail "$HOME/.local/bin/malakt could not be created." "$HOME/.local/bin/malakt を作成できませんでした。"
+      ln -sf "$app/Contents/MacOS/malakt" "$HOME/.local/bin/malakt-mahoz" || fail "$HOME/.local/bin/malakt-mahoz could not be created." "$HOME/.local/bin/malakt-mahoz を作成できませんでした。"
     fi
     say "Installed $tag to $app." "$tag を $app にインストールしました。"
     ;;
