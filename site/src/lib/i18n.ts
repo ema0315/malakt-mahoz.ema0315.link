@@ -1,4 +1,4 @@
-export const LANGS = ['en', 'ja'] as const;
+export const LANGS = ['en', 'ja', 'ko', 'zh-hans', 'zh-hant'] as const;
 export type Lang = (typeof LANGS)[number];
 
 export function isLang(value: string | undefined): value is Lang {
@@ -12,10 +12,16 @@ export function langOf(pathname: string): Lang {
 
 export const LANG_COOKIE = 'lang';
 
+export const REQUIRED_LANGS: Lang[] = ['en', 'ja'];
+
+export const HTML_LANG: Record<Lang, string> = { en: 'en', ja: 'ja', ko: 'ko', 'zh-hans': 'zh-Hans', 'zh-hant': 'zh-Hant' };
+
+const COUNTRY_LANG: Record<string, Lang> = { JP: 'ja', KR: 'ko', CN: 'zh-hans', SG: 'zh-hans', TW: 'zh-hant', HK: 'zh-hant', MO: 'zh-hant' };
+
 export function redirectTo(pathname: string, cookie: string | null, country: string | undefined): string | null {
 	if (langOf(pathname) !== 'en' || /\.\w+$/.test(pathname)) return null;
 	const chosen = cookie?.match(/(?:^|;\s*)lang=([\w-]+)(?:;|$)/)?.[1];
-	const lang = isLang(chosen) ? chosen : country === 'JP' ? 'ja' : 'en';
+	const lang = isLang(chosen) ? chosen : (COUNTRY_LANG[country ?? ''] ?? 'en');
 	return lang === 'en' ? null : localize(pathname, lang);
 }
 
@@ -142,4 +148,175 @@ const ja: Messages = {
 	sectionBuild: 'ビルド'
 };
 
-export const MESSAGES: Record<Lang, Messages> = { en, ja };
+const ko: Messages = {
+	languageName: '한국어',
+	language: '언어',
+	skip: '본문으로 이동',
+	menu: '메뉴',
+	site: '사이트',
+	search: '검색',
+	searchHint: '페이지와 제목 검색',
+	searchFailed: '검색 색인을 불러올 수 없습니다',
+	loading: '불러오는 중…',
+	noHits: (query: string) => `“${query}”에 맞는 페이지가 없습니다`,
+	download: '다운로드',
+	changelog: '변경 기록',
+	noReleases: '아직 릴리스가 없습니다.',
+	noRelease: ['', '에는 아직 릴리스가 없습니다.'],
+	prerelease: '프리릴리스',
+	features: '기능',
+	screens: '화면',
+	overview: '개요',
+	onThisPage: '목차',
+	previous: '이전',
+	next: '다음',
+	updated: '업데이트',
+	uncommitted: '커밋 전',
+	asOf: (version: string) => `${version} 기준`,
+	suggest: '변경 제안',
+	viewMarkdown: 'Markdown 보기',
+	copy: '복사',
+	codeCopyFailed: '복사할 수 없습니다',
+	copyMarkdown: 'Markdown 복사',
+	teachAI: 'AI에게 알려 주기',
+	teachPrompt: (url: string) => `${url} 을 읽고 그 내용에 따라 도와주세요.`,
+	teachFailed: '복사할 수 없습니다',
+	copied: '복사했습니다',
+	copyFailed: 'Markdown을 복사할 수 없습니다',
+	theme: '테마',
+	light: '라이트',
+	dark: '다크',
+	image: '이미지',
+	close: '닫기',
+	fit: '창에 맞추기',
+	actualSize: '실제 크기',
+	docs: '문서',
+	home: '홈',
+	notFound: '페이지를 찾을 수 없습니다',
+	pageFailed: '페이지를 표시할 수 없습니다',
+	headingLink: '이 제목의 링크',
+	installLead: '한 줄 설치',
+	installBuild: '소스에서 빌드',
+	installDescription: '한 줄 명령, GitHub Releases 다운로드, 소스 빌드의 세 가지 방법.',
+	llmsMarkdown: '페이지 URL 끝에 `.md`를 붙이면 Markdown으로 읽을 수 있습니다.',
+	llmsFull: '전체 페이지를 모은 파일',
+	sectionFeatures: '기능',
+	sectionInstall: '설치',
+	sectionBuild: '빌드'
+};
+
+const zhHans: Messages = {
+	languageName: '简体中文',
+	language: '语言',
+	skip: '跳到正文',
+	menu: '菜单',
+	site: '网站',
+	search: '搜索',
+	searchHint: '搜索页面和标题',
+	searchFailed: '无法加载搜索索引',
+	loading: '正在加载…',
+	noHits: (query: string) => `没有匹配“${query}”的页面`,
+	download: '下载',
+	changelog: '更新日志',
+	noReleases: '暂无发行版。',
+	noRelease: ['', ' 暂无发行版。'],
+	prerelease: '预发行版',
+	features: '功能',
+	screens: '界面',
+	overview: '概览',
+	onThisPage: '目录',
+	previous: '上一页',
+	next: '下一页',
+	updated: '更新日期',
+	uncommitted: '未提交',
+	asOf: (version: string) => `基于 ${version}`,
+	suggest: '提出修改建议',
+	viewMarkdown: '查看 Markdown',
+	copy: '复制',
+	codeCopyFailed: '无法复制',
+	copyMarkdown: '复制 Markdown',
+	teachAI: '教给 AI',
+	teachPrompt: (url: string) => `请阅读 ${url} 并按照其中的内容帮助我。`,
+	teachFailed: '无法复制',
+	copied: '已复制',
+	copyFailed: '无法复制 Markdown',
+	theme: '主题',
+	light: '浅色',
+	dark: '深色',
+	image: '图片',
+	close: '关闭',
+	fit: '适应窗口',
+	actualSize: '实际大小',
+	docs: '文档',
+	home: '首页',
+	notFound: '找不到页面',
+	pageFailed: '无法显示页面',
+	headingLink: '此标题的链接',
+	installLead: '一行命令安装',
+	installBuild: '从源码构建',
+	installDescription: '三种方式：一行命令、从 GitHub Releases 下载、从源码构建。',
+	llmsMarkdown: '在页面 URL 末尾添加 `.md` 即可阅读 Markdown。',
+	llmsFull: '包含全部页面的文件',
+	sectionFeatures: '功能',
+	sectionInstall: '安装',
+	sectionBuild: '构建'
+};
+
+const zhHant: Messages = {
+	languageName: '繁體中文',
+	language: '語言',
+	skip: '跳至正文',
+	menu: '選單',
+	site: '網站',
+	search: '搜尋',
+	searchHint: '搜尋頁面與標題',
+	searchFailed: '無法載入搜尋索引',
+	loading: '載入中…',
+	noHits: (query: string) => `沒有符合「${query}」的頁面`,
+	download: '下載',
+	changelog: '更新紀錄',
+	noReleases: '尚無發行版本。',
+	noRelease: ['', ' 尚無發行版本。'],
+	prerelease: '預先發行版本',
+	features: '功能',
+	screens: '畫面',
+	overview: '總覽',
+	onThisPage: '目錄',
+	previous: '上一頁',
+	next: '下一頁',
+	updated: '更新日期',
+	uncommitted: '尚未提交',
+	asOf: (version: string) => `以 ${version} 為準`,
+	suggest: '建議修改',
+	viewMarkdown: '檢視 Markdown',
+	copy: '複製',
+	codeCopyFailed: '無法複製',
+	copyMarkdown: '複製 Markdown',
+	teachAI: '教給 AI',
+	teachPrompt: (url: string) => `請閱讀 ${url} 並依照其中的內容協助我。`,
+	teachFailed: '無法複製',
+	copied: '已複製',
+	copyFailed: '無法複製 Markdown',
+	theme: '主題',
+	light: '淺色',
+	dark: '深色',
+	image: '圖片',
+	close: '關閉',
+	fit: '符合視窗',
+	actualSize: '實際大小',
+	docs: '文件',
+	home: '首頁',
+	notFound: '找不到頁面',
+	pageFailed: '無法顯示頁面',
+	headingLink: '此標題的連結',
+	installLead: '一行指令安裝',
+	installBuild: '從原始碼建置',
+	installDescription: '三種方式：一行指令、從 GitHub Releases 下載、從原始碼建置。',
+	llmsMarkdown: '在頁面 URL 結尾加上 `.md` 即可閱讀 Markdown。',
+	llmsFull: '包含所有頁面的檔案',
+	sectionFeatures: '功能',
+	sectionInstall: '安裝',
+	sectionBuild: '建置'
+};
+
+export const MESSAGES: Record<Lang, Messages> = { en, ja, ko, 'zh-hans': zhHans, 'zh-hant': zhHant };

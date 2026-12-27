@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { TABS, type Kind, type NavPage, type NavTab, type TabId } from '#lib/nav.js';
-import { LANGS, MESSAGES, localize, type Lang } from '#lib/i18n.js';
+import { LANGS, MESSAGES, REQUIRED_LANGS, localize, type Lang } from '#lib/i18n.js';
 import { ROOT, darkImage, headingIds, imageInfo, parse, proseProblems, render, resolveHref, type Heading, type LinkTable, type Section } from './markdown';
 import { getReleases, versionAt, type Release } from './releases';
 
@@ -41,6 +41,11 @@ export class SiteError extends Error {
 
 export function sourceOf(rel: string, lang: Lang): string {
 	return lang === 'en' ? rel : `${lang}/${rel}`;
+}
+
+export function readyLangs(exists: (rel: string) => boolean = (rel) => fs.existsSync(path.join(ROOT, rel))): Lang[] {
+	const docs = TABS.flatMap((t) => t.groups.flatMap((g) => g.pages.filter((e) => (e.kind ?? 'doc') === 'doc').map((e) => `docs/${e.slug}.md`)));
+	return LANGS.filter((lang) => REQUIRED_LANGS.includes(lang) || ['README.md', ...docs].every((rel) => exists(sourceOf(rel, lang))));
 }
 
 function read(rel: string): string {
@@ -145,7 +150,7 @@ export function parseReadme(md: string, table: LinkTable, problems: string[], la
 }
 
 function signature(): string {
-	const files = LANGS.flatMap((lang) => [
+	const files = readyLangs().flatMap((lang) => [
 		...fs.readdirSync(path.join(ROOT, sourceOf('docs', lang))).map((f) => sourceOf(`docs/${f}`, lang)),
 		sourceOf('README.md', lang)
 	]);

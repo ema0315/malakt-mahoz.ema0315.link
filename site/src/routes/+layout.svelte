@@ -3,7 +3,7 @@
 	import { onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { TABS } from '#lib/nav.js';
-	import { LANGS, localize } from '#lib/i18n.js';
+	import { HTML_LANG, REQUIRED_LANGS, localize } from '#lib/i18n.js';
 	import { locale } from '#lib/locale.svelte.js';
 	import { ModeWatcher } from 'mode-watcher';
 	import { crossfade } from '#lib/transition.js';
@@ -15,12 +15,13 @@
 
 	let { data, children }: LayoutProps = $props();
 	const origin = $derived(data?.origin ?? '');
+	const langs = $derived(data?.langs ?? REQUIRED_LANGS);
 	const tabs = $derived(
 		data?.tabs ?? TABS.map((t) => ({ id: t.id, label: t.label[locale.lang], base: locale.href(t.base), title: t.title[locale.lang], groups: [] }))
 	);
 
 	$effect(() => {
-		document.documentElement.lang = locale.lang;
+		document.documentElement.lang = HTML_LANG[locale.lang];
 	});
 
 	onNavigate((navigation) => crossfade(navigation, document));
@@ -29,8 +30,8 @@
 <svelte:head>
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 	<link rel="alternate" type="text/plain" href={locale.href('/llms.txt')} title="llms.txt" />
-	{#each LANGS as lang (lang)}
-		<link rel="alternate" hreflang={lang} href={origin + localize(page.url.pathname, lang)} />
+	{#each langs as lang (lang)}
+		<link rel="alternate" hreflang={HTML_LANG[lang]} href={origin + localize(page.url.pathname, lang)} />
 	{/each}
 	<link rel="alternate" hreflang="x-default" href={origin + localize(page.url.pathname, 'en')} />
 </svelte:head>
