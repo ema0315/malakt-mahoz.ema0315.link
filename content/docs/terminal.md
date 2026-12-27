@@ -22,12 +22,12 @@ Opening a terminal registers the [MCP server](mcp.md) of the app with Claude Cod
 | Claude Code | Same as `claude mcp add --scope user`. Needs `claude`. |
 | Cursor | Appended to `~/.cursor/mcp.json`. Needs `~/.cursor`. |
 | Moved app | Registered again at the next terminal. |
-| WSL | `~/.malakt-mahoz/bin/malakt-mahoz` is placed and registered. It starts the Windows app under `/mnt/c/...`. When the agent ends, the Windows MCP server is stopped with `taskkill.exe` after 1 second, or at once when interrupted. Windows programs started from WSL outlive it, and leftover servers holding sockets make WSL fail with `Wsl/Service/WSAENOBUFS`. With `~/.local/bin`, a copy named `malakt-mahoz` goes there too. |
+| WSL | `~/.malakt-mahoz/bin/malakt-mahoz` is placed and registered. It starts the Windows app under `/mnt/c/...`. When the agent ends, the Windows MCP server is stopped with `taskkill.exe` after 1 second, or at once when interrupted. With `~/.local/bin`, a copy named `malakt-mahoz` goes there too. |
 | Command | Outside WSL, `malakt-mahoz` calls the app. |
 
 ## Fonts
 
-Each character uses the first font in “Monospace fonts” that has it. JetBrainsMono Nerd Font Mono is bundled, so prompt icons of oh-my-posh and Starship show.
+Each character uses the first font in “Monospace fonts” that has it. JetBrainsMono Nerd Font Mono is bundled.
 
 ## Keys
 

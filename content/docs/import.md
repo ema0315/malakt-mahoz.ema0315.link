@@ -34,7 +34,7 @@ In the `import_tasks` tool, `source` is `file`, `slack_reminders` or `slack_list
 
 ## Duplicates and Errors
 
-Imported tasks keep their source ID, so importing again counts them as already imported. Deleted tasks can be imported again. A bare Notion CSV without the zip gets IDs from row content, so changed rows import as new ones. Source IDs also go to `data/import_origins.json` of the export zip, so duplicates are caught on another device. If any row cannot be read, such as a bad date or progress or an empty title, every bad row is listed. Fix them, then import again.
+Imported tasks keep their source ID, so importing again counts them as already imported. Deleted tasks can be imported again. A bare Notion CSV without the zip gets IDs from row content, so changed rows import as new ones. Source IDs also go to `data/import_origins.json` of the export zip, so duplicates are caught on another device. If any row cannot be read, such as a bad date or progress or an empty title, every bad row is listed.
 
 ## Slack
 

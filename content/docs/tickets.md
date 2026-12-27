@@ -1,6 +1,6 @@
 # Completion Tickets
 
-Issue one with “Completion ticket” in the task detail and use it on the command line, for scripts and for reports while the app is closed.
+Issue one with “Completion ticket” in the task detail and use it on the command line. It also works while the app is closed.
 
 ![](images/tickets-open-2x.webp)
 

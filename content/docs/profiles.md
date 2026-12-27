@@ -1,8 +1,8 @@
 # Profiles
 
-Profiles split all data, like Chrome profiles. Each profile has its own tasks, workspaces, bots, chats, settings, look, API keys and browser sign-ins.
+All data is separate for each profile.
 
-Each profile runs in its own process, so bots and running work continue when you open another one.
+Bots and running work continue when you open another profile.
 
 You can delete added profiles other than the current one. Deleting a profile deletes all its data.
 

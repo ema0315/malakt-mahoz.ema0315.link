@@ -1,6 +1,6 @@
 # Scheduled Tasks
 
-Makes a new task each time a set time comes, like a weekly report. A template in the workspace settings decides the task. To carry one task forward instead, use [repeats](repeat.md).
+Makes a new task each time a set time comes. A template in the workspace settings decides the task. To carry one task forward instead, use [repeats](repeat.md).
 
 ## Location
 

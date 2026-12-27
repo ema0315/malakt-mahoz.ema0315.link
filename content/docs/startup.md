@@ -16,4 +16,3 @@ Set it in “Settings” › “General” › “Startup”. The app registers 
 | State | The switch follows the OS entry. Disabling the app in Task Manager turns the switch off too. |
 | Moved app | Launch once from the new place to register it again. |
 | macOS | Move the app to “Applications” before you turn this on. |
-| MCP | Agents start [`malakt-mahoz mcp`](mcp.md), and it ends with the app. |

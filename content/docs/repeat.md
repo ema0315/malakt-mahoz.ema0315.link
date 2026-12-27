@@ -1,7 +1,5 @@
 # Repeating Tasks
 
-For tasks on a fixed cycle, like weekly reports.
-
 ## Dates
 
 ![](images/repeat-menu-2x.webp)

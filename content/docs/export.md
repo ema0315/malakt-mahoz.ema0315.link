@@ -26,6 +26,6 @@ files/<SHA-256>             attachment content, one copy per content
 | --- | --- |
 | File names | ASCII |
 | Text | UTF-8 JSON without BOM, strings in NFC, line ends LF. |
-| Reading | BOM, CRLF and NFD are accepted and normalized. NFD is the split form from macOS file names. |
+| Reading | BOM, CRLF and NFD are accepted and normalized. |
 | Import | One transaction. A failure keeps the data from before the import. Attachments are imported only when hash and size match. |
 | Not exported | Notifications, completion tickets, waiting AI instructions of repeats, waiting external notifications, [CalDAV](caldav.md) accounts and sync records |
