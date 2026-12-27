@@ -266,10 +266,10 @@ test('the japanese install page is made from the japanese readme', () => {
 	assert.equal(page.headings[1].id, 'download');
 });
 
-test('the developer tab has only the plugins page and the plugins page links to the api definitions in the app repository', () => {
+test('the extend tab has the plugins, skills and services pages and the plugins page links to the api definitions in the app repository', () => {
 	assert.deepEqual(
 		site.pages.filter((p) => p.tab === 'dev').map((p) => p.url),
-		['/dev/plugins']
+		['/dev/plugins', '/dev/skills', '/dev/services']
 	);
 	const plugins = site.pages.find((p) => p.slug === 'plugins');
 	assert.ok(plugins.html.includes(`href="${REPO_URL}/blob/main/docs/api.md"`));
