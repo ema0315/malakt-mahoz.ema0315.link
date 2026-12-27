@@ -1,5 +1,6 @@
 <script lang="ts">
 	import './layout.css';
+	import { onMount } from 'svelte';
 	import { onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { TABS } from '#lib/nav.js';
@@ -7,6 +8,7 @@
 	import { locale } from '#lib/locale.svelte.js';
 	import { ModeWatcher } from 'mode-watcher';
 	import { crossfade } from '#lib/transition.js';
+	import { register, type Scope } from '#lib/webmcp.js';
 	import Header from '#lib/components/site/Header.svelte';
 	import Search from '#lib/components/site/Search.svelte';
 	import CodeCopy from '#lib/components/site/CodeCopy.svelte';
@@ -21,6 +23,10 @@
 
 	$effect(() => {
 		document.documentElement.lang = locale.lang;
+	});
+
+	onMount(() => {
+		register(window as unknown as Scope, { origin: location.origin, lang: () => locale.lang, fetch: (url) => fetch(url) }).catch(console.error);
 	});
 
 	onNavigate((navigation) => crossfade(navigation, document));
