@@ -42,6 +42,7 @@ export const TABS: Tab[] = [
 				title: { en: 'Getting Started', ja: 'はじめに' },
 				pages: [
 					{ slug: 'install', label: { en: 'Install', ja: 'インストール' }, kind: 'install' },
+					{ slug: 'tui' },
 					{ slug: 'update' },
 					{ slug: 'startup' },
 					{ slug: 'profiles' },
@@ -66,7 +67,6 @@ export const TABS: Tab[] = [
 					{ slug: 'routine' },
 					{ slug: 'artifacts' },
 					{ slug: 'terminal' },
-					{ slug: 'tui' },
 					{ slug: 'mcp', label: { en: 'MCP', ja: 'MCP' } }
 				]
 			},

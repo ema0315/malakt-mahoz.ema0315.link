@@ -117,7 +117,7 @@
         $shortcut.Save()
 
         Say "Installed $tag to $target. Open Malakt Mahoz from the Start menu." "$tag を $target にインストールしました。スタートメニューの Malakt Mahoz から起動できます。"
-        if (Test-Path -LiteralPath (Join-Path $dir 'malakt.exe')) { Say "Run malakt to open the terminal edition." "ターミナル版は malakt で起動できます。" }
+        if (Test-Path -LiteralPath (Join-Path $dir 'malakt.exe')) { Say "Run malakt to open the TUI." "TUI は malakt で起動できます。" }
     } finally {
         Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
     }
