@@ -15,9 +15,10 @@ const lib = await load('/src/lib/server/site.ts');
 const routes = await load('/src/lib/server/routes.ts');
 const { TABS, REPO, REPO_URL, APP_NAME, suggestUrl } = await load('/src/lib/nav.ts');
 const { headingIds } = await load('/src/lib/server/markdown.ts');
-const { LANGS, MESSAGES, localize } = await load('/src/lib/i18n.ts');
+const { MESSAGES, localize } = await load('/src/lib/i18n.ts');
+const LANGS = lib.readyLangs();
 const site = await lib.getSite();
-const sites = { en: site, ja: await lib.getSite('ja') };
+const sites = Object.fromEntries(await Promise.all(LANGS.map(async (lang) => [lang, await lib.getSite(lang)])));
 
 const images = fs.readdirSync(path.join(root, 'docs/images'));
 const pair = images.find((f) => /-light\.\w+$/.test(f) && images.includes(f.replace('-light', '-dark')));
@@ -58,16 +59,26 @@ const outline = (source) => {
 	};
 };
 
-test('every japanese document has the same headings, images, tables, code and links as the english one', () => {
-	for (const e of entries.filter((e) => e.kind === 'doc')) {
-		assert.deepEqual(outline(`ja/docs/${e.slug}.md`), outline(`docs/${e.slug}.md`), e.slug);
+test('every translated document has the same headings, images, tables, code and links as the english one', () => {
+	for (const lang of LANGS.filter((l) => l !== 'en')) {
+		for (const e of entries.filter((e) => e.kind === 'doc')) {
+			assert.deepEqual(outline(`${lang}/docs/${e.slug}.md`), outline(`docs/${e.slug}.md`), `${lang} ${e.slug}`);
+		}
+		assert.deepEqual(
+			sites[lang].readme.features.map((f) => f.url),
+			sites.en.readme.features.map((f) => f.url && localize(f.url, lang))
+		);
+		assert.deepEqual(sites[lang].readme.install, sites.en.readme.install);
+		assert.equal(sites[lang].readme.shots.length, sites.en.readme.shots.length);
 	}
-	assert.deepEqual(
-		sites.ja.readme.features.map((f) => f.url),
-		sites.en.readme.features.map((f) => f.url && localize(f.url, 'ja'))
-	);
-	assert.deepEqual(sites.ja.readme.install, sites.en.readme.install);
-	assert.equal(sites.ja.readme.shots.length, sites.en.readme.shots.length);
+});
+
+test('a language is shown only when its top page and every document exist', () => {
+	const all = () => true;
+	assert.deepEqual(lib.readyLangs(all), ['en', 'ja', 'ko', 'zh-hans', 'zh-hant']);
+	assert.deepEqual(lib.readyLangs((rel) => rel !== 'ko/README.md'), ['en', 'ja', 'zh-hans', 'zh-hant']);
+	assert.deepEqual(lib.readyLangs((rel) => rel !== `zh-hans/docs/${entries.find((e) => e.kind === 'doc').slug}.md`), ['en', 'ja', 'ko', 'zh-hant']);
+	assert.deepEqual(lib.readyLangs(() => false), ['en', 'ja']);
 });
 
 test('the repository of the site is the one on github', () => {
@@ -287,7 +298,7 @@ test('the readme part of the site has the tagline, screenshots and features', ()
 test('tabEntries lists the slugs of a tab', async () => {
 	assert.deepEqual(
 		await routes.tabEntries('dev'),
-		[...entries.filter((e) => e.tab === 'dev').map((e) => ({ slug: e.slug })), ...entries.filter((e) => e.tab === 'dev').map((e) => ({ lang: 'ja', slug: e.slug }))]
+		LANGS.flatMap((lang) => entries.filter((e) => e.tab === 'dev').map((e) => (lang === 'en' ? { slug: e.slug } : { lang, slug: e.slug })))
 	);
 });
 
@@ -334,7 +345,7 @@ test('the layout prerenders every page without a trailing slash and loads the ta
 	const server = await load('/src/routes/+layout.server.ts');
 	for (const lang of LANGS) {
 		const url = new URL(`https://q7xk2mvp.example${localize('/docs', lang)}`);
-		assert.deepEqual(await server.load({ url }), { tabs: sites[lang].tabs, origin: '' });
+		assert.deepEqual(await server.load({ url }), { tabs: sites[lang].tabs, origin: '', langs: LANGS });
 	}
 });
 
@@ -416,5 +427,5 @@ test('search.json has one entry per section of every page', async () => {
 test('sync-images copies content/docs/images to static/images', () => {
 	const out = execFileSync(process.execPath, ['scripts/sync-images.mjs'], { cwd: siteDir, encoding: 'utf8' });
 	assert.ok(out.startsWith(`content/docs/images → static/images（${images.length} 個）\n`));
-	assert.deepEqual(fs.readdirSync(path.join(siteDir, 'static/images')).filter((f) => f !== 'ja').sort(), [...images].sort());
+	assert.deepEqual(fs.readdirSync(path.join(siteDir, 'static/images')).filter((f) => !['ja', 'ko', 'zh-hans', 'zh-hant'].includes(f)).sort(), [...images].sort());
 });
