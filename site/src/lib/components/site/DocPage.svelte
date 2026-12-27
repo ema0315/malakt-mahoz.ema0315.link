@@ -10,6 +10,8 @@
 	let { data }: { data: any } = $props();
 	const page = $derived(data.page);
 	const suggestion = $derived(suggestUrl(page.title, data.origin + page.url));
+	const card =
+		'flex min-w-0 flex-col gap-1 rounded-lg border bg-card px-4 py-3 shadow-low transition-colors wrap-anywhere hover:bg-accent active:bg-press';
 </script>
 
 <svelte:head>
@@ -34,17 +36,17 @@
 		</div>
 
 		<footer class="mt-16 flex flex-col gap-8">
-			<div class="flex justify-between gap-6">
+			<div class="grid grid-cols-2 gap-3 sm:gap-4">
 				{#if data.prev}
-					<a href={data.prev.url} class="group flex flex-col gap-0.5">
+					<a href={data.prev.url} class={card}>
 						<span class="flex items-center gap-1 text-xs text-muted-foreground"><ChevronLeftIcon class="size-3.5" />{locale.t.previous}</span>
-						<span class="underline-offset-4 group-hover:underline">{data.prev.label}</span>
+						<span>{data.prev.label}</span>
 					</a>
-				{:else}<span></span>{/if}
+				{/if}
 				{#if data.next}
-					<a href={data.next.url} class="group flex flex-col items-end gap-0.5 text-right">
+					<a href={data.next.url} class="{card} col-start-2 items-end text-right">
 						<span class="flex items-center gap-1 text-xs text-muted-foreground">{locale.t.next}<ChevronRightIcon class="size-3.5" /></span>
-						<span class="underline-offset-4 group-hover:underline">{data.next.label}</span>
+						<span>{data.next.label}</span>
 					</a>
 				{/if}
 			</div>
