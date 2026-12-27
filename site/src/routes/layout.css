@@ -7,6 +7,24 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root,
+[lang]:lang(ja) {
+	--font-body: 'LINE Seed JP', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', system-ui, sans-serif;
+}
+[lang]:lang(ko) {
+	--font-body: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Noto Sans KR', system-ui, sans-serif;
+	word-break: keep-all;
+}
+[lang]:lang(zh-Hans) {
+	--font-body: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', system-ui, sans-serif;
+}
+[lang]:lang(zh-Hant) {
+	--font-body: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', system-ui, sans-serif;
+}
+[lang]:is(:lang(ja), :lang(ko), :lang(zh-Hans), :lang(zh-Hant)) {
+	font-family: var(--font-body);
+}
+
 :root {
 	--background: #f4f3f4;
 	--foreground: #1f1b26;
@@ -72,7 +90,7 @@
 }
 
 @theme inline {
-	--font-sans: 'LINE Seed JP', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', system-ui, sans-serif;
+	--font-sans: var(--font-body);
 	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 	--color-sidebar: var(--sidebar);
 	--color-overlay: var(--overlay);

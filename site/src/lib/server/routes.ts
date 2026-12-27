@@ -1,17 +1,17 @@
 import { error } from '@sveltejs/kit';
 import type { TabId } from '#lib/nav.js';
-import { LANGS, type Lang } from '#lib/i18n.js';
-import { getSite } from './site';
+import { type Lang } from '#lib/i18n.js';
+import { getSite, readyLangs } from './site';
 import { getReleases } from './releases';
 
 export function langEntries() {
-	return LANGS.map((lang) => (lang === 'en' ? {} : { lang }));
+	return readyLangs().map((lang) => (lang === 'en' ? {} : { lang }));
 }
 
 export async function tabEntries(tab: TabId) {
 	const site = await getSite();
 	const slugs = site.pages.filter((p) => p.tab === tab).map((p) => p.slug);
-	return LANGS.flatMap((lang) => slugs.map((slug) => (lang === 'en' ? { slug } : { lang, slug })));
+	return readyLangs().flatMap((lang) => slugs.map((slug) => (lang === 'en' ? { slug } : { lang, slug })));
 }
 
 export async function tabIndex(tab: TabId, lang: Lang = 'en') {
