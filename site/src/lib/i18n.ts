@@ -16,6 +16,8 @@ export const REQUIRED_LANGS: Lang[] = ['en', 'ja'];
 
 export const HTML_LANG: Record<Lang, string> = { en: 'en', ja: 'ja', ko: 'ko', 'zh-hans': 'zh-Hans', 'zh-hant': 'zh-Hant' };
 
+export const OG_LOCALE: Record<Lang, string> = { en: 'en_US', ja: 'ja_JP', ko: 'ko_KR', 'zh-hans': 'zh_CN', 'zh-hant': 'zh_TW' };
+
 const COUNTRY_LANG: Record<string, Lang> = { JP: 'ja', KR: 'ko', CN: 'zh-hans', SG: 'zh-hans', TW: 'zh-hant', HK: 'zh-hant', MO: 'zh-hant' };
 
 export function redirectTo(pathname: string, cookie: string | null, country: string | undefined): string | null {

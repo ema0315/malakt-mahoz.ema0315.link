@@ -2,6 +2,7 @@
 	import { APP_NAME, REPO_URL } from '#lib/nav.js';
 	import { locale } from '#lib/locale.svelte.js';
 	import LinkColumns from '#lib/components/site/LinkColumns.svelte';
+	import LinkCard from '#lib/components/site/LinkCard.svelte';
 	import Screens from '#lib/components/site/Screens.svelte';
 	import type { PageProps } from './$types';
 
@@ -18,6 +19,7 @@
 	<title>{APP_NAME}</title>
 	<meta name="description" content={data.readme.tagline} />
 </svelte:head>
+<LinkCard title={APP_NAME} description={data.readme.tagline} />
 
 <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 	<section class="grid gap-x-12 gap-y-8 pt-10 pb-10 xl:grid-cols-[1fr_auto] xl:items-end lg:pt-14">

@@ -3,6 +3,7 @@
 	import { locale } from '#lib/locale.svelte.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
+	import LinkCard from '#lib/components/site/LinkCard.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -11,6 +12,7 @@
 <svelte:head>
 	<title>{locale.t.changelog} | {APP_NAME}</title>
 </svelte:head>
+<LinkCard title={locale.t.changelog} />
 
 <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
 	<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
