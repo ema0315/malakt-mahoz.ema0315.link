@@ -83,6 +83,8 @@ Task management tools for the AI generation
 
 ## Install
 
+Operation is guaranteed on the versions below. The app may also run on older versions.
+
 | OS | Version |
 | --- | --- |
 | macOS | 27.3.1 or later |
