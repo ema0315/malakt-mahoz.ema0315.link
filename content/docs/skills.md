@@ -41,6 +41,12 @@ Skills of a workspace also apply to its subworkspaces. Chats use the open worksp
 
 For synced tasks and workspaces, skills apply only when they name them.
 
+## Calls with “/”
+
+Type `/` or `／` at the start of the chat input or after a space to list the active skills. Choosing one inserts `/name` without the spaces of the name, and the AI uses that skill.
+
+On a PC, move with ↑↓, choose with Enter or Tab, and close with Esc. On a phone, tap a skill.
+
 ## Where Tasks Go
 
 A task requested without a workspace, while none is open, follows the global skill “タスクの入れ先”. If nothing there fits, the AI picks a workspace and adds the choice to the skill.

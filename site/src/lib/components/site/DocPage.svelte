@@ -12,6 +12,7 @@
 	const suggestion = $derived(suggestUrl(page.title, data.origin + page.url));
 	const card =
 		'flex min-w-0 flex-col gap-1 rounded-lg border bg-card px-4 py-3 shadow-low transition-colors wrap-anywhere hover:bg-accent active:bg-press';
+	import LinkCard from '#lib/components/site/LinkCard.svelte';
 </script>
 
 <svelte:head>
@@ -19,6 +20,7 @@
 	{#if page.description}<meta name="description" content={page.description} />{/if}
 	<link rel="alternate" type="text/markdown" href={`${page.url}.md`} />
 </svelte:head>
+<LinkCard title={page.title} description={page.description} type="article" />
 
 <div class="grid gap-10 xl:grid-cols-[minmax(0,1fr)_14rem]">
 	<article class="min-w-0 max-w-3xl">

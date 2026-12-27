@@ -9,11 +9,13 @@
 			items: g.pages.map((p) => ({ label: p.label, url: p.url }))
 		}))
 	);
+	import LinkCard from '#lib/components/site/LinkCard.svelte';
 </script>
 
 <svelte:head>
 	<title>{data.tab.title} | {APP_NAME}</title>
 </svelte:head>
+<LinkCard title={data.tab.title} />
 
 <h1 class="text-3xl font-bold sm:text-4xl">{data.tab.title}</h1>
 <div class="mt-8">
