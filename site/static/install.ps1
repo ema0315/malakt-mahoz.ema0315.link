@@ -76,7 +76,7 @@
         if (-not $dir) { $dir = Join-Path $env:LOCALAPPDATA 'Programs\Malakt Mahoz' }
         New-Item -ItemType Directory -Path $dir -Force | Out-Null
         $target = Join-Path $dir 'malakt-mahoz.exe'
-        foreach ($file in @('malakt', 'malakt.exe', 'malakt-mahoz.exe')) {
+        foreach ($file in @('malakt', 'malakt.exe', 'malakt-mahoz', 'malakt-mahoz.com', 'malakt-mahoz.exe')) {
             $source = Join-Path (Join-Path $tmp $name) $file
             if (-not (Test-Path -LiteralPath $source)) { continue }
             $place = Join-Path $dir $file

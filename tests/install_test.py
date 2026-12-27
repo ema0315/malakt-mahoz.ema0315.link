@@ -98,6 +98,8 @@ def archive_of(target, version):
         (f"{top}/malakt-mahoz.exe", binary_of(version)),
         (f"{top}/malakt.exe", terminal_of(version)),
         (f"{top}/malakt", b"#!/bin/sh\n"),
+        (f"{top}/malakt-mahoz.com", terminal_of(version)),
+        (f"{top}/malakt-mahoz", b"#!/bin/sh\n"),
     ])
 
 
@@ -196,6 +198,11 @@ class Machine:
             return self.installed_dir(target) / "malakt.exe"
         return self.root / "home/.local/bin/malakt"
 
+    def alias(self, target):
+        if target == "windows-x86_64":
+            return self.installed_dir(target) / "malakt-mahoz.com"
+        return self.root / "home/.local/bin/malakt-mahoz"
+
     def launcher(self, target):
         return {
             "linux-x86_64": self.root / "home/.local/share/applications/io.github.ema0315.malakt-mahoz.desktop",
@@ -209,7 +216,7 @@ class Machine:
 INSTALLED_NAMES = {
     "linux-x86_64": ["malakt", "malakt-mahoz"],
     "macos-aarch64": ["Malakt Mahoz.app"],
-    "windows-x86_64": ["malakt", "malakt-mahoz.exe", "malakt.exe"],
+    "windows-x86_64": ["malakt", "malakt-mahoz", "malakt-mahoz.com", "malakt-mahoz.exe", "malakt.exe"],
 }
 
 
@@ -254,6 +261,8 @@ class OneLinerTest(unittest.TestCase):
         self.assertTrue(self.machine.launcher(self.target).is_file())
         self.assertEqual(self.machine.names(self.target), INSTALLED_NAMES[self.target])
         self.assertEqual(self.machine.terminal(self.target).read_bytes(), terminal_of("0.2.0"))
+        if self.target != "linux-x86_64":
+            self.assertEqual(self.machine.alias(self.target).read_bytes(), terminal_of("0.2.0"))
         self.assertIn("v0.2.0", out)
         self.assertIn("Installed v0.2.0", out)
         self.assertIn("Run malakt to open the TUI.", out)
