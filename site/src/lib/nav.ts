@@ -88,12 +88,12 @@ export const TABS: Tab[] = [
 	},
 	{
 		id: 'dev',
-		label: { en: 'Extend', ja: '拡張開発' },
+		label: { en: 'Development', ja: '拡張開発' },
 		base: '/dev',
-		title: { en: 'Extend', ja: '拡張開発' },
+		title: { en: 'Development', ja: '拡張開発' },
 		groups: [
 			{
-				title: { en: 'Extend', ja: '拡張' },
+				title: { en: 'Development', ja: '拡張' },
 				pages: [{ slug: 'plugins' }, { slug: 'skills' }, { slug: 'services' }]
 			}
 		]
