@@ -45,17 +45,9 @@ The menu offers hourly times from 6:00 to 22:00. Ask in chat for any other time.
 
 The service, model and thinking depth are saved per bot. Daily check-ins, routines, requests between bots and bots in panes use them too. For a model missing from the list, type its ID and press Enter.
 
-### OpenAI Compatible Services
+### Added Services
 
-“Add service” connects services and relays like LiteLLM that speak one of these APIs. Enter a base URL like `https://ij8nrifm.example/v1`. The key is optional.
-
-| Shape | Endpoint |
-| --- | --- |
-| OpenAI | `<base URL>/chat/completions` |
-| Claude | Messages API `<base URL>/messages`, key in `x-api-key` |
-| Gemini | `<base URL>/models/<model>:generateContent`, key in `x-goog-api-key`, base URL like `https://ij8nrifm.example/v1beta` |
-
-Deleting a service also deletes its key.
+API services and ACP agents are added as [services](services.md).
 
 ### Local AI
 
@@ -178,19 +170,7 @@ On by default. “Update progress from comments” reads a comment 3 seconds aft
 
 ## Skills
 
-The AI gets the name and description of each active skill, and reads the full text for work that matches the description.
-
-### Global and Workspace
-
-Skills of a workspace also apply to its subworkspaces. Chats use the open workspace, automatic work uses the workspace of the task.
-
-For synced tasks and workspaces, skills apply only when they name them.
-
-### Where Tasks Go
-
-A task requested without a workspace, while none is open, follows the global skill “タスクの入れ先”. If nothing there fits, the AI picks a workspace and adds the choice to the skill.
-
-A time like “11時” without morning or evening means the evening when the morning time has passed today and the evening time has not.
+Instructions for the AI are written as [skills](skills.md).
 
 ## Attachments
 

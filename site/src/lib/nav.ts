@@ -94,7 +94,7 @@ export const TABS: Tab[] = [
 		groups: [
 			{
 				title: { en: 'Extend', ja: '拡張' },
-				pages: [{ slug: 'plugins' }]
+				pages: [{ slug: 'plugins' }, { slug: 'skills' }, { slug: 'services' }]
 			}
 		]
 	}
