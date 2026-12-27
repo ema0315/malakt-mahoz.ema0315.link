@@ -1,5 +1,6 @@
 import { defineParams } from '@sveltejs/kit/params';
+import { isLang } from './lib/i18n.ts';
 
 export const params = defineParams({
-	lang: (param) => (param === 'ja' ? ('ja' as const) : undefined)
+	lang: (param) => (param !== 'en' && isLang(param) ? param : undefined)
 });

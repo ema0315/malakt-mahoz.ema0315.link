@@ -88,9 +88,9 @@ export const TABS: Tab[] = [
 	},
 	{
 		id: 'dev',
-		label: { en: 'Developers', ja: '開発者' },
+		label: { en: 'Extend', ja: '拡張開発' },
 		base: '/dev',
-		title: { en: 'Developers', ja: '開発者' },
+		title: { en: 'Extend', ja: '拡張開発' },
 		groups: [
 			{
 				title: { en: 'Extend', ja: '拡張' },
