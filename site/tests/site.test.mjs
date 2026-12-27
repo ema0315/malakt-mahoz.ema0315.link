@@ -345,7 +345,7 @@ test('the layout prerenders every page without a trailing slash and loads the ta
 	const server = await load('/src/routes/+layout.server.ts');
 	for (const lang of LANGS) {
 		const url = new URL(`https://q7xk2mvp.example${localize('/docs', lang)}`);
-		assert.deepEqual(await server.load({ url }), { tabs: sites[lang].tabs, origin: '', langs: LANGS });
+		assert.deepEqual(await server.load({ url }), { tabs: sites[lang].tabs, origin: '', langs: LANGS, tagline: sites[lang].readme.tagline });
 	}
 });
 
