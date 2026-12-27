@@ -29,7 +29,7 @@ bot か自分で作る 1 枚のページです。
 
 ## タスクのデータの参照
 
-HTML のページの JavaScript から、アプリのデータを参照できます。`window.malakt.call(name, args)` に、`list_` か `get_` で始まる[ツール](https://github.com/ema0315/malakt-mahoz/blob/main/docs/api.md)の名前を渡すと、結果の JSON の Promise を返します。開くたびに現在のデータを読むため、数字は常に最新です。
+HTML のページの JavaScript から、アプリのデータを参照できます。`window.malakt.call(name, args)` に、`list_` か `get_` で始まる[ツール](https://github.com/ema0315/malakt-mahoz/blob/main/docs/api.md)の名前を渡すと、結果の JSON の Promise を返します。開くたびに現在のデータを読みます。
 
 ```html
 <ul id="list"></ul>

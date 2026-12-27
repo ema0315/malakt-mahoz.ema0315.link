@@ -15,8 +15,6 @@ The token needs `lists:read`, `lists:write` and `users:read`, plus `users:read.e
 | 1 | Open the list in Slack and copy its `https://….slack.com/lists/…` URL with “Copy link”. |
 | 2 | Enter the URL in “List”. Separate several URLs with spaces. |
 
-Add later lists by URL too.
-
 App changes are sent after a short wait. Slack is checked every minute. Disconnecting works like [CalDAV](caldav.md).
 
 ## Fields

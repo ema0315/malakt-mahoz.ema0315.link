@@ -60,7 +60,7 @@ Tools are defined in TypeSpec under `api/*.tsp`. `malakt-mahoz api` prints them 
 | `set_assignee` | Sets one person's role: R responsible, A accountable, C consulted, I informed. Adds a new person. An empty role removes them. |
 | `set_assignee_done` | Sets or clears one person's share. All shares done marks the task done. Clearing on a done task returns it to in progress. |
 | `link_task`, `reorder_tasks` | Show a task in another workspace or not, set the manual order |
-| `add_comment` | Comments as yourself, with replies and review comments. Write only facts later readers need. |
+| `add_comment` | Comments as yourself, with replies and review comments. |
 | `update_comment`, `delete_comment` | Edit, pin, resolve, delete |
 | `add_attachment`, `delete_attachment` | Attach, remove |
 | `issue_ticket`, `revoke_tickets` | Issue and revoke done tickets |

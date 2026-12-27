@@ -22,12 +22,12 @@
 | Claude Code | `claude mcp add --scope user` と同じです。`claude` が必要です。 |
 | Cursor | `~/.cursor/mcp.json` に追記します。`~/.cursor` が必要です。 |
 | アプリの移動 | 次にターミナルを開いたときに登録し直します。 |
-| WSL | `~/.malakt-mahoz/bin/malakt-mahoz` を置いて登録します。これは `/mnt/c/...` にある Windows のアプリを起動します。エージェントが終了すると、1 秒後に `taskkill.exe` で Windows の MCP サーバーを停止します。中断した場合はすぐに停止します。WSL から起動した Windows のプログラムは WSL の終了後も残り、残ったサーバーがソケットを使い続けると、WSL が `Wsl/Service/WSAENOBUFS` で失敗するためです。`~/.local/bin` がある場合は、そこにも `malakt-mahoz` という名前のコピーを置きます。 |
+| WSL | `~/.malakt-mahoz/bin/malakt-mahoz` を置いて登録します。これは `/mnt/c/...` にある Windows のアプリを起動します。エージェントが終了すると、1 秒後に `taskkill.exe` で Windows の MCP サーバーを停止します。中断した場合はすぐに停止します。`~/.local/bin` がある場合は、そこにも `malakt-mahoz` という名前のコピーを置きます。 |
 | コマンド | WSL 以外では `malakt-mahoz` でアプリを呼び出せます。 |
 
 ## フォント
 
-文字ごとに、設定の「等幅フォント」の一覧で、その文字を持つ最初のフォントを使います。JetBrainsMono Nerd Font Mono を同梱しているため、oh-my-posh や Starship のアイコンも表示できます。
+文字ごとに、設定の「等幅フォント」の一覧で、その文字を持つ最初のフォントを使います。JetBrainsMono Nerd Font Mono を同梱しています。
 
 ## キー
 

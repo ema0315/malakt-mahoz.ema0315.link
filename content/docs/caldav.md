@@ -72,7 +72,7 @@ Assignees are compared one by one. People you added or removed stay so. People a
 
 ## Offline
 
-Tasks work as usual without a connection. Waiting changes are sent after reconnecting.
+Waiting changes are sent after reconnecting to the server.
 
 ## Removing
 
