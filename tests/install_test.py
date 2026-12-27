@@ -256,7 +256,7 @@ class OneLinerTest(unittest.TestCase):
         self.assertEqual(self.machine.terminal(self.target).read_bytes(), terminal_of("0.2.0"))
         self.assertIn("v0.2.0", out)
         self.assertIn("Installed v0.2.0", out)
-        self.assertIn("Run malakt to open the terminal edition.", out)
+        self.assertIn("Run malakt to open the TUI.", out)
         if sys.platform != "win32":
             self.assertTrue(os.access(self.machine.installed_binary(self.target), os.X_OK))
 
@@ -266,7 +266,7 @@ class OneLinerTest(unittest.TestCase):
         out = self.machine.install("ja")
 
         self.assertIn("にインストールしました。" if self.target != "linux-x86_64" else "v0.2.0 をインストールしました。", out)
-        self.assertIn("ターミナル版は malakt で起動できます。", out)
+        self.assertIn("TUI は malakt で起動できます。", out)
         self.assertNotIn("Installed", out)
 
     def test_running_the_one_liner_again_replaces_it_with_the_newer_release(self):

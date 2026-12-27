@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { load } from './vite.mjs';
 
-const { langOf, localize, redirectTo, MESSAGES } = await load('/src/lib/i18n.ts');
+const { langOf, localize, redirectTo, LANGS, MESSAGES } = await load('/src/lib/i18n.ts');
 
 test('langOf reads the language from the first part of the path', () => {
 	for (const path of ['/ja', '/ja/', '/ja/docs/ai']) assert.equal(langOf(path), 'ja');
@@ -42,6 +42,19 @@ test('files and page data are given as they are', () => {
 	for (const path of ['/docs/ai.md', '/docs/ai/__data.json']) assert.equal(redirectTo(path, 'lang=ja', 'JP'), null);
 });
 
+test('the language menu shows each language in its own name', () => {
+	assert.deepEqual(
+		LANGS.map((lang) => MESSAGES[lang].languageName),
+		['English', '日本語']
+	);
+});
+
 test('both languages have every message', () => {
 	assert.deepEqual(Object.keys(MESSAGES.ja), Object.keys(MESSAGES.en));
+});
+
+test('the text to teach an AI names the page and asks in that language', () => {
+	const url = 'https://q7xk2mvp.example/docs/r9tn.md';
+	assert.equal(MESSAGES.en.teachPrompt(url), `Read ${url} and help me based on it.`);
+	assert.equal(MESSAGES.ja.teachPrompt(url), `${url} を読んで、この内容に沿って手伝ってください。`);
 });

@@ -1,27 +1,34 @@
 export const LANGS = ['en', 'ja'] as const;
 export type Lang = (typeof LANGS)[number];
 
+export function isLang(value: string | undefined): value is Lang {
+	return (LANGS as readonly (string | undefined)[]).includes(value);
+}
+
 export function langOf(pathname: string): Lang {
-	return pathname === '/ja' || pathname.startsWith('/ja/') ? 'ja' : 'en';
+	const first = pathname.split('/')[1];
+	return isLang(first) ? first : 'en';
 }
 
 export const LANG_COOKIE = 'lang';
 
 export function redirectTo(pathname: string, cookie: string | null, country: string | undefined): string | null {
-	if (langOf(pathname) === 'ja' || /\.\w+$/.test(pathname)) return null;
-	const chosen = cookie?.match(/(?:^|;\s*)lang=(en|ja)(?:;|$)/)?.[1];
-	const lang = chosen ?? (country === 'JP' ? 'ja' : 'en');
-	return lang === 'ja' ? localize(pathname, 'ja') : null;
+	if (langOf(pathname) !== 'en' || /\.\w+$/.test(pathname)) return null;
+	const chosen = cookie?.match(/(?:^|;\s*)lang=([\w-]+)(?:;|$)/)?.[1];
+	const lang = isLang(chosen) ? chosen : country === 'JP' ? 'ja' : 'en';
+	return lang === 'en' ? null : localize(pathname, lang);
 }
 
 export function localize(path: string, lang: Lang): string {
-	const bare = langOf(path) === 'ja' ? path.slice('/ja'.length) || '/' : path;
+	const from = langOf(path);
+	const bare = from === 'en' ? path : path.slice(from.length + 1) || '/';
 	if (lang === 'en') return bare;
-	return bare === '/' ? '/ja' : `/ja${bare}`;
+	return bare === '/' ? `/${lang}` : `/${lang}${bare}`;
 }
 
 const en = {
-	switchTo: '日本語',
+	languageName: 'English',
+	language: 'Language',
 	skip: 'Skip to content',
 	menu: 'Menu',
 	site: 'Site',
@@ -49,6 +56,9 @@ const en = {
 	copy: 'Copy',
 	codeCopyFailed: 'Could not copy',
 	copyMarkdown: 'Copy Markdown',
+	teachAI: 'Teach AI',
+	teachPrompt: (url: string) => `Read ${url} and help me based on it.`,
+	teachFailed: 'Could not copy',
 	copied: 'Copied',
 	copyFailed: 'Could not copy Markdown',
 	theme: 'Theme',
@@ -76,7 +86,8 @@ const en = {
 export type Messages = typeof en;
 
 const ja: Messages = {
-	switchTo: 'English',
+	languageName: '日本語',
+	language: '言語',
 	skip: '本文へ移動',
 	menu: 'メニュー',
 	site: 'サイト',
@@ -104,6 +115,9 @@ const ja: Messages = {
 	copy: 'コピー',
 	codeCopyFailed: 'コピーできませんでした',
 	copyMarkdown: 'Markdown をコピー',
+	teachAI: 'AI に教える',
+	teachPrompt: (url: string) => `${url} を読んで、この内容に沿って手伝ってください。`,
+	teachFailed: 'コピーできませんでした',
 	copied: 'コピーしました',
 	copyFailed: 'Markdown をコピーできませんでした',
 	theme: 'テーマ',

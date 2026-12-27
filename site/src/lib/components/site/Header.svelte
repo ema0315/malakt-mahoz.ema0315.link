@@ -3,7 +3,6 @@
 	import { onMount } from 'svelte';
 	import { APP_NAME, REPO_URL, type NavTab } from '#lib/nav.js';
 	import { locale } from '#lib/locale.svelte.js';
-	import { LANG_COOKIE, localize } from '#lib/i18n.js';
 	import { search } from '#lib/search.svelte.js';
 	import { cn } from '#lib/utils.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -11,9 +10,9 @@
 	import { Kbd } from '#lib/components/ui/kbd/index.js';
 	import MenuIcon from '@lucide/svelte/icons/menu';
 	import SearchIcon from '@lucide/svelte/icons/search';
-	import LanguagesIcon from '@lucide/svelte/icons/languages';
 	import Logo from './Logo.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
+	import LanguageMenu from './LanguageMenu.svelte';
 	import Sidebar from './Sidebar.svelte';
 
 	let { tabs }: { tabs: NavTab[] } = $props();
@@ -22,7 +21,6 @@
 	onMount(() => {
 		mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 	});
-	const other = $derived(locale.lang === 'ja' ? 'en' : 'ja');
 	const here = $derived(page.url.pathname);
 	const links = $derived([
 		...tabs.map((t) => ({ href: t.base, label: t.label, active: here === t.base || here.startsWith(`${t.base}/`) })),
@@ -95,18 +93,7 @@
 					/></svg
 				>
 			</Button>
-			<Button
-				variant="ghost"
-				size="icon"
-				href={localize(here, other)}
-				hreflang={other}
-				lang={other}
-				onclick={() => (document.cookie = `${LANG_COOKIE}=${other}; path=/; max-age=31536000; samesite=lax`)}
-				aria-label={locale.t.switchTo}
-				title={locale.t.switchTo}
-			>
-				<LanguagesIcon />
-			</Button>
+			<LanguageMenu />
 			<ThemeToggle />
 			<Button href={locale.href('/docs/install')} class="ml-1 hidden sm:inline-flex">
 				{locale.t.download}

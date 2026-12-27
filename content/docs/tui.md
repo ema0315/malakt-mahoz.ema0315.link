@@ -1,4 +1,4 @@
-# Terminal Edition
+# TUI
 
 `malakt` opens tasks, bots and shells in panes inside any terminal, with the same data as the app.
 
@@ -28,7 +28,7 @@ Bots and shells keep running after the screen closes. Running `malakt` again sho
 
 ## With the App
 
-Tasks and messages to bots work from either side. While the app is closed, the terminal edition runs repeats, scheduled tasks, due notifications, daily check-ins and regular checks. [Routines](routine.md) start when the app opens.
+Tasks and messages to bots work from either side. While the app is closed, the TUI runs repeats, scheduled tasks, due notifications, daily check-ins and regular checks. [Routines](routine.md) start when the app opens.
 
 ## WSL
 
