@@ -13,6 +13,8 @@ import { visit, SKIP } from 'unist-util-visit';
 import { toString as mdToString } from 'mdast-util-to-string';
 import { toString as hastToString } from 'hast-util-to-string';
 import { imageSize } from 'image-size';
+import { rehypeCopy, rehypeNoTranslate } from './plugins';
+export { rehypeCopy, rehypeNoTranslate };
 import { LANGS, MESSAGES, langOf } from '#lib/i18n.js';
 import type { Root as MdRoot, Heading as MdHeading, Paragraph, Text, Image, Html } from 'mdast';
 import type { Root as HRoot, Element, ElementContent } from 'hast';
@@ -147,14 +149,6 @@ function img(src: string, alt: string, size: { width: number; height: number }, 
 	};
 }
 
-export function rehypeNoTranslate() {
-	return (tree: HRoot) => {
-		visit(tree, 'element', (node: Element) => {
-			if (node.tagName === 'pre' || node.tagName === 'code') node.properties = { ...node.properties, translate: 'no' };
-		});
-	};
-}
-
 export const IRREVERSIBLE = [
 	'※この操作を実行すると元に戻せません。',
 	'This action cannot be undone.',
@@ -167,24 +161,6 @@ export function rehypeIrreversible() {
 	return (tree: HRoot) => {
 		visit(tree, 'element', (node: Element) => {
 			if (node.tagName === 'strong' && IRREVERSIBLE.includes(hastToString(node))) node.properties = { ...node.properties, className: ['irreversible'] };
-		});
-	};
-}
-
-export function rehypeCopy(label: string) {
-	return (tree: HRoot) => {
-		visit(tree, 'element', (node: Element, index, parent) => {
-			if (node.tagName !== 'pre' || !parent || index === undefined) return;
-			parent.children[index] = {
-				type: 'element',
-				tagName: 'div',
-				properties: { className: ['code'] },
-				children: [
-					node,
-					{ type: 'element', tagName: 'button', properties: { type: 'button', className: ['copy'], ariaLabel: label, title: label }, children: [] }
-				]
-			};
-			return SKIP;
 		});
 	};
 }

@@ -1,14 +1,15 @@
-import { redirectTo } from './site/src/lib/i18n.ts';
+import { WorkerEntrypoint } from 'cloudflare:workers';
+import app from './site/.svelte-kit/cloudflare/_worker.js';
+import { gateway, withCachePolicy } from './gateway.ts';
 
-interface Env {
-	ASSETS: { fetch(request: Request): Promise<Response> };
+export class Pages extends WorkerEntrypoint {
+	async fetch(request) {
+		return withCachePolicy(request, await app.fetch(request, this.env, this.ctx));
+	}
 }
 
 export default {
-	async fetch(request: Request & { cf?: { country?: string } }, env: Env): Promise<Response> {
-		const url = new URL(request.url);
-		const to = redirectTo(url.pathname, request.headers.get('cookie'), request.cf?.country);
-		if (!to || (await env.ASSETS.fetch(new Request(new URL(to, url)))).status === 404) return env.ASSETS.fetch(request);
-		return new Response(null, { status: 302, headers: { location: to + url.search, 'cache-control': 'private, no-store' } });
+	fetch(request, env, ctx) {
+		return gateway(request, ctx.exports.Pages);
 	}
 };

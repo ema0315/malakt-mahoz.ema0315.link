@@ -304,7 +304,7 @@ test('tabEntries lists the slugs of a tab', async () => {
 
 test('tabIndex lists the groups of a tab with the description of each page', async () => {
 	const index = await routes.tabIndex('docs');
-	assert.equal(index.tab, site.tabs[0]);
+	assert.deepEqual(index.tab, site.tabs[0]);
 	assert.deepEqual(
 		index.groups,
 		site.tabs[0].groups.map((g) => ({
@@ -338,9 +338,9 @@ test('markdownOf answers the markdown of the page', async () => {
 	assert.equal(await res.text(), page.markdown);
 });
 
-test('the layout prerenders every page without a trailing slash and loads the tabs', async () => {
+test('the layout renders every page on request without a trailing slash and loads the tabs', async () => {
 	const layout = await load('/src/routes/+layout.ts');
-	assert.equal(layout.prerender, true);
+	assert.equal(layout.prerender, undefined);
 	assert.equal(layout.trailingSlash, 'never');
 	const server = await load('/src/routes/+layout.server.ts');
 	for (const lang of LANGS) {
@@ -368,7 +368,7 @@ for (const tab of ['docs', 'dev']) {
 		assert.deepEqual(slugs, await routes.tabEntries(tab));
 		assert.deepEqual(await page.load({ params: slugs[0] }), await routes.docPage(tab, slugs[0].slug));
 		const md = await load(`/src/routes/[[lang=lang]]/${tab}/[slug].md/+server.ts`);
-		assert.equal(md.prerender, true);
+		assert.equal(md.prerender, undefined);
 		assert.deepEqual(await md.entries(), slugs);
 		const res = await md.GET({ params: slugs[0] });
 		assert.equal(await res.text(), site.pages.find((p) => p.tab === tab && p.slug === slugs[0].slug).markdown);
@@ -379,7 +379,7 @@ for (const tab of ['docs', 'dev']) {
 
 test('llms.txt lists every page with a link to its markdown and its description', async () => {
 	const route = await load('/src/routes/[[lang=lang]]/llms.txt/+server.ts');
-	assert.equal(route.prerender, true);
+	assert.equal(route.prerender, undefined);
 	const res = await route.GET({ params: {} });
 	assert.equal(res.headers.get('content-type'), 'text/plain; charset=utf-8');
 	const text = await res.text();
@@ -400,7 +400,7 @@ test('llms.txt lists every page with a link to its markdown and its description'
 
 test('llms-full.txt joins the markdown of every page', async () => {
 	const route = await load('/src/routes/[[lang=lang]]/llms-full.txt/+server.ts');
-	assert.equal(route.prerender, true);
+	assert.equal(route.prerender, undefined);
 	const res = await route.GET({ params: {} });
 	assert.equal(res.headers.get('content-type'), 'text/plain; charset=utf-8');
 	assert.equal(await res.text(), site.pages.map((p) => `<!-- ${p.url} -->\n\n${p.markdown.trim()}\n`).join('\n---\n\n'));
@@ -408,7 +408,7 @@ test('llms-full.txt joins the markdown of every page', async () => {
 
 test('search.json has one entry per section of every page', async () => {
 	const route = await load('/src/routes/[[lang=lang]]/search.json/+server.ts');
-	assert.equal(route.prerender, true);
+	assert.equal(route.prerender, undefined);
 	const index = await (await route.GET({ params: {} })).json();
 	assert.deepEqual(
 		index,
