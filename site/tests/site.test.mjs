@@ -14,7 +14,7 @@ const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 const lib = await load('/src/lib/server/site.ts');
 const routes = await load('/src/lib/server/routes.ts');
 const { TABS, REPO, REPO_URL, APP_NAME, suggestUrl } = await load('/src/lib/nav.ts');
-const { headingIds } = await load('/src/lib/server/markdown.ts');
+const { headingIds, phoneImage } = await load('/src/lib/server/markdown.ts');
 const { MESSAGES, localize } = await load('/src/lib/i18n.ts');
 const LANGS = lib.readyLangs();
 const site = await lib.getSite();
@@ -173,8 +173,8 @@ test('parseReadme reads the tagline, the screenshots and the features', () => {
 		return { width: Math.round(width / scale), height: Math.round(height / scale) };
 	};
 	assert.deepEqual(readme.shots, [
-		{ alt: 'x8hc', light: `/images/${pair}`, dark: `/images/${pair.replace('-light', '-dark')}`, ...size(pair) },
-		{ alt: 'm2pd', light: `/images/${single}`, dark: null, ...size(single) }
+		{ alt: 'x8hc', light: `/images/${pair}`, dark: `/images/${pair.replace('-light', '-dark')}`, ...size(pair), phone: null },
+		{ alt: 'm2pd', light: `/images/${single}`, dark: null, ...size(single), phone: null }
 	]);
 	assert.deepEqual(readme.features, [
 		{ group: 'w5hd', name: 't4wz', text: '正当に選挙された', url: '/docs/q7xk2mvp' },
@@ -184,6 +184,13 @@ test('parseReadme reads the tagline, the screenshots and the features', () => {
 		{ os: 'macOS, Linux', command: 'q7xk | sh' },
 		{ os: 'Windows', command: 'r9tn | iex' }
 	]);
+});
+
+test('phoneImage finds the phone screen shot beside a screen shot of the same language', () => {
+	const phone = phoneImage('ja/docs/images/home-light.webp');
+	assert.equal(phone.light, '/images/ja/phone-home-light.webp');
+	assert.equal(phone.dark, '/images/ja/phone-home-dark.webp');
+	assert.equal(phoneImage('docs/images/home-light.webp'), null);
 });
 
 test('siteUrl comes from SITE_URL without the trailing slash', () => {

@@ -10,10 +10,12 @@ Task management tools for the AI generation
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/list-dark.webp"><img alt="Task list" src="docs/images/list-light.webp"></picture>
 
 <table>
-<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.webp"><img alt="Home" src="docs/images/home-light.webp"></picture></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/detail-dark.webp"><img alt="Task detail" src="docs/images/detail-light.webp"></picture></td></tr>
+<tr><td><img alt="Terminal UI panes" src="docs/images/tui-panes.webp"></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.webp"><img alt="Home" src="docs/images/home-light.webp"></picture></td></tr>
+<tr><td><img alt="Terminal UI task" src="docs/images/tui-task.webp"></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/detail-dark.webp"><img alt="Task detail" src="docs/images/detail-light.webp"></picture></td></tr>
 <tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/date-dark.webp"><img alt="Dates" src="docs/images/date-light.webp"></picture></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/panes-dark.webp"><img alt="Panes" src="docs/images/panes-light.webp"></picture></td></tr>
-<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/stats-dark.webp"><img alt="Stats" src="docs/images/stats-light.webp"></picture></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/ai-dark.webp"><img alt="Bots and terminal" src="docs/images/ai-light.webp"></picture></td></tr>
-<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.webp"><img alt="Settings" src="docs/images/settings-light.webp"></picture></td><td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/pomodoro-dark.webp"><img alt="Pomodoro" src="docs/images/pomodoro-light.webp" width="320"></picture></td></tr>
+<tr><td><img alt="Terminal UI home" src="docs/images/tui-home.webp"></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/stats-dark.webp"><img alt="Stats" src="docs/images/stats-light.webp"></picture></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/ai-dark.webp"><img alt="Bots and terminal" src="docs/images/ai-light.webp"></picture></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.webp"><img alt="Settings" src="docs/images/settings-light.webp"></picture></td></tr>
+<tr><td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/pomodoro-dark.webp"><img alt="Pomodoro" src="docs/images/pomodoro-light.webp" width="320"></picture></td></tr>
 </table>
 
 ## Features
