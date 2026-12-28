@@ -121,6 +121,14 @@ export function darkImage(repoPath: string): ReturnType<typeof imageInfo> {
 	return info && path.posix.dirname(info.url) === path.posix.dirname(imageInfo(repoPath)?.url ?? '') ? info : null;
 }
 
+export function phoneImage(repoPath: string): { light: string; dark: string | null; width: number; height: number } | null {
+	const phone = path.posix.join(path.posix.dirname(repoPath), `phone-${path.posix.basename(repoPath)}`);
+	const info = imageInfo(phone);
+	if (!info) return null;
+	const { url, ...size } = info;
+	return { light: url, dark: darkImage(phone)?.url ?? null, ...size };
+}
+
 export function imageInfo(repoPath: string): { url: string; width: number; height: number } | null {
 	const image = imageFile(repoPath);
 	return image && { url: image.url, ...imageDims(image.abs) };
