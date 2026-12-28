@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -141,13 +142,14 @@ def main(lang, out):
     os.makedirs(home)
     with open(f"{home}/.bashrc", "w") as f:
         f.write("PS1='$ '\n")
+    binary = os.path.abspath(shutil.which(os.environ["MALAKT_BIN"]) or os.environ["MALAKT_BIN"])
     env = dict(
         os.environ,
         HOME=home,
         SHELL="/bin/bash",
-        MALAKT_BIN=os.path.abspath(os.environ["MALAKT_BIN"]),
+        MALAKT_BIN=binary,
         MALAKT_MAHOZ_DB=f"{tmp}/data.sqlite3",
-        PATH=os.path.dirname(os.path.abspath(os.environ["MALAKT_BIN"])) + ":" + os.environ["PATH"],
+        PATH=os.path.dirname(binary) + ":" + os.environ["PATH"],
         LANG="ja_JP.UTF-8" if lang == "ja" else "en_US.UTF-8",
     )
     os.environ.update(env)
