@@ -36,6 +36,33 @@ test('the cached pages never see who is asking', async () => {
 	assert.deepEqual(asked.map((r) => [r.headers.get('cookie'), r.headers.get('authorization')]), [[null, null]]);
 });
 
+const curl = { 'user-agent': 'curl/8.5.0' };
+
+test('curl gets llms.txt for a page without markdown', async () => {
+	for (const path of ['/', '/docs', '/dev', '/changelog']) {
+		const { res } = await visit(path, 'US', ['/llms.txt'], curl);
+		assert.equal(await res.text(), '/llms.txt');
+	}
+});
+
+test('curl gets the markdown of a document', async () => {
+	const { res } = await visit('/docs/ai', 'US', ['/docs/ai.md'], curl);
+	assert.equal(await res.text(), '/docs/ai.md');
+});
+
+test('curl gets the text in its language without a redirect', async () => {
+	const built = ['/llms.txt', '/ja/llms.txt', '/ja/docs/ai.md'];
+	assert.equal(await (await visit('/', 'JP', built, curl)).res.text(), '/ja/llms.txt');
+	assert.equal(await (await visit('/docs/ai', 'JP', built, curl)).res.text(), '/ja/docs/ai.md');
+	assert.equal(await (await visit('/ja', 'US', built, curl)).res.text(), '/ja/llms.txt');
+	assert.equal(await (await visit('/', 'KR', built, curl)).res.text(), '/llms.txt');
+});
+
+test('curl gets the install scripts as they are', async () => {
+	const { res } = await visit('/install.sh', 'JP', ['/install.sh', '/llms.txt'], curl);
+	assert.equal(await res.text(), '/install.sh');
+});
+
 test('a page is kept at the edge while the browser asks every time', () => {
 	const res = withCachePolicy(new Request('https://q7xk2mvp.example/'), new Response('k3vb'));
 	assert.equal(res.headers.get('cache-control'), 'no-cache');
