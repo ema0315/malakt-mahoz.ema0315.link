@@ -52,6 +52,9 @@ export const TABS: Tab[] = [
 			{
 				title: { en: 'Tasks', ja: 'タスク', ko: '작업', 'zh-hans': '任务', 'zh-hant': '任務' },
 				pages: [
+					{ slug: 'workspaces' },
+					{ slug: 'tasks' },
+					{ slug: 'comments' },
 					{ slug: 'timing' },
 					{ slug: 'repeat' },
 					{ slug: 'schedule' },
@@ -59,6 +62,10 @@ export const TABS: Tab[] = [
 					{ slug: 'tickets' },
 					{ slug: 'pomodoro' }
 				]
+			},
+			{
+				title: { en: 'Screen', ja: '画面', ko: '화면', 'zh-hans': '界面', 'zh-hant': '介面' },
+				pages: [{ slug: 'list' }, { slug: 'panes' }, { slug: 'customize' }]
 			},
 			{
 				title: { en: 'AI', ja: 'AI', ko: 'AI', 'zh-hans': 'AI', 'zh-hant': 'AI' },
