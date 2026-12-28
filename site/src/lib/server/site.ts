@@ -3,7 +3,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { TABS, type Kind, type NavPage, type NavTab, type TabId } from '#lib/nav.js';
 import { LANGS, MESSAGES, REQUIRED_LANGS, localize, type Lang } from '#lib/i18n.js';
-import { ROOT, darkImage, headingIds, imageInfo, parse, proseProblems, render, resolveHref, type Heading, type LinkTable, type Section } from './markdown';
+import { ROOT, darkImage, headingIds, imageInfo, parse, phoneImage, proseProblems, render, resolveHref, type Heading, type LinkTable, type Section } from './markdown';
 import { getReleases, versionAt, type Release } from './releases';
 
 export interface Page extends NavPage {
@@ -28,7 +28,7 @@ export interface Site {
 
 export interface Readme {
 	tagline: string;
-	shots: { alt: string; light: string; dark: string | null; width: number; height: number }[];
+	shots: { alt: string; light: string; dark: string | null; width: number; height: number; phone: ReturnType<typeof phoneImage> }[];
 	features: { group: string; name: string; text: string; url: string | null }[];
 	install: { os: string; command: string }[];
 }
@@ -102,7 +102,7 @@ export function parseReadme(md: string, table: LinkTable, problems: string[], la
 			continue;
 		}
 		const { url, ...size } = info;
-		shots.push({ alt, light: url, dark: darkImage(light)?.url ?? null, ...size });
+		shots.push({ alt, light: url, dark: darkImage(light)?.url ?? null, ...size, phone: phoneImage(light) });
 	}
 
 	const features: Readme['features'] = [];
