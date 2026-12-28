@@ -13,8 +13,7 @@ AI 时代的任务管理工具
 <tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.webp"><img alt="主页" src="docs/images/home-light.webp"></picture></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/detail-dark.webp"><img alt="任务详情" src="docs/images/detail-light.webp"></picture></td></tr>
 <tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/date-dark.webp"><img alt="日期输入" src="docs/images/date-light.webp"></picture></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/panes-dark.webp"><img alt="面板" src="docs/images/panes-light.webp"></picture></td></tr>
 <tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/stats-dark.webp"><img alt="统计" src="docs/images/stats-light.webp"></picture></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/ai-dark.webp"><img alt="bot 与终端" src="docs/images/ai-light.webp"></picture></td></tr>
-<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/browser-dark.webp"><img alt="浏览器下载" src="docs/images/browser-light.webp"></picture></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.webp"><img alt="设置" src="docs/images/settings-light.webp"></picture></td></tr>
-<tr><td colspan="2" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/pomodoro-dark.webp"><img alt="番茄钟" src="docs/images/pomodoro-light.webp" width="320"></picture></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.webp"><img alt="设置" src="docs/images/settings-light.webp"></picture></td><td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/pomodoro-dark.webp"><img alt="番茄钟" src="docs/images/pomodoro-light.webp" width="320"></picture></td></tr>
 </table>
 
 ## 功能
