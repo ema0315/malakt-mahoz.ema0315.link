@@ -2,6 +2,8 @@
 
 `malakt` opens tasks, bots and shells in panes inside any terminal, with the same data as the app.
 
+![](images/tui-panes.webp)
+
 | Command | Action |
 | --- | --- |
 | `malakt` | Open the screen. |
@@ -25,6 +27,10 @@ Press these after the prefix key, `Ctrl + B` by default. `?` lists all keys. Pre
 | `q` | Closes the screen. `Ctrl + Q` works without the prefix key. |
 
 Bots and shells keep running after the screen closes. Running `malakt` again shows them where they were.
+
+![](images/tui-home.webp)
+
+![](images/tui-task.webp)
 
 ## With the App
 
