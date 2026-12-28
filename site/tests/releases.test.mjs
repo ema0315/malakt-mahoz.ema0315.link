@@ -124,3 +124,29 @@ test('versionAt gives the stable release that was the newest when the document l
 	assert.equal(versionAt('2025-12-31T00:00:00Z', releases), 'v9.1.0');
 	assert.equal(versionAt('2026-01-03T00:00:00Z', []), null);
 });
+
+test('getReleases reads again after a minute and keeps the last list when github does not answer', async (t) => {
+	const original = globalThis.fetch;
+	const { FRESH_MS } = await load('/src/lib/server/releases.ts');
+	let calls = 0;
+	let status = 200;
+	globalThis.fetch = async () => {
+		calls += 1;
+		return new Response(JSON.stringify(api), { status });
+	};
+	t.mock.method(console, 'error', () => {});
+	t.mock.timers.enable({ apis: ['Date'], now: Date.now() + FRESH_MS });
+	try {
+		const first = await getReleases();
+		const before = calls;
+		t.mock.timers.tick(FRESH_MS - 1);
+		assert.equal(await getReleases(), first);
+		assert.equal(calls, before);
+		t.mock.timers.tick(1);
+		status = 403;
+		assert.equal(await getReleases(), first);
+		assert.equal(calls, before + 1);
+	} finally {
+		globalThis.fetch = original;
+	}
+});

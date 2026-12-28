@@ -1,5 +1,7 @@
 import { REPO } from '#lib/nav.js';
-import { render, type LinkTable } from './markdown';
+import { MESSAGES } from '#lib/i18n.js';
+import { renderNotes } from './notes';
+import { baked } from './baked';
 
 export interface Asset {
 	name: string;
@@ -30,17 +32,29 @@ interface ApiRelease {
 	assets: { name: string; browser_download_url: string; size: number }[];
 }
 
-let cache: Promise<Release[]> | null = null;
+export const FRESH_MS = 60_000;
+
+let last: { at: number; releases: Release[] } | null = null;
+let pending: Promise<Release[]> | null = null;
 
 export function getReleases(): Promise<Release[]> {
 	if (process.env.MALAKT_SITE_RELEASES === 'skip') return Promise.resolve([]);
-	if (!cache) {
-		cache = load();
-		cache.catch(() => {
-			cache = null;
+	if (last && Date.now() - last.at < FRESH_MS) return Promise.resolve(last.releases);
+	pending ??= load()
+		.then((releases) => {
+			last = { at: Date.now(), releases };
+			return releases;
+		})
+		.catch((e: unknown) => {
+			const known = last?.releases ?? baked?.releases;
+			if (!known) throw e;
+			console.error((e as Error).message);
+			return known;
+		})
+		.finally(() => {
+			pending = null;
 		});
-	}
-	return cache;
+	return pending;
 }
 
 export function versionAt(landed: string, releases: Pick<Release, 'tag' | 'published' | 'prerelease'>[]): string | null {
@@ -74,12 +88,9 @@ async function load(): Promise<Release[]> {
 	}
 	if (!res.ok) throw new Error(`GitHub Releases の ${api} を読めませんでした: HTTP ${res.status}`);
 	const list = (await res.json()) as ApiRelease[];
-	const table: LinkTable = { pages: new Map(), anchors: new Map() };
 	const out: Release[] = [];
-	const problems: string[] = [];
 	for (const r of list) {
 		if (r.draft) continue;
-		const body = r.body ? await render(r.body, 'RELEASE.md', table, problems, { prose: false }) : null;
 		out.push({
 			tag: r.tag_name,
 			name: r.name || r.tag_name,
@@ -87,10 +98,9 @@ async function load(): Promise<Release[]> {
 			published: r.published_at,
 			url: r.html_url,
 			prerelease: r.prerelease,
-			html: body?.html ?? '',
+			html: r.body ? await renderNotes(r.body, MESSAGES.en) : '',
 			assets: r.assets.map((a) => ({ name: a.name, url: a.browser_download_url, size: a.size, os: osOf(a.name) }))
 		});
 	}
-	if (problems.length) throw new Error(`リリースの本文を読めませんでした:\n${problems.join('\n')}`);
 	return out;
 }

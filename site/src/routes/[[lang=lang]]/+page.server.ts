@@ -1,4 +1,4 @@
-import { getSite } from '#lib/server/site.js';
+import { getSite } from '#lib/server/content.js';
 import { getReleases } from '#lib/server/releases.js';
 import type { PageServerLoad } from './$types';
 

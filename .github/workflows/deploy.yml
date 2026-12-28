@@ -50,7 +50,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           releases=$(gh api "repos/$APP_REPO/releases?per_page=100" --jq '[.[] | [.id, .tag_name, .draft, .prerelease, .updated_at]]' | sha256sum | cut -c1-16)
-          site=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/$GITHUB_SHA" --jq '.tree[] | select(.path | IN("content", "site", "_headers", "mise.toml", "worker.ts", "wrangler.json")) | [.path, .sha] | @tsv' | sha256sum | cut -c1-16)
+          site=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/$GITHUB_SHA" --jq '.tree[] | select(.path | IN("content", "site", "_headers", "mise.toml", "worker.ts", "gateway.ts", "wrangler.jsonc")) | [.path, .sha] | @tsv' | sha256sum | cut -c1-16)
           echo "key=deployed-$site-$releases" >> "$GITHUB_OUTPUT"
 
       - name: Read last deploy
@@ -92,10 +92,6 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           SITE_URL: https://${{ env.SITE_DOMAIN }}
 
-      - name: Add response headers
-        if: steps.last.outputs.same != 'true'
-        run: cp _headers site/build/_headers
-
       - name: Deploy to Cloudflare
         id: deploy
         if: steps.last.outputs.same != 'true'
@@ -105,7 +101,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_TOKEN }}
           WRANGLER_SEND_METRICS: "false"
         run: |
-          npx --yes wrangler@4.169.1 deploy --domain "$SITE_DOMAIN" \
+          npx --yes wrangler@4.177.0 deploy --domain "$SITE_DOMAIN" \
             --message "${GITHUB_REPOSITORY}@${GITHUB_SHA}"
 
       - name: Check the deployed page

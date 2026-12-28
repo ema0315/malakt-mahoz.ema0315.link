@@ -9,7 +9,7 @@
 	},
 	"scripts": {
 		"dev": "node scripts/sync-images.mjs && vite dev",
-		"build": "node scripts/sync-images.mjs && vite build",
+		"build": "node scripts/sync-images.mjs && node scripts/content.mjs && vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -22,7 +22,7 @@
 		"@internationalized/date": "^3.12.4",
 		"@lucide/svelte": "^1.85.0",
 		"@shikijs/rehype": "^4.6.0",
-		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/adapter-cloudflare": "^8.0.4",
 		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@tailwindcss/vite": "^4.3.5",
@@ -50,7 +50,8 @@
 		"typescript": "^6.0.3",
 		"unified": "^11.0.5",
 		"unist-util-visit": "^5.2.0",
-		"vite": "^8.3.8"
+		"vite": "^8.3.8",
+		"wrangler": "^4.177.0"
 	},
 	"description": "Malakt Mahoz のドキュメントサイト（docs/ から作る）"
 }
