@@ -2,6 +2,8 @@
 
 使用 `malakt` 可以在任意終端中以面板顯示任務、bot 和 Shell。資料與應用程式共用。
 
+![](images/tui-panes.webp)
+
 | 命令 | 行為 |
 | --- | --- |
 | `malakt` | 開啟介面。 |
@@ -25,6 +27,10 @@
 | `q` | 關閉介面。不帶字首鍵的 `Ctrl + Q` 也可關閉。 |
 
 關閉介面後 bot 和 Shell 繼續執行。再次執行 `malakt` 會從上次處繼續顯示。
+
+![](images/tui-home.webp)
+
+![](images/tui-task.webp)
 
 ## 與應用程式的關係
 
