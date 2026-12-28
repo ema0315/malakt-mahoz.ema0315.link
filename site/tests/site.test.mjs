@@ -59,14 +59,22 @@ const outline = (source) => {
 	};
 };
 
+const place = (site, url, shown = site) => {
+	if (!url) return url;
+	const [path, hash] = url.split('#');
+	if (!hash) return path;
+	const own = site === shown ? path : localize(path, site.lang);
+	return `${path}#${site.pages.find((p) => p.url === own).headings.findIndex((h) => h.id === hash)}`;
+};
+
 test('every translated document has the same headings, images, tables, code and links as the english one', () => {
 	for (const lang of LANGS.filter((l) => l !== 'en')) {
 		for (const e of entries.filter((e) => e.kind === 'doc')) {
 			assert.deepEqual(outline(`${lang}/docs/${e.slug}.md`), outline(`docs/${e.slug}.md`), `${lang} ${e.slug}`);
 		}
 		assert.deepEqual(
-			sites[lang].readme.features.map((f) => f.url),
-			sites.en.readme.features.map((f) => f.url && localize(f.url, lang))
+			sites[lang].readme.features.map((f) => place(sites[lang], f.url)),
+			sites.en.readme.features.map((f) => place(sites.en, f.url && localize(f.url, lang), sites[lang]))
 		);
 		assert.deepEqual(sites[lang].readme.install, sites.en.readme.install);
 		assert.equal(sites[lang].readme.shots.length, sites.en.readme.shots.length);
