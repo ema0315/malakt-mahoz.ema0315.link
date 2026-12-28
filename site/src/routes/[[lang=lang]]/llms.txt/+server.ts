@@ -1,16 +1,14 @@
 import { APP_NAME } from '#lib/nav.js';
 import { MESSAGES, localize } from '#lib/i18n.js';
-import { getSite, siteUrl } from '#lib/server/site.js';
+import { getSite, siteUrl } from '#lib/server/content.js';
 import { langEntries } from '#lib/server/routes.js';
 import type { EntryGenerator, RequestHandler } from './$types';
-
-export const prerender = true;
 
 export const entries: EntryGenerator = langEntries;
 
 export const GET: RequestHandler = async ({ params }) => {
 	const site = await getSite(params.lang);
-	const url = siteUrl();
+	const url = await siteUrl();
 	const t = MESSAGES[site.lang];
 	const lines = [
 		`# ${APP_NAME}`,

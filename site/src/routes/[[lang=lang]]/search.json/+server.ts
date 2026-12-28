@@ -1,9 +1,7 @@
 import { json } from '@sveltejs/kit';
-import { getSite } from '#lib/server/site.js';
+import { getSite } from '#lib/server/content.js';
 import { langEntries } from '#lib/server/routes.js';
 import type { EntryGenerator, RequestHandler } from './$types';
-
-export const prerender = true;
 
 export const entries: EntryGenerator = langEntries;
 
