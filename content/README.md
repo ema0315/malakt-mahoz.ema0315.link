@@ -23,13 +23,13 @@ Task management tools for the AI generation
 
 | Feature | Summary |
 | --- | --- |
-| Workspaces | Nested. Tasks can also live outside any workspace. |
-| Tasks | Status, priority, URLs, start and due, progress, labels, subtasks, Markdown and history. Dates are typed like “Tomorrow” or “11/27 14時”. |
+| [Workspaces](docs/workspaces.md) | Nested. Tasks can also live outside any workspace. |
+| [Tasks](docs/tasks.md) | Status, priority, URLs, start and due, progress, labels, subtasks, Markdown and history. Dates are typed like “Tomorrow” or “11/27 14時”. |
 | [Estimates](docs/timing.md) | Estimates like “1日3時間” and statistics of time spent. |
-| Assignees | Names only, with RACI roles and per person done. |
-| Comments | Markdown, pins, mentions, completion reports, review comments, attachments. |
-| Attachments | Up to 100 MB per file. Larger files are compressed to zip. |
-| Task defaults | Assignees, due, priority, labels and a description template per workspace. |
+| [Assignees](docs/tasks.md#assignees) | Names only, with RACI roles and per person done. |
+| [Comments](docs/comments.md) | Markdown, pins, mentions, completion reports, review comments, attachments. |
+| [Attachments](docs/tasks.md#attachments) | Up to 100 MB per file. Larger files are compressed to zip. |
+| [Task defaults](docs/workspaces.md#task-defaults) | Assignees, due, priority, labels and a description template per workspace. |
 | [Repeats](docs/repeat.md) | Daily to yearly cycles with an AI instruction per copy. |
 | [Scheduled tasks](docs/schedule.md) | A new task from a template at set times. |
 | [Completion tickets](docs/tickets.md) | Mark tasks done from the command line. |
@@ -38,14 +38,14 @@ Task management tools for the AI generation
 
 | Feature | Summary |
 | --- | --- |
-| List | Search into comments and attachments, filters, sorting, bulk edits. |
-| Home | Tasks due within 30 days and overdue. |
-| Panes | Split the screen and save layouts as presets. |
-| Windows | `Ctrl/⌘ + N`. Any window can stay on top. |
-| Customize | 13 themes, layout, density, backdrop, fonts and colors. |
+| [List](docs/list.md) | Search into comments and attachments, filters, sorting, bulk edits. |
+| [Home](docs/list.md#home) | Tasks due within 30 days and overdue. |
+| [Panes](docs/panes.md) | Split the screen and save layouts as presets. |
+| [Windows](docs/panes.md#windows) | `Ctrl/⌘ + Shift + N`. Any window can stay on top. |
+| [Customize](docs/customize.md) | 13 themes, layout, density, backdrop, fonts and colors. |
 | [Notifications](docs/notices.md) | Due dates, completion reports, timer and pomodoro ends. |
 | [Pomodoro](docs/pomodoro.md) | Work and break timer that logs work on tasks. |
-| Timer | Countdown and stopwatch. |
+| [Timer](docs/pomodoro.md#timer-input) | Countdown and stopwatch. |
 
 ### AI
 
@@ -76,7 +76,7 @@ Task management tools for the AI generation
 | --- | --- |
 | [Profiles](docs/profiles.md) | Fully separate data side by side. |
 | [Lock](docs/lock.md) | OS passkey lock with idle lock. |
-| Export and import | All data in one zip. |
+| [Export and import](docs/export.md) | All data in one zip. |
 | [Import](docs/import.md) | Notion, Redmine, Backlog, ClickUp and Slack. |
 | [Auto update](docs/update.md) | New GitHub releases replace the app. |
 | [Startup](docs/startup.md) | Launch at login. |
@@ -148,6 +148,12 @@ mise run api        # rebuild the tool list from api/*.tsp
 
 ## Docs
 
+- [Workspaces](docs/workspaces.md)
+- [Tasks](docs/tasks.md)
+- [Comments](docs/comments.md)
+- [List and Home](docs/list.md)
+- [Panes and Windows](docs/panes.md)
+- [Customize](docs/customize.md)
 - [Repeats](docs/repeat.md)
 - [Scheduled Tasks](docs/schedule.md)
 - [Routines](docs/routine.md)
