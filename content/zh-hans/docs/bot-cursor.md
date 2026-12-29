@@ -8,7 +8,7 @@ Windows 上请用 PowerShell 安装。安装在 WSL 中时，在“模型”的�
 
 ## 2. 选择服务
 
-按 `Ctrl/⌘ + J` 打开 bot，从右上角菜单打开“设置”。在“模型”的“服务”中选择ACP 的 Cursor。
+按 `Ctrl/⌘ + J` 打开 bot，从右上角菜单打开“设置”。在“模型”的“服务”中选择 ACP 的 Cursor。
 
 ## 3. 第一条回复
 
