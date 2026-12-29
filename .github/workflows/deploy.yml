@@ -47,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          releases=$(gh api "repos/$APP_REPO/releases?per_page=100" --jq '[.[] | [.id, .tag_name, .draft, .prerelease, .updated_at]]' | sha256sum | cut -c1-16)
+          releases=$(gh api --paginate "repos/$APP_REPO/releases?per_page=100" --jq '.[] | select(.tag_name | startswith("early-") | not) | [.id, .tag_name, .draft, .prerelease, .updated_at]' | sha256sum | cut -c1-16)
           site=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/$GITHUB_SHA" --jq '.tree[] | select(.path | IN("content", "site", "_headers", "mise.toml", "worker.ts", "gateway.ts", "wrangler.jsonc")) | [.path, .sha] | @tsv' | sha256sum | cut -c1-16)
           echo "key=deployed-$site-$releases" >> "$GITHUB_OUTPUT"
 
