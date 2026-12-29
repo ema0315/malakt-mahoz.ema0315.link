@@ -150,3 +150,23 @@ test('getReleases reads again after a minute and keeps the last list when github
 		globalThis.fetch = original;
 	}
 });
+
+test('early builds are left out, and the next page is read when they crowd out the releases', async (t) => {
+	const original = globalThis.fetch;
+	const { FRESH_MS } = await load('/src/lib/server/releases.ts');
+	const early = Array.from({ length: 100 }, (_, i) => ({ ...api[0], tag_name: `early-${i}`, prerelease: true }));
+	const calls = [];
+	globalThis.fetch = async (url) => {
+		calls.push(url);
+		return new Response(JSON.stringify(calls.length === 1 ? early : api), { status: 200 });
+	};
+	t.mock.timers.enable({ apis: ['Date'], now: Date.now() + FRESH_MS * 10 });
+	try {
+		const releases = await getReleases();
+		assert.deepEqual(releases.map((r) => r.tag), ['v9.1.0', 'v9.2.0-m2pd']);
+		assert.equal(calls.length, 2);
+		assert.match(calls[1], /&page=2$/);
+	} finally {
+		globalThis.fetch = original;
+	}
+});
