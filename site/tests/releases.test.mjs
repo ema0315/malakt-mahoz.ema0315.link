@@ -170,3 +170,21 @@ test('early builds are left out, and the next page is read when they crowd out t
 		globalThis.fetch = original;
 	}
 });
+
+test('a release is found however many early builds are newer than it', async (t) => {
+	const original = globalThis.fetch;
+	const { FRESH_MS } = await load('/src/lib/server/releases.ts');
+	const early = Array.from({ length: 100 }, (_, i) => ({ ...api[0], tag_name: `early-${i}`, prerelease: true }));
+	let calls = 0;
+	globalThis.fetch = async () => {
+		calls += 1;
+		return new Response(JSON.stringify(calls <= 12 ? early : api), { status: 200 });
+	};
+	t.mock.timers.enable({ apis: ['Date'], now: Date.now() + FRESH_MS * 20 });
+	try {
+		assert.equal((await getReleases())[0].tag, 'v9.1.0');
+		assert.equal(calls, 13);
+	} finally {
+		globalThis.fetch = original;
+	}
+});
