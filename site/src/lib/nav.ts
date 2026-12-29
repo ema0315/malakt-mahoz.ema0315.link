@@ -42,6 +42,7 @@ export const TABS: Tab[] = [
 				title: { en: 'Getting Started', ja: 'はじめに', ko: '시작하기', 'zh-hans': '入门', 'zh-hant': '入門' },
 				pages: [
 					{ slug: 'install', label: { en: 'Install', ja: 'インストール', ko: '설치', 'zh-hans': '安装', 'zh-hant': '安裝' }, kind: 'install' },
+					{ slug: 'tutorial-tasks' },
 					{ slug: 'tui' },
 					{ slug: 'update' },
 					{ slug: 'startup' },
