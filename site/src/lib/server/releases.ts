@@ -95,10 +95,11 @@ async function load(): Promise<Release[]> {
 	};
 	if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 	const list: ApiRelease[] = [];
-	for (let page = 1; page <= PAGES; page++) {
+	for (let page = 1; ; page++) {
 		const read = await readPage(page, headers);
 		list.push(...read.filter((r) => !r.tag_name.startsWith(EARLY)));
-		if (read.length < 100 || list.length >= ENOUGH) break;
+		const stable = list.some((r) => !r.draft && !r.prerelease);
+		if (read.length < 100 || (stable && (list.length >= ENOUGH || page >= PAGES))) break;
 	}
 	const out: Release[] = [];
 	for (const r of list) {
