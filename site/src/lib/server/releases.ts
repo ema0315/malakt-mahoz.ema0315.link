@@ -33,6 +33,9 @@ interface ApiRelease {
 }
 
 export const FRESH_MS = 60_000;
+const EARLY = 'early-';
+const ENOUGH = 30;
+const PAGES = 10;
 
 let last: { at: number; releases: Release[] } | null = null;
 let pending: Promise<Release[]> | null = null;
@@ -72,14 +75,8 @@ function osOf(name: string): Asset['os'] {
 	return null;
 }
 
-async function load(): Promise<Release[]> {
-	const headers: Record<string, string> = {
-		Accept: 'application/vnd.github+json',
-		'X-GitHub-Api-Version': '2022-11-28',
-		'User-Agent': 'malakt-mahoz-site'
-	};
-	if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-	const api = `https://api.github.com/repos/${REPO}/releases?per_page=100`;
+async function readPage(page: number, headers: Record<string, string>): Promise<ApiRelease[]> {
+	const api = `https://api.github.com/repos/${REPO}/releases?per_page=100${page > 1 ? `&page=${page}` : ''}`;
 	let res: Response;
 	try {
 		res = await fetch(api, { headers });
@@ -87,7 +84,23 @@ async function load(): Promise<Release[]> {
 		throw new Error(`GitHub Releases の ${api} を読めませんでした: ${(e as Error).message}`);
 	}
 	if (!res.ok) throw new Error(`GitHub Releases の ${api} を読めませんでした: HTTP ${res.status}`);
-	const list = (await res.json()) as ApiRelease[];
+	return (await res.json()) as ApiRelease[];
+}
+
+async function load(): Promise<Release[]> {
+	const headers: Record<string, string> = {
+		Accept: 'application/vnd.github+json',
+		'X-GitHub-Api-Version': '2022-11-28',
+		'User-Agent': 'malakt-mahoz-site'
+	};
+	if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+	const list: ApiRelease[] = [];
+	for (let page = 1; ; page++) {
+		const read = await readPage(page, headers);
+		list.push(...read.filter((r) => !r.tag_name.startsWith(EARLY)));
+		const stable = list.some((r) => !r.draft && !r.prerelease);
+		if (read.length < 100 || (stable && (list.length >= ENOUGH || page >= PAGES))) break;
+	}
 	const out: Release[] = [];
 	for (const r of list) {
 		if (r.draft) continue;

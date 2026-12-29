@@ -3,6 +3,7 @@ import http.server
 import io
 import json
 import os
+import pathlib
 import platform
 import subprocess
 import sys
@@ -251,6 +252,14 @@ class OneLinerTest(unittest.TestCase):
         self.machine = Machine(self.releases.base, root.name)
         if sys.platform == "win32":
             self.addCleanup(put_user_paths, user_paths())
+
+    def test_the_scripts_ask_for_the_latest_release_which_is_never_a_prerelease(self):
+        static = pathlib.Path(__file__).resolve().parent.parent / "site" / "static"
+        for script in ["install.sh", "install.ps1"]:
+            self.assertIn(
+                "https://api.github.com/repos/ema0315/malakt-mahoz/releases/latest",
+                (static / script).read_text(encoding="utf-8"),
+            )
 
     def test_the_one_liner_installs_the_latest_release_with_a_launcher(self):
         self.releases.publish(self.target, "0.2.0")
