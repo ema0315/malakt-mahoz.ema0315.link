@@ -13,6 +13,7 @@
 	import Search from '#lib/components/site/Search.svelte';
 	import CodeCopy from '#lib/components/site/CodeCopy.svelte';
 	import Zoom from '#lib/components/site/Zoom.svelte';
+	import ClockPanel from '#lib/components/clock/ClockPanel.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -55,3 +56,4 @@
 <Search />
 <Zoom />
 <CodeCopy />
+<ClockPanel />
