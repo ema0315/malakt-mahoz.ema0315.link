@@ -72,6 +72,12 @@ export const TABS: Tab[] = [
 				title: { en: 'AI', ja: 'AI', ko: 'AI', 'zh-hans': 'AI', 'zh-hant': 'AI' },
 				pages: [
 					{ slug: 'ai' },
+					{ slug: 'tutorial-bots' },
+					{ slug: 'bot-claude-code', label: { en: 'Claude Code', ja: 'Claude Code', ko: 'Claude Code', 'zh-hans': 'Claude Code', 'zh-hant': 'Claude Code' } },
+					{ slug: 'bot-codex', label: { en: 'Codex', ja: 'Codex', ko: 'Codex', 'zh-hans': 'Codex', 'zh-hant': 'Codex' } },
+					{ slug: 'bot-antigravity', label: { en: 'Antigravity', ja: 'Antigravity', ko: 'Antigravity', 'zh-hans': 'Antigravity', 'zh-hant': 'Antigravity' } },
+					{ slug: 'bot-cursor', label: { en: 'Cursor', ja: 'Cursor', ko: 'Cursor', 'zh-hans': 'Cursor', 'zh-hant': 'Cursor' } },
+					{ slug: 'bot-grok', label: { en: 'Grok', ja: 'Grok', ko: 'Grok', 'zh-hans': 'Grok', 'zh-hant': 'Grok' } },
 					{ slug: 'routine' },
 					{ slug: 'artifacts' },
 					{ slug: 'terminal' },
