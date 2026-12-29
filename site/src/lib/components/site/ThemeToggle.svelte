@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { setMode, userPrefersMode } from 'mode-watcher';
+	import { setMode, setTheme, theme, userPrefersMode } from 'mode-watcher';
+	import { THEMES, choose } from '#lib/themes.js';
 	import { locale } from '#lib/locale.svelte.js';
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -22,10 +23,23 @@
 			</Button>
 		{/snippet}
 	</DropdownMenu.Trigger>
-	<DropdownMenu.Content align="end">
+	<DropdownMenu.Content align="end" class="w-48">
 		<DropdownMenu.RadioGroup value={userPrefersMode.current} onValueChange={(v) => setMode(v as 'light' | 'dark' | 'system')}>
 			{#each choices as c (c.value)}
 				<DropdownMenu.RadioItem value={c.value} closeOnSelect>{c.label}</DropdownMenu.RadioItem>
+			{/each}
+		</DropdownMenu.RadioGroup>
+		<DropdownMenu.Separator />
+		<DropdownMenu.RadioGroup value={theme.current || 'standard'} onValueChange={(v) => choose(v, { setTheme, setMode })}>
+			{#each THEMES as t (t.id)}
+				<DropdownMenu.RadioItem value={t.id} closeOnSelect>
+					<span
+						class="size-4 shrink-0 rounded-full border"
+						style:background="linear-gradient(90deg, {t.accent} 50%, {t.page} 50%)"
+						aria-hidden="true"
+					></span>
+					{locale.t.themes[t.id]}
+				</DropdownMenu.RadioItem>
 			{/each}
 		</DropdownMenu.RadioGroup>
 	</DropdownMenu.Content>
