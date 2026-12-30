@@ -67,7 +67,7 @@ Assignees are compared one by one. People you added or removed stay so. People a
 | --- | --- |
 | Deleted on the server | Deleted in the app, or recreated on the server if you changed it. |
 | Deleted in the app | Stays on the server. Undo resumes the same task. |
-| Moved out of the workspace | Deleted on the server |
+| Moved out of the workspace | Deleted on the server **This action cannot be undone.** |
 | Changes during a sync | Sent with the next sync |
 
 ## Offline

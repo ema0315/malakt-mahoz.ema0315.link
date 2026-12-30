@@ -56,7 +56,7 @@
 		<div class="font-mono text-3xl" translate="no">{label}</div>
 		<div class="text-sm text-muted-foreground">{status}</div>
 	{:else if face === 'dots' || face === 'segments'}
-		<div class="panel flex min-h-48 w-full flex-col justify-center gap-3 rounded-xl p-4" style:color="color-mix(in oklab, {color} 55%, #ffd873)">
+		<div class="panel flex min-h-48 w-full flex-col justify-center gap-3 rounded-xl p-4" style:color="color-mix(in oklab, {color} 55%, var(--clock-lamp))">
 			<div class="h-5 text-center text-xs">{status}</div>
 			<Glyphs {label} style={face} />
 			<span class="sr-only">{label}</span>
@@ -86,12 +86,12 @@
 		</div>
 	{:else if face === 'tomato'}
 		<svg viewBox="0 0 200 190" class="h-48" aria-hidden="true">
-			<ellipse cx="100" cy="108" rx="84" ry="74" fill={rest ? '#5f9e4a' : '#d9483b'} opacity="0.2" />
+			<ellipse cx="100" cy="108" rx="84" ry="74" fill={rest ? 'var(--clock-leaf-rest)' : 'var(--clock-tomato)'} opacity="0.2" />
 			<clipPath id="tomato-left"><rect x="0" y={182 - 148 * left} width="200" height="190" /></clipPath>
-			<ellipse cx="100" cy="108" rx="84" ry="74" fill={rest ? '#5f9e4a' : '#d9483b'} clip-path="url(#tomato-left)" />
+			<ellipse cx="100" cy="108" rx="84" ry="74" fill={rest ? 'var(--clock-leaf-rest)' : 'var(--clock-tomato)'} clip-path="url(#tomato-left)" />
 			<ellipse cx="66" cy="80" rx="17" ry="8" fill="#fff" opacity="0.25" />
-			<path d="M100 40L103 18" stroke="#3f8a4a" stroke-width="6" stroke-linecap="round" />
-			<path d="M100 36L70 26L86 42L66 52L100 45L134 52L114 42L130 26Z" fill="#3f8a4a" />
+			<path d="M100 40L103 18" stroke="var(--clock-stem)" stroke-width="6" stroke-linecap="round" />
+			<path d="M100 36L70 26L86 42L66 52L100 45L134 52L114 42L130 26Z" fill="var(--clock-stem)" />
 		</svg>
 		<div class="font-mono text-3xl" translate="no">{label}</div>
 		<div class="text-sm text-muted-foreground">{status}</div>
@@ -110,7 +110,7 @@
 
 <style>
 	.panel {
-		background: #141318;
+		background: var(--clock-panel);
 	}
 	.kanji {
 		font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Noto Serif JP', serif;
