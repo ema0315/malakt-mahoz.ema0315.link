@@ -6,7 +6,7 @@
 	--popover: #fef9fb;
 	--popover-foreground: #1f1b26;
 	--primary: #c2477a;
-	--primary-foreground: #ffffff;
+	--primary-foreground: #fff;
 	--primary-hover: #ab3e6b;
 	--primary-active: #93365d;
 	--secondary: #f6ebef;
@@ -32,7 +32,7 @@
 	--popover: #1b1a1d;
 	--popover-foreground: #f2eff5;
 	--primary: #c2477a;
-	--primary-foreground: #ffffff;
+	--primary-foreground: #fff;
 	--primary-hover: #ce6c95;
 	--primary-active: #af406e;
 	--secondary: #211e27;
@@ -58,7 +58,7 @@
 	--popover: #fbf9f3;
 	--popover-foreground: #1f1b26;
 	--primary: #7a4a1e;
-	--primary-foreground: #ffffff;
+	--primary-foreground: #fff;
 	--primary-hover: #6b411a;
 	--primary-active: #5d3817;
 	--secondary: #f0eadc;
@@ -84,7 +84,7 @@
 	--popover: #1b1a1d;
 	--popover-foreground: #f2eff5;
 	--primary: #8c633e;
-	--primary-foreground: #ffffff;
+	--primary-foreground: #fff;
 	--primary-hover: #a38265;
 	--primary-active: #7e5938;
 	--secondary: #211e27;
@@ -105,9 +105,9 @@
 :root[data-theme='midnight'] {
 	--background: #f4f3f4;
 	--foreground: #1f1b26;
-	--card: #ffffff;
+	--card: #fff;
 	--card-foreground: #1f1b26;
-	--popover: #ffffff;
+	--popover: #fff;
 	--popover-foreground: #1f1b26;
 	--primary: #5f92de;
 	--primary-foreground: #171412;
@@ -157,9 +157,9 @@
 :root[data-theme='note'] {
 	--background: #f4f3f4;
 	--foreground: #1f1b26;
-	--card: #ffffff;
+	--card: #fff;
 	--card-foreground: #1f1b26;
-	--popover: #ffffff;
+	--popover: #fff;
 	--popover-foreground: #1f1b26;
 	--primary: #8f7bf0;
 	--primary-foreground: #171412;
@@ -209,9 +209,9 @@
 :root[data-theme='editor'] {
 	--background: #f4f3f4;
 	--foreground: #1f1b26;
-	--card: #ffffff;
+	--card: #fff;
 	--card-foreground: #1f1b26;
-	--popover: #ffffff;
+	--popover: #fff;
 	--popover-foreground: #1f1b26;
 	--primary: #2f8fe0;
 	--primary-foreground: #171412;
@@ -266,7 +266,7 @@
 	--popover: #fcfcfc;
 	--popover-foreground: #1f1b26;
 	--primary: #005fb8;
-	--primary-foreground: #ffffff;
+	--primary-foreground: #fff;
 	--primary-hover: #0054a2;
 	--primary-active: #00488c;
 	--secondary: #f1f1f2;
@@ -292,7 +292,7 @@
 	--popover: #1b1a1d;
 	--popover-foreground: #f2eff5;
 	--primary: #0c66bb;
-	--primary-foreground: #ffffff;
+	--primary-foreground: #fff;
 	--primary-hover: #3d85c9;
 	--primary-active: #0b5ca8;
 	--secondary: #211e27;

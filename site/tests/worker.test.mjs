@@ -50,6 +50,13 @@ test('curl gets the markdown of a document', async () => {
 	assert.equal(await res.text(), '/docs/ai.md');
 });
 
+test('curl gets a markdown address as it is', async () => {
+	for (const path of ['/docs/ai.md', '/ja/dev/plugins.md']) {
+		const { res } = await visit(path, 'JP', [path, '/llms.txt', '/ja/llms.txt', `/ja${path}`], curl);
+		assert.equal(await res.text(), path);
+	}
+});
+
 test('curl gets the text in its language without a redirect', async () => {
 	const built = ['/llms.txt', '/ja/llms.txt', '/ja/docs/ai.md'];
 	assert.equal(await (await visit('/', 'JP', built, curl)).res.text(), '/ja/llms.txt');
