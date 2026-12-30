@@ -154,7 +154,7 @@ test('getReleases reads again after a minute and keeps the last list when github
 test('early builds are left out, and the next page is read when they crowd out the releases', async (t) => {
 	const original = globalThis.fetch;
 	const { FRESH_MS } = await load('/src/lib/server/releases.ts');
-	const early = Array.from({ length: 100 }, (_, i) => ({ ...api[0], tag_name: `early-${i}`, prerelease: true }));
+	const early = Array.from({ length: 100 }, (_, i) => ({ ...api[0], tag_name: i % 2 ? `early-${i}` : `v1.0.20261201-linux.rc-${i}`, prerelease: true }));
 	const calls = [];
 	globalThis.fetch = async (url) => {
 		calls.push(url);
@@ -174,7 +174,7 @@ test('early builds are left out, and the next page is read when they crowd out t
 test('a release is found however many early builds are newer than it', async (t) => {
 	const original = globalThis.fetch;
 	const { FRESH_MS } = await load('/src/lib/server/releases.ts');
-	const early = Array.from({ length: 100 }, (_, i) => ({ ...api[0], tag_name: `early-${i}`, prerelease: true }));
+	const early = Array.from({ length: 100 }, (_, i) => ({ ...api[0], tag_name: i % 2 ? `early-${i}` : `v1.0.20261201-linux.rc-${i}`, prerelease: true }));
 	let calls = 0;
 	globalThis.fetch = async () => {
 		calls += 1;
