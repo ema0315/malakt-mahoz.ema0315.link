@@ -30,12 +30,12 @@
 :root {
 	--background: #f4f3f4;
 	--foreground: #1f1b26;
-	--card: #ffffff;
+	--card: #fff;
 	--card-foreground: #1f1b26;
-	--popover: #ffffff;
+	--popover: #fff;
 	--popover-foreground: #1f1b26;
 	--primary: #86600f;
-	--primary-foreground: #ffffff;
+	--primary-foreground: #fff;
 	--primary-hover: #75540d;
 	--primary-active: #66490b;
 	--secondary: #eeecf2;
@@ -57,6 +57,11 @@
 	--shadow-low: 0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.08);
 	--shadow-high: 0 12px 28px -6px rgb(0 0 0 / 0.2), 0 4px 10px -4px rgb(0 0 0 / 0.12);
 	--radius: 0.5rem;
+	--clock-panel: #141318;
+	--clock-lamp: #ffd873;
+	--clock-tomato: #d9483b;
+	--clock-leaf-rest: #5f9e4a;
+	--clock-stem: #3f8a4a;
 }
 
 .dark {

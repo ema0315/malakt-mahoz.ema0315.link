@@ -2,7 +2,7 @@ import { langOf, localize, redirectTo } from './site/src/lib/i18n.ts';
 
 export const EDGE_CACHE = 'max-age=300, stale-while-revalidate=31560000';
 
-const LOCALIZED = /^\/(?:changelog|docs(?:\/.*)?|dev(?:\/.*)?)?$/;
+const LOCALIZED = /^\/(?:changelog|docs(?:\/[^.]*)?|dev(?:\/[^.]*)?)?$/;
 
 const DOCUMENT = /^\/(?:docs|dev)\/[^/.]+$/;
 const CURL = /^curl\//;

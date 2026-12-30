@@ -90,7 +90,6 @@ export function tick(ring: (kind: Kind) => void): void {
 	const now = Date.now();
 	clock.now = now;
 	const before = $state.snapshot(clock);
-	const pomodoroEnd = P.endsAt(before.pomodoro);
 	const timerEnd = before.timer.since === null ? null : before.timer.since + before.timer.length * 1000 - before.timer.elapsed;
 	const pomodoro = P.advance(before.pomodoro, before.settings, now);
 	const timer = T.advance(before.timer, now);
@@ -98,7 +97,7 @@ export function tick(ring: (kind: Kind) => void): void {
 	clock.pomodoro = pomodoro;
 	clock.timer = timer;
 	save();
-	if (pomodoro.ended > before.pomodoro.ended && now - pomodoroEnd! < FRESH_MS) ring('pomodoro');
+	if (pomodoro.ended > before.pomodoro.ended && now - pomodoro.ended_at < FRESH_MS) ring('pomodoro');
 	if (timer.ended > before.timer.ended && now - timerEnd! < FRESH_MS) ring('timer');
 }
 
@@ -111,7 +110,13 @@ export function nextEnd(): number | null {
 
 export function connect(): () => void {
 	const load = () => {
-		Object.assign(clock, restore(localStorage.getItem(KEY)), { now: Date.now() });
+		let stored: string | null = null;
+		try {
+			stored = localStorage.getItem(KEY);
+		} catch {
+			clock.saveFailed = true;
+		}
+		Object.assign(clock, restore(stored), { now: Date.now() });
 	};
 	load();
 	const other = (event: StorageEvent) => {

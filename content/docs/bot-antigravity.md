@@ -1,12 +1,12 @@
 # Antigravity Tutorial
 
-## 1. Install and sign in
+## 1. Installation and sign-in
 
 Install [Antigravity](https://antigravity.google/docs/getting-started/). Sign in with `agy` in a terminal.
 
 On Windows, install it from PowerShell. For an install inside WSL, pick the distribution under “Shell” in “Model”.
 
-## 2. Choose it
+## 2. Service selection
 
 Press `Ctrl/⌘ + J` to open a bot. Open “Settings” from the menu at the top right. Under “Model”, choose Antigravity in “Service”.
 

@@ -15,6 +15,7 @@ export interface Pomodoro {
 	since: number | null;
 	elapsed: number;
 	ended: number;
+	ended_at: number;
 	last_ended: Phase | null;
 }
 
@@ -30,7 +31,7 @@ const seconds = (settings: Settings, phase: Phase) => (phase === 'work' ? settin
 const reset = (t: Pomodoro, settings: Settings): Pomodoro => ({ ...t, length: seconds(settings, t.phase), since: null, elapsed: 0 });
 
 export const create = (settings: Settings): Pomodoro =>
-	reset({ phase: 'work', done: 0, length: 0, since: null, elapsed: 0, ended: 0, last_ended: null }, settings);
+	reset({ phase: 'work', done: 0, length: 0, since: null, elapsed: 0, ended: 0, ended_at: 0, last_ended: null }, settings);
 
 export const runOf = (t: Pomodoro): Run => (t.since !== null ? 'running' : t.elapsed > 0 ? 'paused' : 'ready');
 
@@ -57,6 +58,7 @@ function finish(t: Pomodoro, settings: Settings, at: number, timed: boolean): Po
 	const next = reset({ ...t, phase, done }, settings);
 	if (timed) {
 		next.ended += 1;
+		next.ended_at = at;
 		next.last_ended = ended;
 	}
 	if (phase !== 'work' && settings.auto_break) next.since = at;

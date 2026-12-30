@@ -21,6 +21,12 @@ test('an automatic break counts from the end of the work phase', () => {
 	assert.deepEqual([t.phase, P.remainingMs(t, 27 * MIN)], ['short_break', 3 * MIN]);
 });
 
+test('the latest ending is the break that finished while the page slept', () => {
+	const auto = { ...settings, auto_break: true };
+	const t = P.advance(P.start(P.create(auto), 0), auto, 31 * MIN);
+	assert.deepEqual([t.ended, t.last_ended, t.ended_at], [2, 'short_break', 30 * MIN]);
+});
+
 test('the long break comes after the set rounds and the count restarts', () => {
 	let t = P.create(settings);
 	let at = 0;
