@@ -104,6 +104,8 @@ curl -fsSL https://malakt-mahoz.ema0315.link/install.sh | sh
 irm https://malakt-mahoz.ema0315.link/install.ps1 | iex
 ```
 
+Windows 也可以用[最新发布](https://github.com/ema0315/malakt-mahoz/releases/latest)中的 msi 安装。
+
 脚本从 GitHub Releases 下载最新版本，与同一发布中的 `SHA256SUMS` 核对后安装。再次执行即可替换为最新版本。[TUI](docs/tui.md) 用 `malakt` 启动。
 
 | 系统 | 位置 |

@@ -104,6 +104,8 @@ On Windows, run this in PowerShell.
 irm https://malakt-mahoz.ema0315.link/install.ps1 | iex
 ```
 
+Windows can also be installed with the msi file in the [latest release](https://github.com/ema0315/malakt-mahoz/releases/latest).
+
 The script downloads the latest version from GitHub Releases, checks it against `SHA256SUMS` in the same release and installs it. Running it again replaces the app with the latest version. Run `malakt` to open the [TUI](docs/tui.md).
 
 | OS | Location |
