@@ -104,6 +104,8 @@ Windows では、PowerShell で次のコマンドを実行します。
 irm https://malakt-mahoz.ema0315.link/install.ps1 | iex
 ```
 
+Windows では、[最新のリリース](https://github.com/ema0315/malakt-mahoz/releases/latest)の msi からもインストールできます。
+
 スクリプトは GitHub Releases から最新バージョンをダウンロードし、同じリリースの `SHA256SUMS` と照合してからインストールします。もう一度実行すると、最新バージョンに置き換わります。[TUI](docs/tui.md) は `malakt` で起動します。
 
 | OS | 場所 |

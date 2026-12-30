@@ -18,7 +18,8 @@ const api = [
 			{ name: 'k3vb-macos-x8hc.dmg', browser_download_url: 'https://q7xk2mvp.example/a', size: 10 },
 			{ name: 'k3vb-windows-x8hc.msi', browser_download_url: 'https://q7xk2mvp.example/b', size: 20 },
 			{ name: 'k3vb-linux-x8hc.tar.gz', browser_download_url: 'https://q7xk2mvp.example/c', size: 30 },
-			{ name: 'k3vb.sha256', browser_download_url: 'https://q7xk2mvp.example/d', size: 40 }
+			{ name: 'k3vb.sha256', browser_download_url: 'https://q7xk2mvp.example/d', size: 40 },
+			{ name: 'k3vb-windows-x8hc.msi.sha256', browser_download_url: 'https://q7xk2mvp.example/e', size: 50 }
 		]
 	},
 	{
@@ -89,7 +90,8 @@ test('getReleases reads the releases of the repository from github once', async 
 				{ name: 'k3vb-macos-x8hc.dmg', url: 'https://q7xk2mvp.example/a', size: 10, os: 'macos' },
 				{ name: 'k3vb-windows-x8hc.msi', url: 'https://q7xk2mvp.example/b', size: 20, os: 'windows' },
 				{ name: 'k3vb-linux-x8hc.tar.gz', url: 'https://q7xk2mvp.example/c', size: 30, os: 'linux' },
-				{ name: 'k3vb.sha256', url: 'https://q7xk2mvp.example/d', size: 40, os: null }
+				{ name: 'k3vb.sha256', url: 'https://q7xk2mvp.example/d', size: 40, os: null },
+				{ name: 'k3vb-windows-x8hc.msi.sha256', url: 'https://q7xk2mvp.example/e', size: 50, os: null }
 			]
 		});
 		assert.match(stable.html, /<h2 id="r9tn">r9tn<a class="heading-anchor"/);

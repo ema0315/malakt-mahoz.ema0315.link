@@ -69,6 +69,7 @@ export function versionAt(landed: string, releases: Pick<Release, 'tag' | 'publi
 }
 
 function osOf(name: string): Asset['os'] {
+	if (name.endsWith('.sha256')) return null;
 	if (/-macos-/.test(name)) return 'macos';
 	if (/-windows-/.test(name)) return 'windows';
 	if (/-linux-/.test(name)) return 'linux';
