@@ -33,7 +33,7 @@ interface ApiRelease {
 }
 
 export const FRESH_MS = 60_000;
-const EARLY = 'early-';
+const EARLY = /^early-|\.rc-\d+$/;
 const ENOUGH = 30;
 const PAGES = 10;
 
@@ -97,7 +97,7 @@ async function load(): Promise<Release[]> {
 	const list: ApiRelease[] = [];
 	for (let page = 1; ; page++) {
 		const read = await readPage(page, headers);
-		list.push(...read.filter((r) => !r.tag_name.startsWith(EARLY)));
+		list.push(...read.filter((r) => !EARLY.test(r.tag_name)));
 		const stable = list.some((r) => !r.draft && !r.prerelease);
 		if (read.length < 100 || (stable && (list.length >= ENOUGH || page >= PAGES))) break;
 	}
